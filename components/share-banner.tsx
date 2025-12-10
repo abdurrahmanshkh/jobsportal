@@ -1,29 +1,40 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { X, Share2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function ShareBanner() {
   const [isVisible, setIsVisible] = useState(true)
-  const siteUrl = typeof window !== "undefined" ? window.location.origin : ""
+  const [shareHref, setShareHref] = useState<string | null>(null)
 
-  if (!isVisible) return null
+  useEffect(() => {
+    const text = "Check out Referly - Curated job referrals from professionals!"
+    const siteUrl = window.location.origin
 
-  const shareText = encodeURIComponent("Check out Referly - Curated job referrals from professionals!")
-  const shareUrl = encodeURIComponent(siteUrl)
+    const encodedText = encodeURIComponent(text)
+    const encodedUrl = encodeURIComponent(siteUrl)
+
+    setShareHref(`https://wa.me/?text=${encodedText}%20${encodedUrl}`)
+  }, [])
+
+  if (!isVisible || !shareHref) return null
 
   return (
     <div className="bg-primary text-primary-foreground">
       <div className="container mx-auto flex items-center justify-between gap-4 px-4 py-2">
-        <p className="text-sm">Share Referly with your network to help more job seekers find opportunities!</p>
+        <p className="text-sm">
+          Share Referly with your network to help more job seekers find opportunities!
+        </p>
+
         <div className="flex items-center gap-2">
           <Button size="sm" variant="secondary" className="gap-1" asChild>
-            <a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener noreferrer">
+            <a href={shareHref} target="_blank" rel="noopener noreferrer">
               <Share2 className="h-3 w-3" />
               Share
             </a>
           </Button>
+
           <Button
             size="icon"
             variant="ghost"
