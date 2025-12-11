@@ -12,7 +12,7 @@ import { Switch } from "@/components/ui/switch"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { toast } from "sonner"
-import { Loader2, Plus, X } from "lucide-react"
+import { Loader2, Plus, X, Sparkles } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import type { IJob } from "@/models/Job"
 
@@ -30,6 +30,10 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
   const [isLoading, setIsLoading] = useState(false)
   const [skillInput, setSkillInput] = useState("")
   const [requirementInput, setRequirementInput] = useState("")
+
+  const [aiText, setAiText] = useState("")
+  const [isExtracting, setIsExtracting] = useState(false)
+  const [showAiInput, setShowAiInput] = useState(false)
 
   const [formData, setFormData] = useState({
     title: "",
@@ -76,6 +80,8 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
         logoUrl: job.logoUrl || "",
         isActive: job.isActive,
       })
+      setShowAiInput(false)
+      setAiText("")
     } else {
       // Pre-fill from localStorage for new jobs
       const adminName = localStorage.getItem("adminName") || ""
@@ -87,6 +93,58 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
       }))
     }
   }, [job, open])
+
+  const handleAiExtract = async () => {
+    if (!aiText.trim()) {
+      toast.error("Please paste some text to extract job details")
+      return
+    }
+
+    setIsExtracting(true)
+    try {
+      const res = await fetch("/api/ai/extract-job", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rawText: aiText }),
+      })
+
+      const data = await res.json()
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to extract job details")
+      }
+
+      // Autofill form with extracted data
+      setFormData((prev) => ({
+        ...prev,
+        title: data.title || prev.title,
+        company: data.company || prev.company,
+        location: data.location || prev.location,
+        remote: data.remote ?? prev.remote,
+        employmentType: data.employmentType || prev.employmentType,
+        minExperience: data.minExperience?.toString() || prev.minExperience,
+        maxExperience: data.maxExperience?.toString() || prev.maxExperience,
+        salaryMin: data.salary?.min?.toString() || prev.salaryMin,
+        salaryMax: data.salary?.max?.toString() || prev.salaryMax,
+        salaryCurrency: data.salary?.currency || prev.salaryCurrency,
+        description: data.description || prev.description,
+        requirements: data.requirements?.length ? data.requirements : prev.requirements,
+        skills: data.skills?.length ? data.skills : prev.skills,
+        applyUrl: data.applyUrl || prev.applyUrl,
+        postedByName: data.postedBy?.name || prev.postedByName,
+        postedByPhone: data.postedBy?.phone || prev.postedByPhone,
+        source: data.source || prev.source,
+      }))
+
+      toast.success("Job details extracted! Please review and adjust if needed.")
+      setShowAiInput(false)
+      setAiText("")
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to extract job details")
+    } finally {
+      setIsExtracting(false)
+    }
+  }
 
   const addSkill = () => {
     if (skillInput.trim() && !formData.skills.includes(skillInput.trim())) {
@@ -186,6 +244,72 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
         <DialogHeader>
           <DialogTitle>{job ? "Edit Job" : "Create New Job"}</DialogTitle>
         </DialogHeader>
+
+        {!job && (
+          <div className="mb-4">
+            {!showAiInput ? (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setShowAiInput(true)}
+                className="w-full gap-2 border-dashed"
+              >
+                <Sparkles className="h-4 w-4" />
+                AI Autofill from LinkedIn / WhatsApp
+              </Button>
+            ) : (
+              <div className="space-y-3 rounded-lg border border-dashed p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="h-4 w-4 text-primary" />
+                    <Label className="font-medium">AI Job Extractor</Label>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="h-6 w-6"
+                    onClick={() => {
+                      setShowAiInput(false)
+                      setAiText("")
+                    }}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+                <Textarea
+                  placeholder="Paste job posting text from LinkedIn, WhatsApp, or any source..."
+                  value={aiText}
+                  onChange={(e) => setAiText(e.target.value)}
+                  rows={5}
+                  className="resize-none"
+                />
+                <Button
+                  type="button"
+                  onClick={handleAiExtract}
+                  disabled={isExtracting || !aiText.trim()}
+                  className="w-full gap-2"
+                >
+                  {isExtracting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Extracting...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="h-4 w-4" />
+                      Extract Job Details
+                    </>
+                  )}
+                </Button>
+                <p className="text-xs text-muted-foreground">
+                  AI will extract job details and autofill the form. You can review and edit before submitting.
+                </p>
+              </div>
+            )}
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">

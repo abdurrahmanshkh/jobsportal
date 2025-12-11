@@ -1,0 +1,78 @@
+import { GoogleGenerativeAI } from "@google/generative-ai"
+import { NextResponse } from "next/server"
+
+// Initialize Gemini with API Key
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "")
+
+export async function POST(request: Request) {
+  try {
+    const { rawText } = await request.json()
+
+    if (!rawText || typeof rawText !== "string") {
+      return NextResponse.json({ error: "Missing or invalid rawText" }, { status: 400 })
+    }
+
+    if (!process.env.GEMINI_API_KEY) {
+      return NextResponse.json({ error: "GEMINI_API_KEY is not configured" }, { status: 500 })
+    }
+
+    const model = genAI.getGenerativeModel({
+      model: "gemini-2.5-flash-lite",
+      generationConfig: {
+        responseMimeType: "application/json",
+      },
+    })
+
+    const prompt = `
+      You are an AI assistant built to extract job details from unstructured text (LinkedIn posts, WhatsApp messages, etc.) for a job board.
+      
+      **Input Text:**
+      "${rawText}"
+
+      **Extraction Rules:**
+      1. Extract the data exactly into the JSON structure defined below.
+      2. **Description:** Convert the role summary, responsibilities, and "why join us" sections into a clean **Markdown** string. Use headers (##), bold (**text**), and bullet points (- item). EXCLUDE Salary, Requirements, and Skills from the description if they are captured in their own fields.
+      3. **Experience:** Extract distinct numbers for minExperience and maxExperience. If only "5+ years" is written, set min=5 and max=null.
+      4. **Salary:** Extract min, max, and currency. If text says "$150k", convert to 150000.
+      5. **Remote:** Boolean true/false based on keywords like "Remote", "Work from home", "Anywhere".
+      6. **Missing Data:** If a field is not found, return null.
+
+      **Required Output JSON Schema:**
+      {
+        "title": "String or null",
+        "company": "String or null",
+        "location": "String or null",
+        "remote": "Boolean",
+        "employmentType": "String (e.g., Full-time, Contract, Part-time) or null",
+        "minExperience": "Number or null",
+        "maxExperience": "Number or null",
+        "salary": {
+          "min": "Number or null",
+          "max": "Number or null",
+          "currency": "String or null"
+        },
+        "description": "String (Markdown formatted) or null",
+        "requirements": ["String array of requirements"],
+        "skills": ["String array of technical skills/tags"],
+        "applyUrl": "String or null",
+        "postedBy": {
+          "name": "String (Name of recruiter if present) or null",
+          "phone": "String (Phone number if present) or null"
+        },
+        "source": "String (e.g., LinkedIn, WhatsApp, or Unknown)"
+      }
+    `
+
+    const result = await model.generateContent(prompt)
+    const response = result.response
+    const text = response.text()
+
+    // Parse the JSON string returned by Gemini
+    const extractedData = JSON.parse(text)
+
+    return NextResponse.json(extractedData)
+  } catch (error) {
+    console.error("Error extracting job details:", error)
+    return NextResponse.json({ error: "Failed to extract job details" }, { status: 500 })
+  }
+}

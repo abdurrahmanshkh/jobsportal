@@ -2,7 +2,7 @@
 
 import { useState, useCallback } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { Search, SlidersHorizontal, X } from "lucide-react"
+import { Search, SlidersHorizontal, X, MapPin } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -62,7 +62,9 @@ export function SearchFilters() {
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-2">
+      {/* Search and Filter Row */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        {/* Search Input */}
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -70,150 +72,222 @@ export function SearchFilters() {
             value={filters.q}
             onChange={(e) => setFilters({ ...filters, q: e.target.value })}
             onKeyDown={(e) => e.key === "Enter" && applyFilters()}
-            className="pl-10"
+            className="h-11 pl-10 pr-4"
           />
         </div>
-        <Button onClick={applyFilters}>Search</Button>
-        <Sheet open={isOpen} onOpenChange={setIsOpen}>
-          <SheetTrigger asChild>
-            <Button variant="outline" className="relative bg-transparent">
-              <SlidersHorizontal className="mr-2 h-4 w-4" />
-              Filters
-              {activeFilterCount > 0 && (
-                <Badge className="ml-2 h-5 w-5 rounded-full p-0 text-xs">{activeFilterCount}</Badge>
-              )}
-            </Button>
-          </SheetTrigger>
-          <SheetContent>
-            <SheetHeader>
-              <SheetTitle>Filter Jobs</SheetTitle>
-            </SheetHeader>
-            <div className="mt-6 space-y-6">
-              <div className="space-y-2">
-                <Label htmlFor="location">Location</Label>
-                <Input
-                  id="location"
-                  placeholder="City, State, or Country"
-                  value={filters.location}
-                  onChange={(e) => setFilters({ ...filters, location: e.target.value })}
-                />
-              </div>
 
-              <div className="flex items-center justify-between">
-                <Label htmlFor="remote">Remote Only</Label>
-                <Switch
-                  id="remote"
-                  checked={filters.remote}
-                  onCheckedChange={(checked) => setFilters({ ...filters, remote: checked })}
-                />
-              </div>
+        {/* Location Input - visible on larger screens */}
+        <div className="relative hidden w-full sm:block sm:w-48 lg:w-64">
+          <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            placeholder="Location"
+            value={filters.location}
+            onChange={(e) => setFilters({ ...filters, location: e.target.value })}
+            onKeyDown={(e) => e.key === "Enter" && applyFilters()}
+            className="h-11 pl-10 pr-4"
+          />
+        </div>
 
-              <div className="space-y-2">
-                <Label>Employment Type</Label>
-                <Select
-                  value={filters.employmentType}
-                  onValueChange={(value) => setFilters({ ...filters, employmentType: value })}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Types</SelectItem>
-                    {EMPLOYMENT_TYPES.map((type) => (
-                      <SelectItem key={type} value={type}>
-                        {type}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+        {/* Action Buttons */}
+        <div className="flex gap-2">
+          <Button onClick={applyFilters} className="h-11 flex-1 sm:flex-none sm:px-6">
+            <Search className="mr-2 h-4 w-4 sm:hidden" />
+            Search
+          </Button>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="minExp">Min Experience (years)</Label>
+          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <SheetTrigger asChild>
+              <Button variant="outline" className="relative h-11 gap-2 bg-transparent px-4">
+                <SlidersHorizontal className="h-4 w-4" />
+                <span className="hidden sm:inline">Filters</span>
+                {activeFilterCount > 0 && (
+                  <Badge variant="default" className="ml-1 h-5 min-w-5 rounded-full px-1.5 text-xs font-medium">
+                    {activeFilterCount}
+                  </Badge>
+                )}
+              </Button>
+            </SheetTrigger>
+            <SheetContent className="w-full sm:max-w-md">
+              <SheetHeader className="pb-4">
+                <SheetTitle className="text-xl">Filter Jobs</SheetTitle>
+              </SheetHeader>
+
+              <div className="space-y-6">
+                {/* Location - shown in sheet for mobile */}
+                <div className="space-y-2 sm:hidden">
+                  <Label htmlFor="location-mobile" className="text-sm font-medium">
+                    Location
+                  </Label>
                   <Input
-                    id="minExp"
-                    type="number"
-                    min="0"
-                    placeholder="0"
-                    value={filters.minExperience}
-                    onChange={(e) => setFilters({ ...filters, minExperience: e.target.value })}
+                    id="location-mobile"
+                    placeholder="City, State, or Country"
+                    value={filters.location}
+                    onChange={(e) => setFilters({ ...filters, location: e.target.value })}
+                    className="h-11"
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="maxExp">Max Experience (years)</Label>
-                  <Input
-                    id="maxExp"
-                    type="number"
-                    min="0"
-                    placeholder="10+"
-                    value={filters.maxExperience}
-                    onChange={(e) => setFilters({ ...filters, maxExperience: e.target.value })}
+
+                {/* Remote Toggle */}
+                <div className="flex items-center justify-between rounded-lg border p-4">
+                  <div className="space-y-0.5">
+                    <Label htmlFor="remote" className="text-sm font-medium">
+                      Remote Only
+                    </Label>
+                    <p className="text-xs text-muted-foreground">Show only remote positions</p>
+                  </div>
+                  <Switch
+                    id="remote"
+                    checked={filters.remote}
+                    onCheckedChange={(checked) => setFilters({ ...filters, remote: checked })}
                   />
                 </div>
-              </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="salaryMin">Minimum Salary (USD)</Label>
-                <Input
-                  id="salaryMin"
-                  type="number"
-                  min="0"
-                  placeholder="50000"
-                  value={filters.salaryMin}
-                  onChange={(e) => setFilters({ ...filters, salaryMin: e.target.value })}
-                />
-              </div>
+                {/* Employment Type */}
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium">Employment Type</Label>
+                  <Select
+                    value={filters.employmentType}
+                    onValueChange={(value) => setFilters({ ...filters, employmentType: value })}
+                  >
+                    <SelectTrigger className="h-11">
+                      <SelectValue placeholder="Select type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Types</SelectItem>
+                      {EMPLOYMENT_TYPES.map((type) => (
+                        <SelectItem key={type} value={type}>
+                          {type}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
 
-              <div className="flex gap-2 pt-4">
-                <Button onClick={applyFilters} className="flex-1">
-                  Apply Filters
-                </Button>
-                <Button variant="outline" onClick={clearFilters}>
-                  <X className="mr-2 h-4 w-4" />
-                  Clear
-                </Button>
+                {/* Experience Range */}
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium">Experience (years)</Label>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-1.5">
+                      <Label htmlFor="minExp" className="text-xs text-muted-foreground">
+                        Minimum
+                      </Label>
+                      <Input
+                        id="minExp"
+                        type="number"
+                        min="0"
+                        placeholder="0"
+                        value={filters.minExperience}
+                        onChange={(e) => setFilters({ ...filters, minExperience: e.target.value })}
+                        className="h-11"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="maxExp" className="text-xs text-muted-foreground">
+                        Maximum
+                      </Label>
+                      <Input
+                        id="maxExp"
+                        type="number"
+                        min="0"
+                        placeholder="10+"
+                        value={filters.maxExperience}
+                        onChange={(e) => setFilters({ ...filters, maxExperience: e.target.value })}
+                        className="h-11"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Minimum Salary */}
+                <div className="space-y-2">
+                  <Label htmlFor="salaryMin" className="text-sm font-medium">
+                    Minimum Salary (USD)
+                  </Label>
+                  <Input
+                    id="salaryMin"
+                    type="number"
+                    min="0"
+                    placeholder="e.g., 50000"
+                    value={filters.salaryMin}
+                    onChange={(e) => setFilters({ ...filters, salaryMin: e.target.value })}
+                    className="h-11"
+                  />
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex gap-3 pt-4">
+                  <Button onClick={applyFilters} className="h-11 flex-1">
+                    Apply Filters
+                  </Button>
+                  <Button variant="outline" onClick={clearFilters} className="h-11 gap-2 bg-transparent">
+                    <X className="h-4 w-4" />
+                    Clear
+                  </Button>
+                </div>
               </div>
-            </div>
-          </SheetContent>
-        </Sheet>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
 
+      {/* Active Filters Display */}
       {activeFilterCount > 0 && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-muted-foreground">Active filters:</span>
           {filters.location && (
-            <Badge variant="secondary" className="gap-1">
-              Location: {filters.location}
-              <X className="h-3 w-3 cursor-pointer" onClick={() => setFilters({ ...filters, location: "" })} />
+            <Badge variant="secondary" className="gap-1.5 px-3 py-1">
+              <MapPin className="h-3 w-3" />
+              {filters.location}
+              <X
+                className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100"
+                onClick={() => setFilters({ ...filters, location: "" })}
+              />
             </Badge>
           )}
           {filters.remote && (
-            <Badge variant="secondary" className="gap-1">
+            <Badge variant="secondary" className="gap-1.5 px-3 py-1">
               Remote Only
-              <X className="h-3 w-3 cursor-pointer" onClick={() => setFilters({ ...filters, remote: false })} />
+              <X
+                className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100"
+                onClick={() => setFilters({ ...filters, remote: false })}
+              />
             </Badge>
           )}
           {filters.employmentType && filters.employmentType !== "all" && (
-            <Badge variant="secondary" className="gap-1">
+            <Badge variant="secondary" className="gap-1.5 px-3 py-1">
               {filters.employmentType}
-              <X className="h-3 w-3 cursor-pointer" onClick={() => setFilters({ ...filters, employmentType: "" })} />
+              <X
+                className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100"
+                onClick={() => setFilters({ ...filters, employmentType: "" })}
+              />
             </Badge>
           )}
           {(filters.minExperience || filters.maxExperience) && (
-            <Badge variant="secondary" className="gap-1">
-              Exp: {filters.minExperience || "0"} - {filters.maxExperience || "10+"} years
+            <Badge variant="secondary" className="gap-1.5 px-3 py-1">
+              {filters.minExperience || "0"} - {filters.maxExperience || "10+"} years
               <X
-                className="h-3 w-3 cursor-pointer"
+                className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100"
                 onClick={() => setFilters({ ...filters, minExperience: "", maxExperience: "" })}
               />
             </Badge>
           )}
           {filters.salaryMin && (
-            <Badge variant="secondary" className="gap-1">
-              Min Salary: ${Number.parseInt(filters.salaryMin).toLocaleString()}
-              <X className="h-3 w-3 cursor-pointer" onClick={() => setFilters({ ...filters, salaryMin: "" })} />
+            <Badge variant="secondary" className="gap-1.5 px-3 py-1">
+              ${Number.parseInt(filters.salaryMin).toLocaleString()}+
+              <X
+                className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100"
+                onClick={() => setFilters({ ...filters, salaryMin: "" })}
+              />
             </Badge>
           )}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={clearFilters}
+            className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
+          >
+            Clear all
+          </Button>
         </div>
       )}
     </div>
