@@ -52,6 +52,7 @@
     "mongoose": "latest",
     "next": "16.0.7",
     "next-themes": "^0.4.6",
+    "pdfjs-dist": "^5.4.449",
     "react": "19.2.0",
     "react-day-picker": "9.8.0",
     "react-dom": "19.2.0",
@@ -61,6 +62,7 @@
     "sonner": "latest",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
+    "tesseract.js": "^6.0.1",
     "vaul": "^1.1.2",
     "zod": "3.25.76"
   },

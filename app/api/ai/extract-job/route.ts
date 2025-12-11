@@ -35,7 +35,8 @@ export async function POST(request: Request) {
       3. **Experience:** Extract distinct numbers for minExperience and maxExperience. If only "5+ years" is written, set min=5 and max=null.
       4. **Salary:** Extract min, max, and currency. If text says "$150k", convert to 150000.
       5. **Remote:** Boolean true/false based on keywords like "Remote", "Work from home", "Anywhere".
-      6. **Missing Data:** If a field is not found, return null.
+      6. **HR Contact:** Extract HR/recruiter email and phone number separately for fallback application links.
+      7. **Missing Data:** If a field is not found, return null.
 
       **Required Output JSON Schema:**
       {
@@ -54,7 +55,9 @@ export async function POST(request: Request) {
         "description": "String (Markdown formatted) or null",
         "requirements": ["String array of requirements"],
         "skills": ["String array of technical skills/tags"],
-        "applyUrl": "String or null",
+        "applyUrl": "String (direct application URL) or null",
+        "hrEmail": "String (HR/recruiter email if found) or null",
+        "hrPhone": "String (HR/recruiter phone number if found, include country code if available) or null",
         "postedBy": {
           "name": "String (Name of recruiter if present) or null",
           "phone": "String (Phone number if present) or null"
@@ -70,7 +73,28 @@ export async function POST(request: Request) {
     // Parse the JSON string returned by Gemini
     const extractedData = JSON.parse(text)
 
-    return NextResponse.json(extractedData)
+    let finalApplyUrl = extractedData.applyUrl
+
+    if (!finalApplyUrl || finalApplyUrl.trim() === "") {
+      // Try email fallback
+      if (extractedData.hrEmail && extractedData.hrEmail.trim() !== "") {
+        finalApplyUrl = `mailto:${extractedData.hrEmail.trim()}`
+      }
+      // Try WhatsApp fallback
+      else if (extractedData.hrPhone && extractedData.hrPhone.trim() !== "") {
+        // Clean the phone number - remove spaces, dashes, parentheses
+        const cleanPhone = extractedData.hrPhone.replace(/[\s\-$$$$]/g, "")
+        // Ensure it starts with country code (add + if not present and looks like intl number)
+        const formattedPhone = cleanPhone.startsWith("+") ? cleanPhone.substring(1) : cleanPhone
+        finalApplyUrl = `https://wa.me/${formattedPhone}`
+      }
+    }
+
+    // Return the extracted data with the resolved applyUrl
+    return NextResponse.json({
+      ...extractedData,
+      applyUrl: finalApplyUrl,
+    })
   } catch (error) {
     console.error("Error extracting job details:", error)
     return NextResponse.json({ error: "Failed to extract job details" }, { status: 500 })

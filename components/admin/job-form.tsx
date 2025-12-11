@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -12,7 +12,7 @@ import { Switch } from "@/components/ui/switch"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { toast } from "sonner"
-import { Loader2, Plus, X, Sparkles } from "lucide-react"
+import { Loader2, Plus, X, Sparkles, Upload, FileText, ImageIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import type { IJob } from "@/models/Job"
 
@@ -34,6 +34,10 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
   const [aiText, setAiText] = useState("")
   const [isExtracting, setIsExtracting] = useState(false)
   const [showAiInput, setShowAiInput] = useState(false)
+
+  const [isProcessingFile, setIsProcessingFile] = useState(false)
+  const [uploadedFileName, setUploadedFileName] = useState<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const [formData, setFormData] = useState({
     title: "",
@@ -82,6 +86,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
       })
       setShowAiInput(false)
       setAiText("")
+      setUploadedFileName(null)
     } else {
       // Pre-fill from localStorage for new jobs
       const adminName = localStorage.getItem("adminName") || ""
@@ -139,6 +144,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
       toast.success("Job details extracted! Please review and adjust if needed.")
       setShowAiInput(false)
       setAiText("")
+      setUploadedFileName(null)
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to extract job details")
     } finally {
@@ -238,6 +244,89 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
     }
   }
 
+  const extractTextFromImage = async (file: File): Promise<string> => {
+    const Tesseract = await import("tesseract.js")
+    const {
+      data: { text },
+    } = await Tesseract.recognize(file, "eng", {
+      logger: (m) => {
+        if (m.status === "recognizing text") {
+          // Progress can be tracked here if needed
+        }
+      },
+    })
+    return text
+  }
+
+  const extractTextFromPDF = async (file: File): Promise<string> => {
+    const pdfjsLib = await import("pdfjs-dist")
+
+    // Set worker source
+    pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`
+
+    const arrayBuffer = await file.arrayBuffer()
+    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise
+
+    let fullText = ""
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i)
+      const textContent = await page.getTextContent()
+      const pageText = textContent.items.map((item: { str?: string }) => ("str" in item ? item.str : "")).join(" ")
+      fullText += pageText + "\n"
+    }
+
+    return fullText
+  }
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/gif", "image/webp", "image/bmp", "application/pdf"]
+
+    if (!allowedTypes.includes(file.type)) {
+      toast.error("Please upload an image (JPEG, PNG, GIF, WebP, BMP) or PDF file")
+      return
+    }
+
+    // Check file size (max 10MB)
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error("File size must be less than 10MB")
+      return
+    }
+
+    setIsProcessingFile(true)
+    setUploadedFileName(file.name)
+
+    try {
+      let extractedText = ""
+
+      if (file.type === "application/pdf") {
+        toast.info("Extracting text from PDF...")
+        extractedText = await extractTextFromPDF(file)
+      } else {
+        toast.info("Extracting text from image using OCR...")
+        extractedText = await extractTextFromImage(file)
+      }
+
+      if (extractedText.trim()) {
+        setAiText(extractedText.trim())
+        toast.success("Text extracted successfully! Click 'Extract Job Details' to autofill the form.")
+      } else {
+        toast.error("Could not extract any text from the file. Please try a clearer image or PDF.")
+      }
+    } catch (error) {
+      console.error("File processing error:", error)
+      toast.error("Failed to process the file. Please try again.")
+    } finally {
+      setIsProcessingFile(false)
+      // Reset file input
+      if (fileInputRef.current) {
+        fileInputRef.current.value = ""
+      }
+    }
+  }
+
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
@@ -255,7 +344,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                 className="w-full gap-2 border-dashed"
               >
                 <Sparkles className="h-4 w-4" />
-                AI Autofill from LinkedIn / WhatsApp
+                AI Autofill from LinkedIn / WhatsApp / Image / PDF
               </Button>
             ) : (
               <div className="space-y-3 rounded-lg border border-dashed p-4">
@@ -272,11 +361,68 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                     onClick={() => {
                       setShowAiInput(false)
                       setAiText("")
+                      setUploadedFileName(null)
                     }}
                   >
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
+
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*,.pdf"
+                      onChange={handleFileUpload}
+                      className="hidden"
+                      id="file-upload"
+                    />
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      className="gap-2"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={isProcessingFile}
+                    >
+                      {isProcessingFile ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          Processing...
+                        </>
+                      ) : (
+                        <>
+                          <Upload className="h-4 w-4" />
+                          Upload Image / PDF
+                        </>
+                      )}
+                    </Button>
+                    {uploadedFileName && (
+                      <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                        {uploadedFileName.toLowerCase().endsWith(".pdf") ? (
+                          <FileText className="h-4 w-4" />
+                        ) : (
+                          <ImageIcon className="h-4 w-4" />
+                        )}
+                        <span className="max-w-[150px] truncate">{uploadedFileName}</span>
+                      </div>
+                    )}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Upload a job poster image or JD PDF to extract text automatically
+                  </p>
+                </div>
+
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <span className="w-full border-t" />
+                  </div>
+                  <div className="relative flex justify-center text-xs uppercase">
+                    <span className="bg-background px-2 text-muted-foreground">Or paste text</span>
+                  </div>
+                </div>
+
                 <Textarea
                   placeholder="Paste job posting text from LinkedIn, WhatsApp, or any source..."
                   value={aiText}
@@ -287,7 +433,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                 <Button
                   type="button"
                   onClick={handleAiExtract}
-                  disabled={isExtracting || !aiText.trim()}
+                  disabled={isExtracting || !aiText.trim() || isProcessingFile}
                   className="w-full gap-2"
                 >
                   {isExtracting ? (
