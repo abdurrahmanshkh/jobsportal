@@ -55,6 +55,7 @@ export function ResumeAnalyzer() {
   const [analysis, setAnalysis] = useState<ResumeAnalysis | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [hasStoredAnalysis, setHasStoredAnalysis] = useState(false)
+  const [isDragging, setIsDragging] = useState(false)
 
   // Check for stored analysis on mount
   useEffect(() => {
@@ -116,6 +117,37 @@ export function ResumeAnalyzer() {
       setError(err instanceof Error ? err.message : "Failed to analyze resume")
     } finally {
       setIsAnalyzing(false)
+    }
+  }
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault()
+    setIsDragging(true)
+  }
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault()
+    setIsDragging(false)
+  }
+
+  const handleDrop = async (e: React.DragEvent) => {
+    e.preventDefault()
+    setIsDragging(false)
+
+    const file = e.dataTransfer.files?.[0]
+    if (!file) return
+
+    if (file.type !== "application/pdf") {
+      setError("Please upload a PDF file")
+      return
+    }
+
+    const input = document.getElementById("resume-upload") as HTMLInputElement
+    if (input) {
+      const dataTransfer = new DataTransfer()
+      dataTransfer.items.add(file)
+      input.files = dataTransfer.files
+      input.dispatchEvent(new Event("change", { bubbles: true }))
     }
   }
 
@@ -192,39 +224,48 @@ export function ResumeAnalyzer() {
 
         {/* Upload Section */}
         {!analysis ? (
-          <div className="flex flex-col items-center gap-4 rounded-lg border-2 border-dashed bg-muted/30 p-8 text-center">
+          <div
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+            className={`flex flex-col items-center gap-4 rounded-lg border-2 border-dashed bg-muted/30 p-8 text-center transition-colors ${
+              isDragging ? "border-primary bg-primary/5" : "border-muted-foreground/25"
+            }`}
+          >
             <div className="rounded-full bg-primary/10 p-3">
               <Upload className="h-6 w-6 text-primary" />
             </div>
             <div>
               <p className="mb-1 font-medium">Upload Your Resume (PDF only)</p>
               <p className="text-sm text-muted-foreground">
-                Our AI will analyze your profile and match you with relevant jobs
+                Drag and drop or click to upload • Our AI will analyze your profile
               </p>
             </div>
-            <label htmlFor="resume-upload" className="cursor-pointer">
-              <input
-                id="resume-upload"
-                type="file"
-                accept=".pdf"
-                onChange={handleFileUpload}
-                disabled={isAnalyzing}
-                className="hidden"
-              />
-              <Button disabled={isAnalyzing} className="gap-2">
-                {isAnalyzing ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Analyzing Resume...
-                  </>
-                ) : (
-                  <>
-                    <FileText className="h-4 w-4" />
-                    Choose File
-                  </>
-                )}
-              </Button>
-            </label>
+            <input
+              id="resume-upload"
+              type="file"
+              accept=".pdf"
+              onChange={handleFileUpload}
+              disabled={isAnalyzing}
+              className="hidden"
+            />
+            <Button
+              disabled={isAnalyzing}
+              className="gap-2"
+              onClick={() => document.getElementById("resume-upload")?.click()}
+            >
+              {isAnalyzing ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Analyzing Resume...
+                </>
+              ) : (
+                <>
+                  <FileText className="h-4 w-4" />
+                  Choose File
+                </>
+              )}
+            </Button>
           </div>
         ) : (
           <div className="space-y-4">

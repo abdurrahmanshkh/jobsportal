@@ -6,8 +6,9 @@ import { ShareBanner } from "@/components/share-banner"
 import { JobList } from "@/components/job-list"
 import { Pagination } from "@/components/pagination"
 import { SearchFilters } from "@/components/search-filters"
+import { ResumeAnalyzer } from "@/components/resume-analyzer"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Briefcase, Users, Share2 } from "lucide-react"
+import { ArrowRight, Briefcase, Users, Share2, Sparkles } from "lucide-react"
 import { connectToDatabase } from "@/lib/db"
 import { Job } from "@/models/Job"
 
@@ -72,7 +73,16 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         {/* Features Section */}
         <section className="border-b border-border py-12">
           <div className="container mx-auto px-4">
-            <div className="grid gap-8 md:grid-cols-3">
+            <div className="grid gap-8 md:grid-cols-4">
+              <div className="flex flex-col items-center text-center">
+                <div className="mb-4 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 p-3">
+                  <Sparkles className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="mb-2 font-semibold text-foreground">AI Resume Analysis</h3>
+                <p className="text-sm text-muted-foreground">
+                  Upload your resume and get personalized job matches with career recommendations powered by AI.
+                </p>
+              </div>
               <div className="flex flex-col items-center text-center">
                 <div className="mb-4 rounded-full bg-primary/10 p-3">
                   <Briefcase className="h-6 w-6 text-primary" />
@@ -107,6 +117,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         {/* Jobs Section */}
         <section className="py-12">
           <div className="container mx-auto px-4">
+            <ResumeAnalyzer />
+
             <div className="mb-8 flex items-center justify-between">
               <div>
                 <h2 className="text-2xl font-bold text-foreground">Latest Jobs</h2>
