@@ -17,12 +17,15 @@ import {
   X,
   ChevronDown,
   ChevronUp,
+  MessageSquare,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Textarea } from "@/components/ui/textarea"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { extractTextFromPDF } from "@/lib/pdf-extractor"
 
 interface ResumeAnalysis {
@@ -56,8 +59,8 @@ export function ResumeAnalyzer() {
   const [error, setError] = useState<string | null>(null)
   const [hasStoredAnalysis, setHasStoredAnalysis] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
+  const [jobDescription, setJobDescription] = useState("")
 
-  // Check for stored analysis on mount
   useEffect(() => {
     const stored = localStorage.getItem("resumeAnalysis")
     if (stored) {
@@ -70,6 +73,43 @@ export function ResumeAnalyzer() {
       }
     }
   }, [])
+
+  const handleTextAnalysis = async () => {
+    if (!jobDescription.trim() || jobDescription.trim().length < 50) {
+      setError("Please provide a more detailed job description (at least 50 characters)")
+      return
+    }
+
+    setIsAnalyzing(true)
+    setError(null)
+
+    try {
+      const response = await fetch("/api/ai/analyze-job-description", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jobDescription: jobDescription.trim() }),
+      })
+
+      if (!response.ok) {
+        const data = await response.json()
+        throw new Error(data.error || "Failed to analyze job description")
+      }
+
+      const result = await response.json()
+      setAnalysis(result)
+      setHasStoredAnalysis(true)
+
+      localStorage.setItem("resumeAnalysis", JSON.stringify(result))
+      localStorage.setItem("resumeAnalysisDate", new Date().toISOString())
+
+      setIsExpanded(true)
+      setJobDescription("")
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to analyze job description")
+    } finally {
+      setIsAnalyzing(false)
+    }
+  }
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -84,14 +124,12 @@ export function ResumeAnalyzer() {
     setError(null)
 
     try {
-      // Extract text from PDF
       const resumeText = await extractTextFromPDF(file)
 
       if (!resumeText || resumeText.trim().length < 100) {
         throw new Error("Unable to extract sufficient text from PDF. Please ensure your resume has selectable text.")
       }
 
-      // Send to AI for analysis
       const response = await fetch("/api/ai/analyze-resume", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -107,47 +145,14 @@ export function ResumeAnalyzer() {
       setAnalysis(result)
       setHasStoredAnalysis(true)
 
-      // Save to localStorage
       localStorage.setItem("resumeAnalysis", JSON.stringify(result))
       localStorage.setItem("resumeAnalysisDate", new Date().toISOString())
 
-      // Auto-expand to show results
       setIsExpanded(true)
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to analyze resume")
     } finally {
       setIsAnalyzing(false)
-    }
-  }
-
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(true)
-  }
-
-  const handleDragLeave = (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(false)
-  }
-
-  const handleDrop = async (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(false)
-
-    const file = e.dataTransfer.files?.[0]
-    if (!file) return
-
-    if (file.type !== "application/pdf") {
-      setError("Please upload a PDF file")
-      return
-    }
-
-    const input = document.getElementById("resume-upload") as HTMLInputElement
-    if (input) {
-      const dataTransfer = new DataTransfer()
-      dataTransfer.items.add(file)
-      input.files = dataTransfer.files
-      input.dispatchEvent(new Event("change", { bubbles: true }))
     }
   }
 
@@ -157,7 +162,6 @@ export function ResumeAnalyzer() {
     const params = new URLSearchParams()
     const { filters } = analysis
 
-    // Apply extracted filters
     if (filters.skills.length > 0) {
       params.set("q", filters.skills.slice(0, 3).join(" "))
     }
@@ -178,7 +182,6 @@ export function ResumeAnalyzer() {
     params.set("page", "1")
     router.push(`/jobs?${params.toString()}`)
 
-    // Scroll to results
     setTimeout(() => {
       window.scrollTo({ top: 400, behavior: "smooth" })
     }, 100)
@@ -198,20 +201,36 @@ export function ResumeAnalyzer() {
     return "text-red-600"
   }
 
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault()
+    setIsDragging(true)
+  }
+
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault()
+    setIsDragging(false)
+  }
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault()
+    setIsDragging(false)
+    const file = e.dataTransfer.files?.[0]
+    if (file) {
+      handleFileUpload({ target: { files: [file] } } as React.ChangeEvent<HTMLInputElement>)
+    }
+  }
+
   return (
     <Card className="mb-8 overflow-hidden border-2 border-primary/20 bg-gradient-to-br from-primary/5 via-background to-background">
       <div className="p-6">
-        {/* Header */}
         <div className="mb-4 flex items-start justify-between">
           <div className="flex items-start gap-3">
             <div className="rounded-full bg-primary/10 p-2">
               <Sparkles className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <h2 className="text-xl font-semibold">AI Resume Analyzer</h2>
-              <p className="text-sm text-muted-foreground">
-                Upload your resume for personalized job matches and career recommendations
-              </p>
+              <h2 className="text-xl font-semibold">AI-Powered Job Search</h2>
+              <p className="text-sm text-muted-foreground">Upload your resume or describe the job you're looking for</p>
             </div>
           </div>
           {hasStoredAnalysis && !isExpanded && (
@@ -222,54 +241,114 @@ export function ResumeAnalyzer() {
           )}
         </div>
 
-        {/* Upload Section */}
         {!analysis ? (
-          <div
-            onDragOver={handleDragOver}
-            onDragLeave={handleDragLeave}
-            onDrop={handleDrop}
-            className={`flex flex-col items-center gap-4 rounded-lg border-2 border-dashed bg-muted/30 p-8 text-center transition-colors ${
-              isDragging ? "border-primary bg-primary/5" : "border-muted-foreground/25"
-            }`}
-          >
-            <div className="rounded-full bg-primary/10 p-3">
-              <Upload className="h-6 w-6 text-primary" />
-            </div>
-            <div>
-              <p className="mb-1 font-medium">Upload Your Resume (PDF only)</p>
-              <p className="text-sm text-muted-foreground">
-                Drag and drop or click to upload • Our AI will analyze your profile
-              </p>
-            </div>
-            <input
-              id="resume-upload"
-              type="file"
-              accept=".pdf"
-              onChange={handleFileUpload}
-              disabled={isAnalyzing}
-              className="hidden"
-            />
-            <Button
-              disabled={isAnalyzing}
-              className="gap-2"
-              onClick={() => document.getElementById("resume-upload")?.click()}
-            >
-              {isAnalyzing ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Analyzing Resume...
-                </>
-              ) : (
-                <>
-                  <FileText className="h-4 w-4" />
-                  Choose File
-                </>
-              )}
-            </Button>
-          </div>
+          <Tabs defaultValue="upload" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="upload" className="gap-2">
+                <Upload className="h-4 w-4" />
+                Upload Resume
+              </TabsTrigger>
+              <TabsTrigger value="describe" className="gap-2">
+                <MessageSquare className="h-4 w-4" />
+                Describe Job
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="upload" className="mt-4">
+              <div
+                onDragOver={handleDragOver}
+                onDragLeave={handleDragLeave}
+                onDrop={handleDrop}
+                className={`flex flex-col items-center gap-4 rounded-lg border-2 border-dashed bg-muted/30 p-8 text-center transition-colors ${
+                  isDragging ? "border-primary bg-primary/5" : "border-muted-foreground/25"
+                }`}
+              >
+                <div className="rounded-full bg-primary/10 p-3">
+                  <Upload className="h-6 w-6 text-primary" />
+                </div>
+                <div>
+                  <p className="mb-1 font-medium">Upload Your Resume (PDF only)</p>
+                  <p className="text-sm text-muted-foreground">
+                    Drag and drop or click to upload • Our AI will analyze your profile
+                  </p>
+                </div>
+                <input
+                  id="resume-upload"
+                  type="file"
+                  accept=".pdf"
+                  onChange={handleFileUpload}
+                  disabled={isAnalyzing}
+                  className="hidden"
+                />
+                <Button
+                  disabled={isAnalyzing}
+                  className="gap-2"
+                  onClick={() => document.getElementById("resume-upload")?.click()}
+                >
+                  {isAnalyzing ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Analyzing Resume...
+                    </>
+                  ) : (
+                    <>
+                      <FileText className="h-4 w-4" />
+                      Choose File
+                    </>
+                  )}
+                </Button>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="describe" className="mt-4">
+              <div className="space-y-4">
+                <div className="rounded-lg border-2 border-muted-foreground/25 bg-muted/30 p-6">
+                  <div className="mb-4 flex items-start gap-3">
+                    <div className="rounded-full bg-primary/10 p-2">
+                      <MessageSquare className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-medium">Describe Your Ideal Job</p>
+                      <p className="text-sm text-muted-foreground">
+                        Tell us what you're looking for - skills, experience level, location, job type, etc.
+                      </p>
+                    </div>
+                  </div>
+                  <Textarea
+                    placeholder="Example: I'm looking for a full-stack developer position with 3-5 years experience in React and Node.js. I prefer remote work or positions in San Francisco. Looking for roles in tech startups with competitive salary..."
+                    value={jobDescription}
+                    onChange={(e) => setJobDescription(e.target.value)}
+                    disabled={isAnalyzing}
+                    rows={6}
+                    className="resize-none"
+                  />
+                  <div className="mt-2 text-right text-xs text-muted-foreground">
+                    {jobDescription.length} characters (minimum 50)
+                  </div>
+                </div>
+                <Button
+                  onClick={handleTextAnalysis}
+                  disabled={isAnalyzing || jobDescription.trim().length < 50}
+                  className="w-full gap-2"
+                  size="lg"
+                >
+                  {isAnalyzing ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Analyzing Description...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="h-4 w-4" />
+                      Find Matching Jobs
+                    </>
+                  )}
+                </Button>
+              </div>
+            </TabsContent>
+          </Tabs>
         ) : (
           <div className="space-y-4">
-            {/* Quick Actions */}
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={applyFiltersToSearch} size="lg" className="gap-2">
                 <Target className="h-4 w-4" />
@@ -285,10 +364,8 @@ export function ResumeAnalyzer() {
               </Button>
             </div>
 
-            {/* Expanded Analysis */}
             {isExpanded && (
               <div className="space-y-6 rounded-lg border bg-card p-6">
-                {/* Overall Score */}
                 <div>
                   <div className="mb-2 flex items-center justify-between">
                     <h3 className="font-semibold">Resume Quality Score</h3>
@@ -299,7 +376,6 @@ export function ResumeAnalyzer() {
                   <Progress value={analysis.analysis.overallScore} className="h-2" />
                 </div>
 
-                {/* Strengths */}
                 <div>
                   <div className="mb-3 flex items-center gap-2">
                     <CheckCircle2 className="h-5 w-5 text-green-600" />
@@ -315,7 +391,6 @@ export function ResumeAnalyzer() {
                   </ul>
                 </div>
 
-                {/* Weaknesses */}
                 <div>
                   <div className="mb-3 flex items-center gap-2">
                     <AlertCircle className="h-5 w-5 text-amber-600" />
@@ -331,7 +406,6 @@ export function ResumeAnalyzer() {
                   </ul>
                 </div>
 
-                {/* Missing Elements */}
                 {analysis.analysis.missingElements.length > 0 && (
                   <div>
                     <div className="mb-3 flex items-center gap-2">
@@ -349,7 +423,6 @@ export function ResumeAnalyzer() {
                   </div>
                 )}
 
-                {/* Immediate Improvements */}
                 <div>
                   <div className="mb-3 flex items-center gap-2">
                     <TrendingUp className="h-5 w-5 text-blue-600" />
@@ -365,7 +438,6 @@ export function ResumeAnalyzer() {
                   </ul>
                 </div>
 
-                {/* Skill Gaps */}
                 <div>
                   <div className="mb-3 flex items-center gap-2">
                     <Target className="h-5 w-5 text-purple-600" />
@@ -380,7 +452,6 @@ export function ResumeAnalyzer() {
                   </div>
                 </div>
 
-                {/* Certifications */}
                 <div>
                   <div className="mb-3 flex items-center gap-2">
                     <Award className="h-5 w-5 text-orange-600" />
@@ -396,7 +467,6 @@ export function ResumeAnalyzer() {
                   </ul>
                 </div>
 
-                {/* Career Advice */}
                 <Alert>
                   <Sparkles className="h-4 w-4" />
                   <AlertDescription className="ml-2">
@@ -404,7 +474,6 @@ export function ResumeAnalyzer() {
                   </AlertDescription>
                 </Alert>
 
-                {/* Extracted Filters Preview */}
                 <div>
                   <h3 className="mb-3 font-semibold">Extracted Profile</h3>
                   <div className="grid gap-3 sm:grid-cols-2">
@@ -433,7 +502,6 @@ export function ResumeAnalyzer() {
           </div>
         )}
 
-        {/* Error Display */}
         {error && (
           <Alert variant="destructive" className="mt-4">
             <AlertCircle className="h-4 w-4" />
