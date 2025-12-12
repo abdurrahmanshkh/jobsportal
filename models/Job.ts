@@ -66,9 +66,6 @@ const JobSchema = new Schema<IJob>(
 // Text index for full-text search
 JobSchema.index({ title: "text", company: "text", description: "text", skills: "text" })
 
-// Index for slug lookups
-JobSchema.index({ slug: 1 })
-
 // Index for filtering
 JobSchema.index({ isActive: 1, createdAt: -1 })
 JobSchema.index({ location: 1 })
