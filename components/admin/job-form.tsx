@@ -15,6 +15,7 @@ import { toast } from "sonner"
 import { Loader2, Plus, X, Sparkles, Upload, FileText, ImageIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import type { IJob } from "@/models/Job"
+import { extractTextFromPDF } from '@/lib/pdf-extractor';
 
 interface JobFormProps {
   job?: IJob | null
@@ -256,26 +257,6 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
       },
     })
     return text
-  }
-
-  const extractTextFromPDF = async (file: File): Promise<string> => {
-    const pdfjsLib = await import("pdfjs-dist")
-
-    // Set worker source
-    pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`
-
-    const arrayBuffer = await file.arrayBuffer()
-    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise
-
-    let fullText = ""
-    for (let i = 1; i <= pdf.numPages; i++) {
-      const page = await pdf.getPage(i)
-      const textContent = await page.getTextContent()
-      const pageText = textContent.items.map((item: { str?: string }) => ("str" in item ? item.str : "")).join(" ")
-      fullText += pageText + "\n"
-    }
-
-    return fullText
   }
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
