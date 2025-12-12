@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer"
 import { JobList } from "@/components/job-list"
 import { Pagination } from "@/components/pagination"
 import { SearchFilters } from "@/components/search-filters"
+import { ResumeAnalyzer } from "@/components/resume-analyzer"
 import { connectToDatabase } from "@/lib/db"
 import { Job } from "@/models/Job"
 import type { FilterQuery } from "mongoose"
@@ -124,6 +125,8 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
               {totalCount} {totalCount === 1 ? "opportunity" : "opportunities"} found
             </p>
           </div>
+
+          <ResumeAnalyzer />
 
           <div className="mb-8">
             <Suspense fallback={<div className="h-12 animate-pulse rounded-md bg-muted" />}>
