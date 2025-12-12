@@ -112,7 +112,7 @@ export function SearchFilters() {
                 <SheetTitle className="text-xl">Filter Jobs</SheetTitle>
               </SheetHeader>
 
-              <div className="space-y-6">
+              <div className="space-y-6 p-4 md:p-6">
                 {/* Location - shown in sheet for mobile */}
                 <div className="space-y-2 sm:hidden">
                   <Label htmlFor="location-mobile" className="text-sm font-medium">
