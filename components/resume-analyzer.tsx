@@ -30,6 +30,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { extractTextFromPDF } from "@/lib/pdf-extractor"
 
 interface ResumeAnalysis {
+  profile: {
+    name?: string
+    email?: string
+    currentRole?: string
+    experience: number
+    location?: string
+  }
   filters: {
     skills: string[]
     experience: number
@@ -37,19 +44,14 @@ interface ResumeAnalysis {
     preferredJobTypes: string[]
     industryPreferences: string[]
     salaryExpectation: number
+    remotePreference?: boolean
   }
-  analysis: {
-    overallScore: number
-    strengths: string[]
-    weaknesses: string[]
-    missingElements: string[]
-  }
-  recommendations: {
-    immediateImprovements: string[]
-    skillGaps: string[]
-    certifications: string[]
-    careerAdvice: string
-  }
+  resumeScore: number
+  strengths: string[]
+  weaknesses: string[]
+  skillGaps: string[]
+  certificationRecommendations: string[]
+  careerAdvice: string
 }
 
 interface JobSearchFilters {
@@ -60,6 +62,7 @@ interface JobSearchFilters {
     preferredJobTypes: string[]
     industryPreferences: string[]
     salaryExpectation: number
+    remotePreference?: boolean
   }
 }
 
@@ -205,6 +208,9 @@ export function ResumeAnalyzer() {
     }
     if (filters.salaryExpectation) {
       params.set("salaryMin", Math.floor(filters.salaryExpectation * 0.8).toString())
+    }
+    if (filters.remotePreference) {
+      params.set("remote", "true")
     }
 
     params.set("page", "1")
@@ -491,11 +497,11 @@ export function ResumeAnalyzer() {
                 <div>
                   <div className="mb-2 flex items-center justify-between">
                     <h3 className="font-semibold">Resume Quality Score</h3>
-                    <span className={`text-2xl font-bold ${getScoreColor(resumeAnalysis.analysis.overallScore)}`}>
-                      {resumeAnalysis.analysis.overallScore}/100
+                    <span className={`text-2xl font-bold ${getScoreColor(resumeAnalysis.resumeScore)}`}>
+                      {resumeAnalysis.resumeScore}/100
                     </span>
                   </div>
-                  <Progress value={resumeAnalysis.analysis.overallScore} className="h-2" />
+                  <Progress value={resumeAnalysis.resumeScore} className="h-2" />
                 </div>
 
                 <div>
@@ -504,7 +510,7 @@ export function ResumeAnalyzer() {
                     <h3 className="font-semibold">Strengths</h3>
                   </div>
                   <ul className="space-y-2">
-                    {resumeAnalysis.analysis.strengths.map((strength, idx) => (
+                    {resumeAnalysis.strengths.map((strength, idx) => (
                       <li key={idx} className="flex gap-2 text-sm">
                         <span className="text-green-600">•</span>
                         <span>{strength}</span>
@@ -519,7 +525,7 @@ export function ResumeAnalyzer() {
                     <h3 className="font-semibold">Areas for Improvement</h3>
                   </div>
                   <ul className="space-y-2">
-                    {resumeAnalysis.analysis.weaknesses.map((weakness, idx) => (
+                    {resumeAnalysis.weaknesses.map((weakness, idx) => (
                       <li key={idx} className="flex gap-2 text-sm">
                         <span className="text-amber-600">•</span>
                         <span>{weakness}</span>
@@ -528,17 +534,17 @@ export function ResumeAnalyzer() {
                   </ul>
                 </div>
 
-                {resumeAnalysis.analysis.missingElements.length > 0 && (
+                {resumeAnalysis.skillGaps.length > 0 && (
                   <div>
                     <div className="mb-3 flex items-center gap-2">
                       <AlertCircle className="h-5 w-5 text-red-600" />
                       <h3 className="font-semibold">Critical Missing Elements</h3>
                     </div>
                     <ul className="space-y-2">
-                      {resumeAnalysis.analysis.missingElements.map((element, idx) => (
+                      {resumeAnalysis.skillGaps.map((skillGap, idx) => (
                         <li key={idx} className="flex gap-2 text-sm">
                           <span className="text-red-600">•</span>
-                          <span>{element}</span>
+                          <span>{skillGap}</span>
                         </li>
                       ))}
                     </ul>
@@ -551,10 +557,10 @@ export function ResumeAnalyzer() {
                     <h3 className="font-semibold">Immediate Actions</h3>
                   </div>
                   <ul className="space-y-2">
-                    {resumeAnalysis.recommendations.immediateImprovements.map((improvement, idx) => (
+                    {resumeAnalysis.certificationRecommendations.map((certification, idx) => (
                       <li key={idx} className="flex gap-2 text-sm">
                         <span className="text-blue-600">•</span>
-                        <span>{improvement}</span>
+                        <span>{certification}</span>
                       </li>
                     ))}
                   </ul>
@@ -566,9 +572,9 @@ export function ResumeAnalyzer() {
                     <h3 className="font-semibold">Skills to Develop</h3>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {resumeAnalysis.recommendations.skillGaps.map((skill, idx) => (
+                    {resumeAnalysis.skillGaps.map((skillGap, idx) => (
                       <Badge key={idx} variant="secondary">
-                        {skill}
+                        {skillGap}
                       </Badge>
                     ))}
                   </div>
@@ -580,10 +586,10 @@ export function ResumeAnalyzer() {
                     <h3 className="font-semibold">Recommended Certifications</h3>
                   </div>
                   <ul className="space-y-2">
-                    {resumeAnalysis.recommendations.certifications.map((cert, idx) => (
+                    {resumeAnalysis.certificationRecommendations.map((certification, idx) => (
                       <li key={idx} className="flex gap-2 text-sm">
                         <span className="text-orange-600">•</span>
-                        <span>{cert}</span>
+                        <span>{certification}</span>
                       </li>
                     ))}
                   </ul>
@@ -592,7 +598,7 @@ export function ResumeAnalyzer() {
                 <Alert>
                   <Sparkles className="h-4 w-4" />
                   <AlertDescription className="ml-2">
-                    <strong>Strategic Career Advice:</strong> {resumeAnalysis.recommendations.careerAdvice}
+                    <strong>Strategic Career Advice:</strong> {resumeAnalysis.careerAdvice}
                   </AlertDescription>
                 </Alert>
 
@@ -601,7 +607,7 @@ export function ResumeAnalyzer() {
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
                       <p className="mb-1 text-xs text-muted-foreground">Experience</p>
-                      <p className="text-sm font-medium">{resumeAnalysis.filters.experience} years</p>
+                      <p className="text-sm font-medium">{resumeAnalysis.profile.experience} years</p>
                     </div>
                     <div>
                       <p className="mb-1 text-xs text-muted-foreground">Expected Salary</p>

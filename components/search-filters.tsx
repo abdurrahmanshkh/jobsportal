@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useCallback } from "react"
+import { useState, useCallback, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Search, SlidersHorizontal, X, MapPin } from "lucide-react"
 import { Input } from "@/components/ui/input"
@@ -28,6 +28,18 @@ export function SearchFilters() {
     salaryMin: searchParams.get("salaryMin") || "",
   })
 
+  useEffect(() => {
+    setFilters({
+      q: searchParams.get("q") || "",
+      location: searchParams.get("location") || "",
+      remote: searchParams.get("remote") === "true",
+      employmentType: searchParams.get("employmentType") || "",
+      minExperience: searchParams.get("minExperience") || "",
+      maxExperience: searchParams.get("maxExperience") || "",
+      salaryMin: searchParams.get("salaryMin") || "",
+    })
+  }, [searchParams])
+
   const applyFilters = useCallback(() => {
     const params = new URLSearchParams()
 
@@ -43,6 +55,36 @@ export function SearchFilters() {
     router.push(`/jobs?${params.toString()}`)
     setIsOpen(false)
   }, [filters, router])
+
+  const removeFilter = useCallback(
+    (filterKey: keyof typeof filters, value?: any) => {
+      const newFilters = { ...filters }
+
+      if (filterKey === "remote") {
+        newFilters.remote = false
+      } else if (filterKey === "experience") {
+        newFilters.minExperience = ""
+        newFilters.maxExperience = ""
+      } else {
+        newFilters[filterKey] = "" as any
+      }
+
+      setFilters(newFilters)
+
+      const params = new URLSearchParams()
+      if (newFilters.q) params.set("q", newFilters.q)
+      if (newFilters.location) params.set("location", newFilters.location)
+      if (newFilters.remote) params.set("remote", "true")
+      if (newFilters.employmentType) params.set("employmentType", newFilters.employmentType)
+      if (newFilters.minExperience) params.set("minExperience", newFilters.minExperience)
+      if (newFilters.maxExperience) params.set("maxExperience", newFilters.maxExperience)
+      if (newFilters.salaryMin) params.set("salaryMin", newFilters.salaryMin)
+      params.set("page", "1")
+
+      router.push(`/jobs?${params.toString()}`)
+    },
+    [filters, router],
+  )
 
   const clearFilters = () => {
     setFilters({
@@ -112,7 +154,7 @@ export function SearchFilters() {
                 <SheetTitle className="text-xl">Filter Jobs</SheetTitle>
               </SheetHeader>
 
-              <div className="space-y-6 p-4 md:p-6">
+              <div className="space-y-6">
                 {/* Location - shown in sheet for mobile */}
                 <div className="space-y-2 sm:hidden">
                   <Label htmlFor="location-mobile" className="text-sm font-medium">
@@ -240,7 +282,7 @@ export function SearchFilters() {
               {filters.location}
               <X
                 className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100"
-                onClick={() => setFilters({ ...filters, location: "" })}
+                onClick={() => removeFilter("location")}
               />
             </Badge>
           )}
@@ -249,7 +291,7 @@ export function SearchFilters() {
               Remote Only
               <X
                 className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100"
-                onClick={() => setFilters({ ...filters, remote: false })}
+                onClick={() => removeFilter("remote")}
               />
             </Badge>
           )}
@@ -258,7 +300,7 @@ export function SearchFilters() {
               {filters.employmentType}
               <X
                 className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100"
-                onClick={() => setFilters({ ...filters, employmentType: "" })}
+                onClick={() => removeFilter("employmentType")}
               />
             </Badge>
           )}
@@ -267,7 +309,7 @@ export function SearchFilters() {
               {filters.minExperience || "0"} - {filters.maxExperience || "10+"} years
               <X
                 className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100"
-                onClick={() => setFilters({ ...filters, minExperience: "", maxExperience: "" })}
+                onClick={() => removeFilter("experience")}
               />
             </Badge>
           )}
@@ -276,7 +318,7 @@ export function SearchFilters() {
               ${Number.parseInt(filters.salaryMin).toLocaleString()}+
               <X
                 className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100"
-                onClick={() => setFilters({ ...filters, salaryMin: "" })}
+                onClick={() => removeFilter("salaryMin")}
               />
             </Badge>
           )}

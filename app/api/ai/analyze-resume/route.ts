@@ -20,53 +20,87 @@ export async function POST(request: Request) {
 
     const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" })
 
-    const prompt = `You are a senior HR professional from a top multinational company (FAANG level). Analyze this resume thoroughly and provide:
-
-1. Extract job search filters:
-   - skills: Array of technical and soft skills mentioned
-   - experience: Number of years of experience (analyze job history dates)
-   - preferredLocations: Array of locations mentioned or inferred from past work
-   - preferredJobTypes: Array (Full-time, Part-time, Contract, Internship, Temporary)
-   - industryPreferences: Array of industries/domains
-   - salaryExpectation: Number (estimate based on experience and role, in USD annually)
-
-2. Resume quality analysis (be critical like a top MNC HR):
-   - overallScore: Number between 0-100
-   - strengths: Array of 3-5 key strengths
-   - weaknesses: Array of 3-5 critical weaknesses
-   - missingElements: Array of elements that MUST be added
-
-3. Actionable recommendations:
-   - immediateImprovements: Array of 3-5 changes to make NOW
-   - skillGaps: Array of skills to learn for current job market
-   - certifications: Array of specific certifications that would boost profile (be specific with names)
-   - careerAdvice: String (2-3 sentences of strategic career guidance)
+    const prompt = `You are a senior HR professional from a top multinational company (FAANG level). Analyze this resume thoroughly and provide comprehensive feedback.
 
 Resume Text:
 ${resumeText}
 
+Extract the following information and provide critical analysis:
+
+1. Profile Information:
+   - name: Full name (if available)
+   - email: Email address (if available)
+   - currentRole: Current job title
+   - experience: Total years of professional experience (number)
+   - location: Current location
+
+2. Job Search Filters:
+   - skills: Array of ALL technical and soft skills (prioritize most relevant)
+   - experience: Years of experience (number)
+   - preferredLocations: Array of locations from resume or "Remote" if remote work is mentioned
+   - preferredJobTypes: Array from [Full-time, Part-time, Contract, Internship, Temporary]
+   - industryPreferences: Array of industries/domains
+   - salaryExpectation: Estimated annual salary in USD based on experience and skills
+   - remotePreference: Boolean - true if resume mentions remote work, WFH, or distributed teams
+
+3. Resume Quality Score (0-100):
+   Be harsh and critical like a top MNC HR would be.
+
+4. Strengths (3-5 points):
+   What stands out positively?
+
+5. Weaknesses (3-5 critical points):
+   What needs immediate improvement?
+
+6. Skill Gaps (3-5 points):
+   What skills are missing for current job market?
+
+7. Certification Recommendations (3-5 specific certifications):
+   Be specific - include actual certification names like "AWS Certified Solutions Architect", "Google Cloud Professional Data Engineer", etc.
+
+8. Career Advice (2-3 sentences):
+   Strategic guidance for career growth.
+
 Respond ONLY with valid JSON in this exact format:
 {
-  "filters": {
-    "skills": ["skill1", "skill2"],
+  "profile": {
+    "name": "John Doe",
+    "email": "john@example.com",
+    "currentRole": "Software Engineer",
     "experience": 5,
-    "preferredLocations": ["location1"],
+    "location": "San Francisco, CA"
+  },
+  "filters": {
+    "skills": ["JavaScript", "React", "Node.js"],
+    "experience": 5,
+    "preferredLocations": ["San Francisco", "Remote"],
     "preferredJobTypes": ["Full-time"],
-    "industryPreferences": ["industry1"],
-    "salaryExpectation": 80000
+    "industryPreferences": ["Technology", "SaaS"],
+    "salaryExpectation": 120000,
+    "remotePreference": true
   },
-  "analysis": {
-    "overallScore": 75,
-    "strengths": ["strength1", "strength2"],
-    "weaknesses": ["weakness1", "weakness2"],
-    "missingElements": ["element1", "element2"]
-  },
-  "recommendations": {
-    "immediateImprovements": ["improvement1", "improvement2"],
-    "skillGaps": ["skill1", "skill2"],
-    "certifications": ["cert1", "cert2"],
-    "careerAdvice": "Your strategic advice here"
-  }
+  "resumeScore": 75,
+  "strengths": [
+    "Strong technical skills in modern frameworks",
+    "Clear progression in career",
+    "Quantifiable achievements"
+  ],
+  "weaknesses": [
+    "Missing industry certifications",
+    "Limited leadership experience",
+    "Weak project descriptions"
+  ],
+  "skillGaps": [
+    "Cloud computing (AWS/Azure)",
+    "System design",
+    "DevOps practices"
+  ],
+  "certificationRecommendations": [
+    "AWS Certified Solutions Architect - Associate",
+    "Google Cloud Professional Cloud Architect",
+    "Certified Kubernetes Administrator (CKA)"
+  ],
+  "careerAdvice": "Focus on gaining cloud architecture experience and obtaining relevant certifications. Consider taking on more leadership roles in projects to demonstrate team management skills."
 }`
 
     const result = await model.generateContent(prompt)
@@ -79,6 +113,11 @@ Respond ONLY with valid JSON in this exact format:
     }
 
     const analysis = JSON.parse(jsonMatch[0])
+
+    // Validate structure
+    if (!analysis.profile || !analysis.filters || !analysis.resumeScore) {
+      throw new Error("Invalid response structure from AI")
+    }
 
     return NextResponse.json(analysis)
   } catch (error) {

@@ -20,28 +20,30 @@ export async function POST(request: Request) {
 
     const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" })
 
-    const prompt = `You are an AI job search assistant. A user has described the type of job they're looking for. Extract ONLY the search filters.
+    const prompt = `You are an AI job search assistant. A user has described the type of job they're looking for. Extract ONLY the search filters from their description.
 
 User's Job Description:
 ${jobDescription}
 
 Extract job search filters:
-- skills: Array of technical and soft skills mentioned or implied
+- skills: Array of technical and soft skills mentioned or implied (extract ALL relevant skills)
 - experience: Number of years of experience they have or are targeting (default to 2 if unclear)
 - preferredLocations: Array of locations mentioned (use ["Remote"] if remote is mentioned, ["Any"] if not specified)
 - preferredJobTypes: Array from (Full-time, Part-time, Contract, Internship, Temporary) - default to ["Full-time"] if unclear
 - industryPreferences: Array of industries/domains mentioned
 - salaryExpectation: Number (estimate based on their description, in USD annually - default to 60000 if unclear)
+- remotePreference: Boolean - true if they mention remote work, WFH, work from home, distributed, or similar terms
 
 Respond ONLY with valid JSON in this exact format (no analysis, no recommendations):
 {
   "filters": {
-    "skills": ["skill1", "skill2"],
-    "experience": 2,
-    "preferredLocations": ["location1"],
+    "skills": ["skill1", "skill2", "skill3"],
+    "experience": 3,
+    "preferredLocations": ["San Francisco", "Remote"],
     "preferredJobTypes": ["Full-time"],
-    "industryPreferences": ["industry1"],
-    "salaryExpectation": 60000
+    "industryPreferences": ["Technology", "SaaS"],
+    "salaryExpectation": 80000,
+    "remotePreference": true
   }
 }`
 
@@ -54,6 +56,10 @@ Respond ONLY with valid JSON in this exact format (no analysis, no recommendatio
     }
 
     const analysis = JSON.parse(jsonMatch[0])
+
+    if (!analysis.filters) {
+      throw new Error("Invalid response structure from AI")
+    }
 
     return NextResponse.json(analysis)
   } catch (error) {
