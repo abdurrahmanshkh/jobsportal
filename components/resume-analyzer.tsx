@@ -18,6 +18,7 @@ import {
   ChevronDown,
   ChevronUp,
   MessageSquare,
+  Filter,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -51,25 +52,50 @@ interface ResumeAnalysis {
   }
 }
 
+interface JobSearchFilters {
+  filters: {
+    skills: string[]
+    experience: number
+    preferredLocations: string[]
+    preferredJobTypes: string[]
+    industryPreferences: string[]
+    salaryExpectation: number
+  }
+}
+
 export function ResumeAnalyzer() {
   const router = useRouter()
   const [isExpanded, setIsExpanded] = useState(false)
   const [isAnalyzing, setIsAnalyzing] = useState(false)
-  const [analysis, setAnalysis] = useState<ResumeAnalysis | null>(null)
+  const [resumeAnalysis, setResumeAnalysis] = useState<ResumeAnalysis | null>(null)
+  const [jobSearchFilters, setJobSearchFilters] = useState<JobSearchFilters | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [hasStoredAnalysis, setHasStoredAnalysis] = useState(false)
+  const [hasStoredResume, setHasStoredResume] = useState(false)
+  const [hasStoredJobSearch, setHasStoredJobSearch] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
   const [jobDescription, setJobDescription] = useState("")
+  const [activeMode, setActiveMode] = useState<"resume" | "jobSearch" | null>(null)
 
   useEffect(() => {
-    const stored = localStorage.getItem("resumeAnalysis")
-    if (stored) {
+    const storedResume = localStorage.getItem("resumeAnalysis")
+    if (storedResume) {
       try {
-        const parsed = JSON.parse(stored)
-        setAnalysis(parsed)
-        setHasStoredAnalysis(true)
+        const parsed = JSON.parse(storedResume)
+        setResumeAnalysis(parsed)
+        setHasStoredResume(true)
       } catch (e) {
-        console.error("Failed to parse stored analysis:", e)
+        console.error("Failed to parse stored resume analysis:", e)
+      }
+    }
+
+    const storedJobSearch = localStorage.getItem("jobSearchFilters")
+    if (storedJobSearch) {
+      try {
+        const parsed = JSON.parse(storedJobSearch)
+        setJobSearchFilters(parsed)
+        setHasStoredJobSearch(true)
+      } catch (e) {
+        console.error("Failed to parse stored job search:", e)
       }
     }
   }, [])
@@ -96,11 +122,12 @@ export function ResumeAnalyzer() {
       }
 
       const result = await response.json()
-      setAnalysis(result)
-      setHasStoredAnalysis(true)
+      setJobSearchFilters(result)
+      setHasStoredJobSearch(true)
+      setActiveMode("jobSearch")
 
-      localStorage.setItem("resumeAnalysis", JSON.stringify(result))
-      localStorage.setItem("resumeAnalysisDate", new Date().toISOString())
+      localStorage.setItem("jobSearchFilters", JSON.stringify(result))
+      localStorage.setItem("jobSearchFiltersDate", new Date().toISOString())
 
       setIsExpanded(true)
       setJobDescription("")
@@ -142,8 +169,9 @@ export function ResumeAnalyzer() {
       }
 
       const result = await response.json()
-      setAnalysis(result)
-      setHasStoredAnalysis(true)
+      setResumeAnalysis(result)
+      setHasStoredResume(true)
+      setActiveMode("resume")
 
       localStorage.setItem("resumeAnalysis", JSON.stringify(result))
       localStorage.setItem("resumeAnalysisDate", new Date().toISOString())
@@ -156,11 +184,11 @@ export function ResumeAnalyzer() {
     }
   }
 
-  const applyFiltersToSearch = () => {
-    if (!analysis) return
+  const applyFiltersToSearch = (mode: "resume" | "jobSearch") => {
+    const filters = mode === "resume" ? resumeAnalysis?.filters : jobSearchFilters?.filters
+    if (!filters) return
 
     const params = new URLSearchParams()
-    const { filters } = analysis
 
     if (filters.skills.length > 0) {
       params.set("q", filters.skills.slice(0, 3).join(" "))
@@ -187,12 +215,26 @@ export function ResumeAnalyzer() {
     }, 100)
   }
 
-  const clearAnalysis = () => {
-    setAnalysis(null)
-    setHasStoredAnalysis(false)
-    setIsExpanded(false)
-    localStorage.removeItem("resumeAnalysis")
-    localStorage.removeItem("resumeAnalysisDate")
+  const clearAnalysis = (mode: "resume" | "jobSearch") => {
+    if (mode === "resume") {
+      setResumeAnalysis(null)
+      setHasStoredResume(false)
+      localStorage.removeItem("resumeAnalysis")
+      localStorage.removeItem("resumeAnalysisDate")
+      if (activeMode === "resume") {
+        setActiveMode(null)
+        setIsExpanded(false)
+      }
+    } else {
+      setJobSearchFilters(null)
+      setHasStoredJobSearch(false)
+      localStorage.removeItem("jobSearchFilters")
+      localStorage.removeItem("jobSearchFiltersDate")
+      if (activeMode === "jobSearch") {
+        setActiveMode(null)
+        setIsExpanded(false)
+      }
+    }
   }
 
   const getScoreColor = (score: number) => {
@@ -220,6 +262,9 @@ export function ResumeAnalyzer() {
     }
   }
 
+  const showingResume = activeMode === "resume" && resumeAnalysis
+  const showingJobSearch = activeMode === "jobSearch" && jobSearchFilters
+
   return (
     <Card className="mb-8 overflow-hidden border-2 border-primary/20 bg-gradient-to-br from-primary/5 via-background to-background">
       <div className="p-6">
@@ -233,15 +278,80 @@ export function ResumeAnalyzer() {
               <p className="text-sm text-muted-foreground">Upload your resume or describe the job you're looking for</p>
             </div>
           </div>
-          {hasStoredAnalysis && !isExpanded && (
-            <Badge variant="secondary" className="gap-1">
-              <CheckCircle2 className="h-3 w-3" />
-              Analyzed
-            </Badge>
-          )}
+          <div className="flex flex-wrap gap-2">
+            {hasStoredResume && (
+              <Badge variant="secondary" className="gap-1">
+                <CheckCircle2 className="h-3 w-3" />
+                Resume Analyzed
+              </Badge>
+            )}
+            {hasStoredJobSearch && (
+              <Badge variant="outline" className="gap-1">
+                <Filter className="h-3 w-3" />
+                Search Filters Ready
+              </Badge>
+            )}
+          </div>
         </div>
 
-        {!analysis ? (
+        {(hasStoredResume || hasStoredJobSearch) && !isExpanded && (
+          <div className="mb-4 space-y-2">
+            {hasStoredResume && (
+              <div className="flex items-center justify-between rounded-lg border bg-card p-3">
+                <div className="flex items-center gap-2">
+                  <FileText className="h-4 w-4 text-primary" />
+                  <span className="text-sm font-medium">Resume Analysis Available</span>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setActiveMode("resume")
+                      setIsExpanded(true)
+                    }}
+                  >
+                    View
+                  </Button>
+                  <Button size="sm" onClick={() => applyFiltersToSearch("resume")}>
+                    Apply Filters
+                  </Button>
+                  <Button size="sm" variant="ghost" onClick={() => clearAnalysis("resume")}>
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            )}
+            {hasStoredJobSearch && (
+              <div className="flex items-center justify-between rounded-lg border bg-card p-3">
+                <div className="flex items-center gap-2">
+                  <MessageSquare className="h-4 w-4 text-primary" />
+                  <span className="text-sm font-medium">Job Search Filters Available</span>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setActiveMode("jobSearch")
+                      setIsExpanded(true)
+                    }}
+                  >
+                    View
+                  </Button>
+                  <Button size="sm" onClick={() => applyFiltersToSearch("jobSearch")}>
+                    Apply Filters
+                  </Button>
+                  <Button size="sm" variant="ghost" onClick={() => clearAnalysis("jobSearch")}>
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {!showingResume && !showingJobSearch ? (
           <Tabs defaultValue="upload" className="w-full">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="upload" className="gap-2">
@@ -269,7 +379,7 @@ export function ResumeAnalyzer() {
                 <div>
                   <p className="mb-1 font-medium">Upload Your Resume (PDF only)</p>
                   <p className="text-sm text-muted-foreground">
-                    Drag and drop or click to upload • Our AI will analyze your profile
+                    Get comprehensive analysis, recommendations, and smart job filters
                   </p>
                 </div>
                 <input
@@ -310,7 +420,7 @@ export function ResumeAnalyzer() {
                     <div>
                       <p className="font-medium">Describe Your Ideal Job</p>
                       <p className="text-sm text-muted-foreground">
-                        Tell us what you're looking for - skills, experience level, location, job type, etc.
+                        AI will extract filters to find matching jobs
                       </p>
                     </div>
                   </div>
@@ -350,30 +460,42 @@ export function ResumeAnalyzer() {
         ) : (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <Button onClick={applyFiltersToSearch} size="lg" className="gap-2">
+              <Button onClick={() => applyFiltersToSearch(activeMode!)} size="lg" className="gap-2">
                 <Target className="h-4 w-4" />
                 Apply AI Filters to Search
               </Button>
               <Button onClick={() => setIsExpanded(!isExpanded)} variant="outline" size="lg" className="gap-2">
                 {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-                {isExpanded ? "Hide" : "View"} Full Analysis
+                {isExpanded ? "Hide" : "View"} Details
               </Button>
-              <Button onClick={clearAnalysis} variant="ghost" size="lg" className="gap-2">
+              <Button onClick={() => clearAnalysis(activeMode!)} variant="ghost" size="lg" className="gap-2">
                 <X className="h-4 w-4" />
                 Remove
               </Button>
+              <Button
+                onClick={() => {
+                  setActiveMode(null)
+                  setIsExpanded(false)
+                }}
+                variant="outline"
+                size="lg"
+                className="gap-2"
+              >
+                <Sparkles className="h-4 w-4" />
+                New Search
+              </Button>
             </div>
 
-            {isExpanded && (
+            {isExpanded && showingResume && (
               <div className="space-y-6 rounded-lg border bg-card p-6">
                 <div>
                   <div className="mb-2 flex items-center justify-between">
                     <h3 className="font-semibold">Resume Quality Score</h3>
-                    <span className={`text-2xl font-bold ${getScoreColor(analysis.analysis.overallScore)}`}>
-                      {analysis.analysis.overallScore}/100
+                    <span className={`text-2xl font-bold ${getScoreColor(resumeAnalysis.analysis.overallScore)}`}>
+                      {resumeAnalysis.analysis.overallScore}/100
                     </span>
                   </div>
-                  <Progress value={analysis.analysis.overallScore} className="h-2" />
+                  <Progress value={resumeAnalysis.analysis.overallScore} className="h-2" />
                 </div>
 
                 <div>
@@ -382,7 +504,7 @@ export function ResumeAnalyzer() {
                     <h3 className="font-semibold">Strengths</h3>
                   </div>
                   <ul className="space-y-2">
-                    {analysis.analysis.strengths.map((strength, idx) => (
+                    {resumeAnalysis.analysis.strengths.map((strength, idx) => (
                       <li key={idx} className="flex gap-2 text-sm">
                         <span className="text-green-600">•</span>
                         <span>{strength}</span>
@@ -397,7 +519,7 @@ export function ResumeAnalyzer() {
                     <h3 className="font-semibold">Areas for Improvement</h3>
                   </div>
                   <ul className="space-y-2">
-                    {analysis.analysis.weaknesses.map((weakness, idx) => (
+                    {resumeAnalysis.analysis.weaknesses.map((weakness, idx) => (
                       <li key={idx} className="flex gap-2 text-sm">
                         <span className="text-amber-600">•</span>
                         <span>{weakness}</span>
@@ -406,14 +528,14 @@ export function ResumeAnalyzer() {
                   </ul>
                 </div>
 
-                {analysis.analysis.missingElements.length > 0 && (
+                {resumeAnalysis.analysis.missingElements.length > 0 && (
                   <div>
                     <div className="mb-3 flex items-center gap-2">
                       <AlertCircle className="h-5 w-5 text-red-600" />
                       <h3 className="font-semibold">Critical Missing Elements</h3>
                     </div>
                     <ul className="space-y-2">
-                      {analysis.analysis.missingElements.map((element, idx) => (
+                      {resumeAnalysis.analysis.missingElements.map((element, idx) => (
                         <li key={idx} className="flex gap-2 text-sm">
                           <span className="text-red-600">•</span>
                           <span>{element}</span>
@@ -429,7 +551,7 @@ export function ResumeAnalyzer() {
                     <h3 className="font-semibold">Immediate Actions</h3>
                   </div>
                   <ul className="space-y-2">
-                    {analysis.recommendations.immediateImprovements.map((improvement, idx) => (
+                    {resumeAnalysis.recommendations.immediateImprovements.map((improvement, idx) => (
                       <li key={idx} className="flex gap-2 text-sm">
                         <span className="text-blue-600">•</span>
                         <span>{improvement}</span>
@@ -444,7 +566,7 @@ export function ResumeAnalyzer() {
                     <h3 className="font-semibold">Skills to Develop</h3>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {analysis.recommendations.skillGaps.map((skill, idx) => (
+                    {resumeAnalysis.recommendations.skillGaps.map((skill, idx) => (
                       <Badge key={idx} variant="secondary">
                         {skill}
                       </Badge>
@@ -458,7 +580,7 @@ export function ResumeAnalyzer() {
                     <h3 className="font-semibold">Recommended Certifications</h3>
                   </div>
                   <ul className="space-y-2">
-                    {analysis.recommendations.certifications.map((cert, idx) => (
+                    {resumeAnalysis.recommendations.certifications.map((cert, idx) => (
                       <li key={idx} className="flex gap-2 text-sm">
                         <span className="text-orange-600">•</span>
                         <span>{cert}</span>
@@ -470,7 +592,7 @@ export function ResumeAnalyzer() {
                 <Alert>
                   <Sparkles className="h-4 w-4" />
                   <AlertDescription className="ml-2">
-                    <strong>Strategic Career Advice:</strong> {analysis.recommendations.careerAdvice}
+                    <strong>Strategic Career Advice:</strong> {resumeAnalysis.recommendations.careerAdvice}
                   </AlertDescription>
                 </Alert>
 
@@ -479,22 +601,98 @@ export function ResumeAnalyzer() {
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
                       <p className="mb-1 text-xs text-muted-foreground">Experience</p>
-                      <p className="text-sm font-medium">{analysis.filters.experience} years</p>
+                      <p className="text-sm font-medium">{resumeAnalysis.filters.experience} years</p>
                     </div>
                     <div>
                       <p className="mb-1 text-xs text-muted-foreground">Expected Salary</p>
-                      <p className="text-sm font-medium">${analysis.filters.salaryExpectation.toLocaleString()}/year</p>
+                      <p className="text-sm font-medium">
+                        ${resumeAnalysis.filters.salaryExpectation.toLocaleString()}/year
+                      </p>
                     </div>
                     <div className="sm:col-span-2">
                       <p className="mb-1 text-xs text-muted-foreground">Top Skills</p>
                       <div className="flex flex-wrap gap-1">
-                        {analysis.filters.skills.slice(0, 6).map((skill, idx) => (
+                        {resumeAnalysis.filters.skills.slice(0, 6).map((skill, idx) => (
                           <Badge key={idx} variant="outline" className="text-xs">
                             {skill}
                           </Badge>
                         ))}
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {isExpanded && showingJobSearch && (
+              <div className="space-y-6 rounded-lg border bg-card p-6">
+                <Alert>
+                  <Filter className="h-4 w-4" />
+                  <AlertDescription className="ml-2">
+                    <strong>Job Search Mode:</strong> AI has extracted filters from your description. Apply them to find
+                    matching jobs!
+                  </AlertDescription>
+                </Alert>
+
+                <div>
+                  <h3 className="mb-3 font-semibold">Extracted Search Filters</h3>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <p className="mb-1 text-xs text-muted-foreground">Experience Level</p>
+                      <p className="text-sm font-medium">{jobSearchFilters.filters.experience} years</p>
+                    </div>
+                    <div>
+                      <p className="mb-1 text-xs text-muted-foreground">Target Salary</p>
+                      <p className="text-sm font-medium">
+                        ${jobSearchFilters.filters.salaryExpectation.toLocaleString()}/year
+                      </p>
+                    </div>
+                    {jobSearchFilters.filters.preferredLocations.length > 0 && (
+                      <div>
+                        <p className="mb-1 text-xs text-muted-foreground">Preferred Locations</p>
+                        <div className="flex flex-wrap gap-1">
+                          {jobSearchFilters.filters.preferredLocations.map((loc, idx) => (
+                            <Badge key={idx} variant="outline" className="text-xs">
+                              {loc}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    {jobSearchFilters.filters.preferredJobTypes.length > 0 && (
+                      <div>
+                        <p className="mb-1 text-xs text-muted-foreground">Job Types</p>
+                        <div className="flex flex-wrap gap-1">
+                          {jobSearchFilters.filters.preferredJobTypes.map((type, idx) => (
+                            <Badge key={idx} variant="outline" className="text-xs">
+                              {type}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    <div className="sm:col-span-2">
+                      <p className="mb-1 text-xs text-muted-foreground">Target Skills</p>
+                      <div className="flex flex-wrap gap-1">
+                        {jobSearchFilters.filters.skills.map((skill, idx) => (
+                          <Badge key={idx} variant="outline" className="text-xs">
+                            {skill}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                    {jobSearchFilters.filters.industryPreferences.length > 0 && (
+                      <div className="sm:col-span-2">
+                        <p className="mb-1 text-xs text-muted-foreground">Industry Preferences</p>
+                        <div className="flex flex-wrap gap-1">
+                          {jobSearchFilters.filters.industryPreferences.map((industry, idx) => (
+                            <Badge key={idx} variant="outline" className="text-xs">
+                              {industry}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
