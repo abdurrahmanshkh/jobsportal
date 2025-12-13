@@ -63,14 +63,14 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               <Button
                 size="lg"
                 asChild
-                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 hover:scale-[1.02] transition-transform"
               >
                 <Link href="/jobs">
                   Browse All Jobs
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild className="border-2 bg-transparent">
+              <Button size="lg" variant="outline" asChild className="border-2 bg-transparent hover:scale-[1.02] transition-transform">
                 <Link href="/contact">Post a Job</Link>
               </Button>
             </div>
@@ -81,7 +81,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <section className="border-b border-border py-12">
           <div className="container mx-auto px-4">
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-              <div className="flex flex-col items-center rounded-xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100 p-6 text-center dark:border-blue-800 dark:from-blue-950/30 dark:to-blue-900/20">
+              <div className="flex flex-col items-center rounded-xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100 p-6 text-center dark:border-blue-800 dark:from-blue-950/30 dark:to-blue-900/20 hover:scale-[1.02] transition-transform">
                 <div className="mb-4 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 p-3">
                   <Brain className="h-6 w-6 text-white" />
                 </div>
@@ -91,7 +91,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                   AI.
                 </p>
               </div>
-              <div className="flex flex-col items-center rounded-xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100 p-6 text-center dark:border-purple-800 dark:from-purple-950/30 dark:to-purple-900/20">
+              <div className="flex flex-col items-center rounded-xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100 p-6 text-center dark:border-purple-800 dark:from-purple-950/30 dark:to-purple-900/20 hover:scale-[1.02] transition-transform">
                 <div className="mb-4 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 p-3">
                   <Target className="h-6 w-6 text-white" />
                 </div>
@@ -101,7 +101,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                   goals.
                 </p>
               </div>
-              <div className="flex flex-col items-center rounded-xl border-2 border-pink-200 bg-gradient-to-br from-pink-50 to-pink-100 p-6 text-center dark:border-pink-800 dark:from-pink-950/30 dark:to-pink-900/20">
+              <div className="flex flex-col items-center rounded-xl border-2 border-pink-200 bg-gradient-to-br from-pink-50 to-pink-100 p-6 text-center dark:border-pink-800 dark:from-pink-950/30 dark:to-pink-900/20 hover:scale-[1.02] transition-transform">
                 <div className="mb-4 rounded-full bg-gradient-to-br from-pink-500 to-pink-600 p-3">
                   <TrendingUp className="h-6 w-6 text-white" />
                 </div>
@@ -110,7 +110,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                   Get AI-driven recommendations to improve your resume and upgrade skills for today's job market.
                 </p>
               </div>
-              <div className="flex flex-col items-center rounded-xl border-2 border-green-200 bg-gradient-to-br from-green-50 to-green-100 p-6 text-center dark:border-green-800 dark:from-green-950/30 dark:to-green-900/20">
+              <div className="flex flex-col items-center rounded-xl border-2 border-green-200 bg-gradient-to-br from-green-50 to-green-100 p-6 text-center dark:border-green-800 dark:from-green-950/30 dark:to-green-900/20 hover:scale-[1.02] transition-transform">
                 <div className="mb-4 rounded-full bg-gradient-to-br from-green-500 to-green-600 p-3">
                   <Share2 className="h-6 w-6 text-white" />
                 </div>
@@ -133,7 +133,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                 <h2 className="text-2xl font-bold text-foreground">Latest Jobs</h2>
                 <p className="text-muted-foreground">{totalCount} opportunities available</p>
               </div>
-              <Button variant="outline" asChild>
+              <Button variant="outline" asChild className="hover:scale-[1.02] transition-transform">
                 <Link href="/jobs">View All</Link>
               </Button>
             </div>

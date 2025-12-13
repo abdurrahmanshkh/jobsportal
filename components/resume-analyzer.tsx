@@ -360,11 +360,11 @@ export function ResumeAnalyzer() {
         {!showingResume && !showingJobSearch ? (
           <Tabs defaultValue="upload" className="w-full">
             <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="upload" className="gap-2">
+              <TabsTrigger value="upload" className="gap-2 hover:scale-[1.02] transition-transform">
                 <Upload className="h-4 w-4" />
                 Upload Resume
               </TabsTrigger>
-              <TabsTrigger value="describe" className="gap-2">
+              <TabsTrigger value="describe" className="gap-2 hover:scale-[1.02] transition-transform">
                 <MessageSquare className="h-4 w-4" />
                 Describe Job
               </TabsTrigger>
@@ -398,7 +398,7 @@ export function ResumeAnalyzer() {
                 />
                 <Button
                   disabled={isAnalyzing}
-                  className="gap-2"
+                  className="gap-2 hover:scale-[1.02] transition-transform"
                   onClick={() => document.getElementById("resume-upload")?.click()}
                 >
                   {isAnalyzing ? (

@@ -132,14 +132,14 @@ export function SearchFilters() {
 
         {/* Action Buttons */}
         <div className="flex gap-2">
-          <Button onClick={applyFilters} className="h-11 flex-1 sm:flex-none sm:px-6">
+          <Button onClick={applyFilters} className="h-11 flex-1 sm:flex-none sm:px-6 hover:scale-[1.02] transition-transform">
             <Search className="mr-2 h-4 w-4 sm:hidden" />
             Search
           </Button>
 
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" className="relative h-11 gap-2 bg-transparent px-4">
+              <Button variant="outline" className="relative h-11 gap-2 bg-transparent px-4 hover:scale-[1.02] transition-transform">
                 <SlidersHorizontal className="h-4 w-4" />
                 <span className="hidden sm:inline">Filters</span>
                 {activeFilterCount > 0 && (

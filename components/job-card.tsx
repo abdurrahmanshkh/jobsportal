@@ -37,7 +37,7 @@ export function JobCard({ job }: JobCardProps) {
 
   return (
     <Link href={`/jobs/${job.slug}`}>
-      <Card className="group h-full transition-all hover:border-primary/50 hover:shadow-md">
+      <Card className="group h-full transition-all hover:border-primary/50 hover:shadow-md hover:bg-secondary/10 dark:hover:bg-secondary/20 hover:scale-[1.01] transition-transform">
         <CardHeader className="pb-2">
           <div className="flex items-start justify-between gap-2">
             <div className="space-y-1">
