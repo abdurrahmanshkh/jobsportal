@@ -322,7 +322,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                 type="button"
                 variant="outline"
                 onClick={() => setShowAiInput(true)}
-                className="w-full gap-2 border-dashed"
+                className="w-full gap-2 border-dashed hover:scale-[1.02] transition-transform"
               >
                 <Sparkles className="h-4 w-4" />
                 AI Autofill from LinkedIn / WhatsApp / Image / PDF
@@ -338,7 +338,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="h-6 w-6"
+                    className="h-6 w-6 hover:scale-[1.02] transition-transform"
                     onClick={() => {
                       setShowAiInput(false)
                       setAiText("")
@@ -363,7 +363,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                       type="button"
                       variant="outline"
                       size="sm"
-                      className="gap-2"
+                      className="gap-2 hover:scale-[1.02] transition-transform"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={isProcessingFile}
                     >
@@ -415,7 +415,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                   type="button"
                   onClick={handleAiExtract}
                   disabled={isExtracting || !aiText.trim() || isProcessingFile}
-                  className="w-full gap-2"
+                  className="w-full gap-2 hover:scale-[1.02] transition-transform"
                 >
                   {isExtracting ? (
                     <>
@@ -583,7 +583,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                 onChange={(e) => setSkillInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addSkill())}
               />
-              <Button type="button" size="icon" onClick={addSkill}>
+              <Button type="button" size="icon" onClick={addSkill} className="hover:scale-[1.02] transition-transform">
                 <Plus className="h-4 w-4" />
               </Button>
             </div>
@@ -608,7 +608,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                 onChange={(e) => setRequirementInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addRequirement())}
               />
-              <Button type="button" size="icon" onClick={addRequirement}>
+              <Button type="button" size="icon" onClick={addRequirement} className="hover:scale-[1.02] transition-transform">
                 <Plus className="h-4 w-4" />
               </Button>
             </div>
@@ -682,10 +682,10 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
           </div>
 
           <div className="flex justify-end gap-2 pt-4">
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="outline" onClick={onClose} className="hover:scale-[1.02] transition-transform">
               Cancel
             </Button>
-            <Button type="submit" disabled={isLoading}>
+            <Button type="submit" disabled={isLoading} className="hover:scale-[1.02] transition-transform">
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {job ? "Update Job" : "Create Job"}
             </Button>

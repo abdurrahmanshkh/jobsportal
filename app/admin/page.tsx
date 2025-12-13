@@ -136,11 +136,11 @@ export default function AdminDashboard() {
               {mounted && adminName && <p className="text-muted-foreground">Welcome back, {adminName}</p>}
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="default" onClick={fetchJobs}>
+              <Button variant="outline" size="default" onClick={fetchJobs} className="hover:scale-[1.02] transition-transform">
                 <RefreshCw className="mr-2 h-4 w-4" />
                 Refresh
               </Button>
-              <Button variant="outline" size="default" onClick={handleExportCSV}>
+              <Button variant="outline" size="default" onClick={handleExportCSV} className="hover:scale-[1.02] transition-transform">
                 <Download className="mr-2 h-4 w-4" />
                 Export CSV
               </Button>
@@ -150,11 +150,12 @@ export default function AdminDashboard() {
                   setEditingJob(null)
                   setIsFormOpen(true)
                 }}
+                className="hover:scale-[1.02] transition-transform"
               >
                 <Plus className="mr-2 h-4 w-4" />
                 Add Job
               </Button>
-              <Button variant="destructive" size="default" onClick={handleLogout}>
+              <Button variant="destructive" size="default" onClick={handleLogout} className="hover:scale-[1.02] transition-transform">
                 <LogOut className="mr-2 h-4 w-4" />
                 Logout
               </Button>
