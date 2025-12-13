@@ -37,7 +37,7 @@ export default function ContactPage() {
                   <div className="space-y-4">
                     <a
                       href="mailto:as31@somaiya.edu"
-                      className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-background/60"
+                      className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-background/60 hover:scale-[1.02] transition-transform"
                     >
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-500">
                         <Mail className="h-5 w-5 text-white" />
@@ -50,7 +50,7 @@ export default function ContactPage() {
 
                     <a
                       href="tel:+919653332540"
-                      className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-background/60"
+                      className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-background/60 hover:scale-[1.02] transition-transform"
                     >
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-green-500 to-teal-500">
                         <Phone className="h-5 w-5 text-white" />
@@ -65,7 +65,7 @@ export default function ContactPage() {
                       href="https://wa.me/919653332540"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-background/60"
+                      className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-background/60 hover:scale-[1.02] transition-transform"
                     >
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-green-400 to-green-600">
                         <MessageSquare className="h-5 w-5 text-white" />
@@ -88,7 +88,7 @@ export default function ContactPage() {
                       href="https://abdurrahmanshkh.vercel.app/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-background/60"
+                      className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-background/60 hover:scale-[1.02] transition-transform"
                     >
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-500">
                         <Globe className="h-5 w-5 text-white" />
@@ -103,7 +103,7 @@ export default function ContactPage() {
                       href="https://www.linkedin.com/in/abdurrahmanshkh/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-background/60"
+                      className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-background/60 hover:scale-[1.02] transition-transform"
                     >
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-blue-700">
                         <Linkedin className="h-5 w-5 text-white" />
@@ -118,7 +118,7 @@ export default function ContactPage() {
                       href="https://github.com/abdurrahmanshkh"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-background/60"
+                      className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-background/60 hover:scale-[1.02] transition-transform"
                     >
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800">
                         <Github className="h-5 w-5 text-white" />
@@ -149,14 +149,14 @@ export default function ContactPage() {
                   <Button
                     asChild
                     size="lg"
-                    className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                    className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 hover:scale-[1.02] transition-transform"
                   >
                     <a href="mailto:as31@somaiya.edu?subject=Post a Job on hireAIble">
                       <Mail className="mr-2 h-4 w-4" />
                       Email Me
                     </a>
                   </Button>
-                  <Button asChild size="lg" variant="outline">
+                  <Button asChild size="lg" variant="outline" className="hover:scale-[1.02] transition-transform">
                     <a
                       href="https://wa.me/919653332540?text=Hi! I'd like to post a job on hireAIble"
                       target="_blank"
@@ -174,7 +174,7 @@ export default function ContactPage() {
             <div className="mt-12 text-center">
               <h3 className="mb-4 text-xl font-semibold text-foreground">How Can I Help?</h3>
               <div className="grid gap-4 md:grid-cols-3">
-                <Card className="border bg-gradient-to-br from-blue-50/50 to-blue-100/50 dark:from-blue-950/10 dark:to-blue-900/20">
+                <Card className="border bg-gradient-to-br from-blue-50/50 to-blue-100/50 dark:from-blue-950/10 dark:to-blue-900/20 hover:scale-[1.02] transition-transform">
                   <CardContent className="p-6">
                     <h4 className="mb-2 font-semibold text-foreground">Technical Issues</h4>
                     <p className="text-sm text-muted-foreground">
@@ -182,7 +182,7 @@ export default function ContactPage() {
                     </p>
                   </CardContent>
                 </Card>
-                <Card className="border bg-gradient-to-br from-purple-50/50 to-purple-100/50 dark:from-purple-950/10 dark:to-purple-900/20">
+                <Card className="border bg-gradient-to-br from-purple-50/50 to-purple-100/50 dark:from-purple-950/10 dark:to-purple-900/20 hover:scale-[1.02] transition-transform">
                   <CardContent className="p-6">
                     <h4 className="mb-2 font-semibold text-foreground">Feedback & Suggestions</h4>
                     <p className="text-sm text-muted-foreground">
@@ -190,7 +190,7 @@ export default function ContactPage() {
                     </p>
                   </CardContent>
                 </Card>
-                <Card className="border bg-gradient-to-br from-pink-50/50 to-pink-100/50 dark:from-pink-950/10 dark:to-pink-900/20">
+                <Card className="border bg-gradient-to-br from-pink-50/50 to-pink-100/50 dark:from-pink-950/10 dark:to-pink-900/20 hover:scale-[1.02] transition-transform">
                   <CardContent className="p-6">
                     <h4 className="mb-2 font-semibold text-foreground">Job Posting</h4>
                     <p className="text-sm text-muted-foreground">
