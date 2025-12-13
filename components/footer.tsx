@@ -23,18 +23,18 @@ export function Footer() {
           </div>
 
           <div className="flex gap-6 text-sm text-muted-foreground">
-            <Link href="/" className="transition-colors hover:text-foreground">
+            <Link href="/" className="transition-colors hover:text-foreground hover:scale-[1.02] transition-transform">
               Home
             </Link>
-            <Link href="/jobs" className="transition-colors hover:text-foreground">
+            <Link href="/jobs" className="transition-colors hover:text-foreground hover:scale-[1.02] transition-transform">
               Jobs
             </Link>
-            <Link href="/contact" className="transition-colors hover:text-foreground">
+            <Link href="/contact" className="transition-colors hover:text-foreground hover:scale-[1.02] transition-transform">
               Contact
             </Link>
           </div>
 
-          <p className="text-center text-sm text-muted-foreground">
+          <p className="text-center text-sm text-muted-foregroundhover:scale-[1.02] transition-transform">
             Built by{" "}
             <a
               href="https://abdurrahmanshkh.vercel.app/"
