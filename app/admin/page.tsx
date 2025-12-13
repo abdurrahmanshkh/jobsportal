@@ -132,19 +132,20 @@ export default function AdminDashboard() {
         <div className="container mx-auto px-4">
           <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">Admin Dashboard</h1>
+              <h1 className="text-3xl font-bold text-foreground">Job Management Dashboard</h1>
               {mounted && adminName && <p className="text-muted-foreground">Welcome back, {adminName}</p>}
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" onClick={fetchJobs}>
+              <Button variant="outline" size="default" onClick={fetchJobs}>
                 <RefreshCw className="mr-2 h-4 w-4" />
                 Refresh
               </Button>
-              <Button variant="outline" size="sm" onClick={handleExportCSV}>
+              <Button variant="outline" size="default" onClick={handleExportCSV}>
                 <Download className="mr-2 h-4 w-4" />
                 Export CSV
               </Button>
               <Button
+                size="default"
                 onClick={() => {
                   setEditingJob(null)
                   setIsFormOpen(true)
@@ -153,7 +154,7 @@ export default function AdminDashboard() {
                 <Plus className="mr-2 h-4 w-4" />
                 Add Job
               </Button>
-              <Button variant="destructive" size="sm" onClick={handleLogout}>
+              <Button variant="destructive" size="default" onClick={handleLogout}>
                 <LogOut className="mr-2 h-4 w-4" />
                 Logout
               </Button>

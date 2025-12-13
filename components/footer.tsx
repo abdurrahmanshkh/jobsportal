@@ -4,7 +4,7 @@ import { Sparkles } from "lucide-react"
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-muted/30">
+    <footer className="border-t border-border bg-gradient-to-br from-muted/30 via-muted/20 to-background">
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
           <div className="flex items-center gap-2">
@@ -23,14 +23,14 @@ export function Footer() {
           </div>
 
           <div className="flex gap-6 text-sm text-muted-foreground">
-            <Link href="/" className="hover:text-foreground">
+            <Link href="/" className="transition-colors hover:text-foreground">
               Home
             </Link>
-            <Link href="/jobs" className="hover:text-foreground">
+            <Link href="/jobs" className="transition-colors hover:text-foreground">
               Jobs
             </Link>
-            <Link href="/admin" className="hover:text-foreground">
-              Admin
+            <Link href="/contact" className="transition-colors hover:text-foreground">
+              Contact
             </Link>
           </div>
 
@@ -40,7 +40,7 @@ export function Footer() {
               href="https://abdurrahmanshkh.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-primary hover:underline"
+              className="font-medium text-primary transition-colors hover:underline"
             >
               Abdur Rehman Shaikh
             </a>

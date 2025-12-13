@@ -361,7 +361,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                     />
                     <Button
                       type="button"
-                      variant="secondary"
+                      variant="outline"
                       size="sm"
                       className="gap-2"
                       onClick={() => fileInputRef.current?.click()}

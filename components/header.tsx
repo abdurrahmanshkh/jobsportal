@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Search, Sparkles } from "lucide-react"
+import { Search, Sparkles, Mail } from "lucide-react"
 
 export function Header() {
   return (
@@ -29,10 +29,11 @@ export function Header() {
             <span className="hidden sm:inline">Browse Jobs</span>
           </Link>
           <Link
-            href="/admin"
-            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            href="/contact"
+            className="flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
-            Admin
+            <Mail className="h-4 w-4" />
+            <span className="hidden sm:inline">Contact</span>
           </Link>
         </nav>
       </div>
