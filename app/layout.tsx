@@ -8,22 +8,32 @@ import "./globals.css"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Referly — Curated Job Referrals",
+  title: "hireAIble — AI-powered job discovery that makes you hireAIble",
   description:
-    "Curated job referrals — one link, every opportunity. Find hand-picked job opportunities shared by professionals.",
+    "AI-first job search platform that makes you more hireable. Upload your resume for AI-powered job matching, career recommendations, and personalized job discovery.",
   generator: "Next.js",
-  keywords: ["jobs", "referrals", "careers", "job board", "hiring"],
+  keywords: [
+    "jobs",
+    "AI job search",
+    "resume analyzer",
+    "careers",
+    "job board",
+    "hiring",
+    "AI recruitment",
+    "job matching",
+    "career recommendations",
+  ],
   authors: [{ name: "Abdur Rehman Shaikh", url: "https://abdurrahmanshkh.vercel.app/" }],
   openGraph: {
-    title: "Referly — Curated Job Referrals",
-    description: "Curated job referrals — one link, every opportunity.",
+    title: "hireAIble — AI-powered job discovery that makes you hireAIble",
+    description: "AI-first job search platform with intelligent job matching and career recommendations.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Referly — Curated Job Referrals",
-    description: "Curated job referrals — one link, every opportunity.",
+    title: "hireAIble — AI-powered job discovery that makes you hireAIble",
+    description: "AI-first job search platform with intelligent job matching and career recommendations.",
   },
   icons: {
     icon: "/logo.svg",

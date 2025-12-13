@@ -1,11 +1,33 @@
 # Changelog
 
-All notable changes to Referly will be documented in this file.
+All notable changes to hireAIble will be documented in this file.
+
+## [2.0.0] - 2024-12-14
+
+### Added
+- AI-powered resume analysis with Gemini 2.0 Flash
+- AI job description search from natural language input
+- Resume quality scoring and career recommendations
+- Skill gap analysis and certification suggestions
+- AI autofill for admin job posting from LinkedIn/WhatsApp
+- PDF and image upload with client-side text extraction
+- Tesseract.js for OCR from images
+- PDF.js for PDF text extraction
+- Automatic job filter application from AI analysis
+- localStorage persistence for user profiles
+- Career advancement strategies from AI
+
+### Changed
+- Rebranded from Referly to hireAIble
+- Updated all metadata and SEO tags
+- Enhanced hero section with AI focus
+- Updated features section to highlight AI capabilities
+- Improved filter design for mobile and desktop
 
 ## [1.0.0] - 2024-12-09
 
 ### Added
-- Initial release of Referly job portal
+- Initial release of hireAIble job portal
 - Public pages: Home, Jobs list, Job detail
 - Admin dashboard with login, job management
 - Full-text search across jobs
@@ -35,13 +57,16 @@ All notable changes to Referly will be documented in this file.
 
 ```plaintext file=".env.example"
 # MongoDB connection string
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/referly
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/hireable
 
 # Public URL of the site (for SEO and sharing)
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 # Secret for JWT token signing (use a strong random string in production)
-JWT_SECRET=referly-secret-key-change-in-production
+JWT_SECRET=hireable-secret-key-change-in-production
+
+# Google Gemini API key for AI features
+GEMINI_API_KEY=your-gemini-api-key-here
 
 # Secret for seed endpoint in production (optional)
 SEED_SECRET=your-seed-secret

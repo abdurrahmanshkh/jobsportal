@@ -9,7 +9,8 @@ export function ShareBanner() {
   const [shareHref, setShareHref] = useState<string | null>(null)
 
   useEffect(() => {
-    const text = "Check out Referly - Curated job referrals from professionals!"
+    const text = "Check out hireAIble - AI-powered job discovery that makes you more hireable!"
+    // </CHANGE>
     const siteUrl = window.location.origin
 
     const encodedText = encodeURIComponent(text)
@@ -24,8 +25,9 @@ export function ShareBanner() {
     <div className="bg-primary text-primary-foreground">
       <div className="container mx-auto flex items-center justify-between gap-4 px-4 py-2">
         <p className="text-sm">
-          Share Referly with your network to help more job seekers find opportunities!
+          Share hireAIble with your network to help more job seekers discover AI-powered opportunities!
         </p>
+        {/* </CHANGE> */}
 
         <div className="flex items-center gap-2">
           <Button size="sm" variant="secondary" className="gap-1" asChild>

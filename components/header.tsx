@@ -1,16 +1,22 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Search } from "lucide-react"
+import { Search, Sparkles } from "lucide-react"
 
 export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2">
-          <Image src="/logo.svg" alt="Referly" width={40} height={40} className="h-10 w-10" />
+          <Image src="/logo.svg" alt="hireAIble" width={40} height={40} className="h-10 w-10" />
           <div className="flex flex-col">
-            <span className="text-xl font-bold text-foreground">Referly</span>
-            <span className="hidden text-xs text-muted-foreground sm:block">Curated job referrals</span>
+            <span className="text-xl font-bold text-foreground">
+              hire<span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">AI</span>
+              ble
+            </span>
+            <span className="hidden text-xs text-muted-foreground sm:flex sm:items-center sm:gap-1">
+              <Sparkles className="h-3 w-3" />
+              AI-first job search
+            </span>
           </div>
         </Link>
 

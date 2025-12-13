@@ -50,11 +50,14 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <section className="border-b border-border bg-gradient-to-b from-muted/50 to-background py-16 md:py-24">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl">
-              Find Your Next Opportunity
+              AI-Powered Job Discovery That Makes You{" "}
+              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                hireAIble
+              </span>
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-pretty text-lg text-muted-foreground md:text-xl">
-              Curated job referrals — one link, every opportunity. Discover hand-picked positions shared by
-              professionals in the industry.
+              Upload your resume for instant AI-powered job matching, career recommendations, and personalized
+              opportunities that fit your profile perfectly.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Button size="lg" asChild>

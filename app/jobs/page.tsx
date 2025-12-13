@@ -14,8 +14,9 @@ import type { IJob } from "@/models/Job"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Browse Jobs — Referly",
-  description: "Find your next opportunity. Browse curated job listings from professionals across industries.",
+  title: "Browse Jobs — hireAIble",
+  description:
+    "Find your next opportunity with AI-powered job search. Browse curated job listings with intelligent matching and career recommendations.",
 }
 
 interface JobsPageProps {

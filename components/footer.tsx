@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import { Sparkles } from "lucide-react"
 
 export function Footer() {
   return (
@@ -7,10 +8,17 @@ export function Footer() {
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
           <div className="flex items-center gap-2">
-            <Image src="/logo.svg" alt="Referly" width={32} height={32} className="h-8 w-8" />
+            <Image src="/logo.svg" alt="hireAIble" width={32} height={32} className="h-8 w-8" />
             <div>
-              <p className="text-sm font-semibold text-foreground">Referly</p>
-              <p className="text-xs text-muted-foreground">Curated job referrals — one link, every opportunity.</p>
+              <p className="text-sm font-semibold text-foreground">
+                hire
+                <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">AI</span>
+                ble
+              </p>
+              <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                <Sparkles className="h-3 w-3" />
+                AI-powered job discovery that makes you hireAIble
+              </p>
             </div>
           </div>
 

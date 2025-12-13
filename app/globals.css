@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Referly Color Palette */
+  /* hireAIble Color Palette */
   --background: oklch(0.98 0.005 260);
   --foreground: oklch(0.13 0.03 260);
   --card: oklch(1 0 0);
