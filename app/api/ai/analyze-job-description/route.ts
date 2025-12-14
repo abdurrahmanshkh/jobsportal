@@ -31,7 +31,7 @@ Extract job search filters:
 - preferredLocations: Array of locations mentioned (use ["Remote"] if remote is mentioned, ["Any"] if not specified)
 - preferredJobTypes: Array from (Full-time, Part-time, Contract, Internship, Temporary) - default to ["Full-time"] if unclear
 - industryPreferences: Array of industries/domains mentioned
-- salaryExpectation: Number (estimate based on their description, in USD annually - default to 60000 if unclear)
+- salaryExpectation: Number (estimate based on their description, in INR annually - default to 600000 if unclear)
 - remotePreference: Boolean - true if they mention remote work, WFH, work from home, distributed, or similar terms
 
 Respond ONLY with valid JSON in this exact format (no analysis, no recommendations):

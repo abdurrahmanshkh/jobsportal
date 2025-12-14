@@ -104,7 +104,7 @@ export default function AdminDashboard() {
       job.maxExperience || "",
       job.salary?.min || "",
       job.salary?.max || "",
-      job.salary?.currency || "USD",
+      job.salary?.currency || "INR",
       job.description.replace(/"/g, '""'),
       (job.requirements || []).join("; "),
       (job.skills || []).join("; "),

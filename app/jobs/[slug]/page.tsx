@@ -76,7 +76,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
 
   const formatSalary = () => {
     if (!job.salary?.min && !job.salary?.max) return null
-    const currency = job.salary.currency || "USD"
+    const currency = job.salary.currency || "INR"
     if (job.salary.min && job.salary.max) {
       return `${currency} ${job.salary.min.toLocaleString()} - ${job.salary.max.toLocaleString()}`
     }
@@ -119,7 +119,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
     baseSalary: salary
       ? {
           "@type": "MonetaryAmount",
-          currency: job.salary?.currency || "USD",
+          currency: job.salary?.currency || "INR",
           value: {
             "@type": "QuantitativeValue",
             minValue: job.salary?.min,

@@ -45,7 +45,7 @@ const JobSchema = new Schema<IJob>(
     salary: {
       min: { type: Number },
       max: { type: Number },
-      currency: { type: String, default: "USD" },
+      currency: { type: String, default: "INR" },
     },
     description: { type: String, required: true },
     requirements: [{ type: String }],

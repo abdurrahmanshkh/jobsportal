@@ -12,7 +12,7 @@ interface JobCardProps {
 export function JobCard({ job }: JobCardProps) {
   const formatSalary = () => {
     if (!job.salary?.min && !job.salary?.max) return null
-    const currency = job.salary.currency || "USD"
+    const currency = job.salary.currency || "INR"
     if (job.salary.min && job.salary.max) {
       return `${currency} ${job.salary.min.toLocaleString()} - ${job.salary.max.toLocaleString()}`
     }

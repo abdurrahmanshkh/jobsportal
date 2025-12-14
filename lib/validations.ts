@@ -21,7 +21,7 @@ export const jobSchema = z.object({
     .object({
       min: z.number().optional(),
       max: z.number().optional(),
-      currency: z.string().optional().default("USD"),
+      currency: z.string().optional().default("INR"),
     })
     .optional(),
   description: z.string().min(10, "Description must be at least 10 characters"),

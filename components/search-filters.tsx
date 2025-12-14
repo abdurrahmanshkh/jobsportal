@@ -243,7 +243,7 @@ export function SearchFilters() {
                 {/* Minimum Salary */}
                 <div className="space-y-2">
                   <Label htmlFor="salaryMin" className="text-sm font-medium">
-                    Minimum Salary (USD)
+                    Minimum Salary (INR)
                   </Label>
                   <Input
                     id="salaryMin"

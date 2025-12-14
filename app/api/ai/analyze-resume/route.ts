@@ -40,7 +40,7 @@ Extract the following information and provide critical analysis:
    - preferredLocations: Array of locations from resume or "Remote" if remote work is mentioned
    - preferredJobTypes: Array from [Full-time, Part-time, Contract, Internship, Temporary]
    - industryPreferences: Array of industries/domains
-   - salaryExpectation: Estimated annual salary in USD based on experience and skills
+   - salaryExpectation: Estimated annual salary in INR based on experience and skills
    - remotePreference: Boolean - true if resume mentions remote work, WFH, or distributed teams
 
 3. Resume Quality Score (0-100):
