@@ -316,13 +316,14 @@ export function ResumeAnalyzer() {
                       setActiveMode("resume")
                       setIsExpanded(true)
                     }}
+                    className="hover:scale-[1.02] transition-transform"
                   >
                     View
                   </Button>
-                  <Button size="sm" onClick={() => applyFiltersToSearch("resume")}>
+                  <Button size="sm" onClick={() => applyFiltersToSearch("resume")} className="hover:scale-[1.02] transition-transform">
                     Apply Filters
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => clearAnalysis("resume")}>
+                  <Button size="sm" variant="ghost" onClick={() => clearAnalysis("resume")} className="hover:scale-[1.02] transition-transform">
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
@@ -342,13 +343,14 @@ export function ResumeAnalyzer() {
                       setActiveMode("jobSearch")
                       setIsExpanded(true)
                     }}
+                    className="hover:scale-[1.02] transition-transform"
                   >
                     View
                   </Button>
-                  <Button size="sm" onClick={() => applyFiltersToSearch("jobSearch")}>
+                  <Button size="sm" onClick={() => applyFiltersToSearch("jobSearch")} className="hover:scale-[1.02] transition-transform">
                     Apply Filters
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => clearAnalysis("jobSearch")}>
+                  <Button size="sm" variant="ghost" onClick={() => clearAnalysis("jobSearch")} className="hover:scale-[1.02] transition-transform">
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
@@ -445,7 +447,7 @@ export function ResumeAnalyzer() {
                 <Button
                   onClick={handleTextAnalysis}
                   disabled={isAnalyzing || jobDescription.trim().length < 50}
-                  className="w-full gap-2"
+                  className="w-full gap-2 hover:scale-[1.02] transition-transform"
                   size="lg"
                 >
                   {isAnalyzing ? (
@@ -466,15 +468,15 @@ export function ResumeAnalyzer() {
         ) : (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <Button onClick={() => applyFiltersToSearch(activeMode!)} size="lg" className="gap-2">
+              <Button onClick={() => applyFiltersToSearch(activeMode!)} size="lg" className="gap-2 hover:scale-[1.02] transition-transform">
                 <Target className="h-4 w-4" />
                 Apply AI Filters to Search
               </Button>
-              <Button onClick={() => setIsExpanded(!isExpanded)} variant="outline" size="lg" className="gap-2">
+              <Button onClick={() => setIsExpanded(!isExpanded)} variant="outline" size="lg" className="gap-2 hover:scale-[1.02] transition-transform">
                 {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                 {isExpanded ? "Hide" : "View"} Details
               </Button>
-              <Button onClick={() => clearAnalysis(activeMode!)} variant="ghost" size="lg" className="gap-2">
+              <Button onClick={() => clearAnalysis(activeMode!)} variant="ghost" size="lg" className="gap-2 hover:scale-[1.02] transition-transform">
                 <X className="h-4 w-4" />
                 Remove
               </Button>
@@ -485,7 +487,7 @@ export function ResumeAnalyzer() {
                 }}
                 variant="outline"
                 size="lg"
-                className="gap-2"
+                className="gap-2 hover:scale-[1.02] transition-transform"
               >
                 <Sparkles className="h-4 w-4" />
                 New Search
