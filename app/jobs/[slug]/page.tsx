@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: JobDetailPageProps): Promise<
 
   const title = `${job.title} at ${job.company} — hireAIble`
   const description = truncateText(job.description.replace(/[#*_]/g, ""), 160)
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hireable.vercel.app"
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hireaible.vercel.app"
   const url = `${siteUrl}/jobs/${slug}`
 
   return {
@@ -71,7 +71,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
     notFound()
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hireable.vercel.app"
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hireaible.vercel.app"
   const jobUrl = `${siteUrl}/jobs/${slug}`
 
   const formatSalary = () => {

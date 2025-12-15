@@ -40,7 +40,7 @@ hireAIble is an AI-first job search platform that uses intelligent resume analys
 
 1. Clone the repository:
 \`\`\`bash
-git clone https://github.com/yourusername/hireable.git
+git clone https://github.com/abdurrahmanshkh/jobsportal.git
 cd hireable
 \`\`\`
 
