@@ -68,5 +68,8 @@ JWT_SECRET=hireable-secret-key-change-in-production
 # Google Gemini API key for AI features
 GEMINI_API_KEY=your-gemini-api-key-here
 
+# Admin Password for login
+ADMIN_PASSWORD=your-admin-password
+
 # Secret for seed endpoint in production (optional)
 SEED_SECRET=your-seed-secret

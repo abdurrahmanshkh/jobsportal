@@ -59,6 +59,7 @@ cp .env.example .env.local
 MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/hireable
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 JWT_SECRET=your-secret-key-change-in-production
+ADMIN_PASSWORD=your-admin-password
 SEED_SECRET=your-seed-secret-for-production
 GEMINI_API_KEY=your-gemini-api-key
 \`\`\`
@@ -86,7 +87,7 @@ http://yoursite.com/api/jobs/seed?secret=YOUR_SEED_SECRET
 
 1. Navigate to `/admin/login`
 2. Enter your name and phone number
-3. Password: `KTMRA2025`
+3. Password: Enter Admin password as set in env variables
 4. After login, you can create, edit, and delete jobs
 5. Use AI Autofill to extract job details from LinkedIn posts, WhatsApp messages, PDFs, or images
 
@@ -128,6 +129,7 @@ http://yoursite.com/api/jobs/seed?secret=YOUR_SEED_SECRET
 | NEXT_PUBLIC_SITE_URL | Public URL of the site | Yes |
 | JWT_SECRET | Secret for JWT signing | Yes |
 | GEMINI_API_KEY | Google Gemini API key for AI features | Yes |
+| ADMIN_PASSWORD | Password for admin panel login | Yes |
 | SEED_SECRET | Secret for production seeding | No |
 
 ## Deployment to Vercel
@@ -139,6 +141,7 @@ http://yoursite.com/api/jobs/seed?secret=YOUR_SEED_SECRET
    - `NEXT_PUBLIC_SITE_URL` (your Vercel URL)
    - `JWT_SECRET`
    - `GEMINI_API_KEY`
+   - `ADMIN_PASSWORD`
    - `SEED_SECRET` (optional)
 4. Deploy!
 
@@ -151,6 +154,7 @@ MONGODB_URI=mongodb+srv://...
 NEXT_PUBLIC_SITE_URL=https://your-app.vercel.app
 JWT_SECRET=your-production-secret
 GEMINI_API_KEY=your-gemini-api-key
+ADMIN_PASSWORD=your-admin-password
 SEED_SECRET=your-seed-secret
 \`\`\`
 

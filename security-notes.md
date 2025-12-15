@@ -3,7 +3,7 @@
 ## Authentication
 
 ### Fixed Password
-- The admin password is fixed to `KTMRA2025` as per requirements
+- The admin password is fixed in the env variables
 - Password verification happens server-side only
 - Password is **never** stored in localStorage (only name and phone)
 

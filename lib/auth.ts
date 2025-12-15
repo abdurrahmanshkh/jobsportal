@@ -1,7 +1,7 @@
 import { SignJWT, jwtVerify } from "jose"
 
 const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET || "referly-secret-key-change-in-production")
-const ADMIN_PASSWORD = "KTMRA2025"
+const ADMIN_PASSWORD =  process.env.ADMIN_PASSWORD
 
 export async function verifyPassword(password: string): Promise<boolean> {
   return password === ADMIN_PASSWORD
@@ -11,7 +11,7 @@ export async function createToken(payload: { name: string; phone: string }): Pro
   return new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("24h")
+    .setExpirationTime("168h")
     .sign(JWT_SECRET)
 }
 
