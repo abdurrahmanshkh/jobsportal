@@ -307,7 +307,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                       <p className="mb-3 text-sm font-medium text-foreground">Share this job</p>
                       <ShareButtons
                         url={jobUrl}
-                        title={`${job.title} at ${job.company}`}
+                        title={`New Job Opportunity Alert! Check out the full details and apply here:\n`}
                         description={truncateText(job.description, 100)}
                       />
                     </div>

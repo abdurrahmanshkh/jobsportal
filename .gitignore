@@ -135,4 +135,4 @@ Thumbs.db
 .firebaserc
 .aws/
 .aws-config
-next-env.d.ts
+*.d.ts
