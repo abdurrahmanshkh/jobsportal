@@ -44,10 +44,12 @@ export async function GET(req: Request) {
             fontFamily: fontStack,
           }}
         >
-          {/* Left: text content */}
+          {/* LEFT COLUMN */}
           <div style={{ display: "flex", flexDirection: "column", gap: 18, width: "72%" }}>
+            
+            {/* Header Row: Logo + Company Info */}
             <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-              {/* Brand / small logo */}
+              {/* Logo Box */}
               <div
                 style={{
                   width: 80,
@@ -81,22 +83,25 @@ export async function GET(req: Request) {
                 )}
               </div>
 
+              {/* Company Text Stack */}
               <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                 <div style={{ fontSize: 20, fontWeight: 700, color: soft }}>{take(company, 40)}</div>
                 <div style={{ fontSize: 14, color: "rgba(255,255,255,0.85)" }}>{take(location, 60)}</div>
               </div>
             </div>
 
+            {/* Job Title */}
             <div style={{ fontSize: 44, fontWeight: 800, lineHeight: 1.05, color: "white" }}>
               {take(title, 80)}
             </div>
 
-            <div style={{ fontSize: 18, color: "rgba(255,255,255,0.9)" }}>
-              {salary ? <strong>{salary} · </strong> : null}
+            {/* ERROR FIX 1: Added display: flex here */}
+            <div style={{ display: "flex", flexDirection: "row", alignItems: "center", fontSize: 18, color: "rgba(255,255,255,0.9)" }}>
+              {salary ? <strong style={{ marginRight: 8 }}>{salary} · </strong> : null}
               <span>{skills ? take(skills, 140) : "Apply now — view full job details"}</span>
             </div>
 
-            {/* skill chips */}
+            {/* Skill Chips */}
             {skills ? (
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
                 {skills.split(",").slice(0, 6).map((s, i) => (
@@ -118,7 +123,7 @@ export async function GET(req: Request) {
             ) : null}
           </div>
 
-          {/* Right: subtle brand block */}
+          {/* RIGHT COLUMN */}
           <div
             style={{
               width: "28%",
@@ -128,14 +133,15 @@ export async function GET(req: Request) {
               alignItems: "flex-end",
             }}
           >
-            <div style={{ textAlign: "right", display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
+            {/* ERROR FIX 2: Added display: flex and flexDirection: column here */}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
               <div style={{ fontSize: 14, color: "rgba(255,255,255,0.85)", fontWeight: 700 }}>hireAIble</div>
               <div style={{ fontSize: 12, color: "rgba(255,255,255,0.7)", marginTop: 8 }}>
                 AI-powered job discovery
               </div>
             </div>
 
-            <div style={{ textAlign: "right", marginTop: 12 }}>
+            <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 12 }}>
               <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)" }}>Open roles • SEO-ready job pages</div>
             </div>
           </div>
