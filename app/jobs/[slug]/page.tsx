@@ -1,3 +1,4 @@
+// app/jobs/[slug]/page.tsx
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import type { Metadata } from "next"
@@ -26,6 +27,10 @@ async function getJob(slug: string) {
   return JSON.parse(JSON.stringify(job))
 }
 
+function safeEncode(v?: string) {
+  return encodeURIComponent((v || "").slice(0, 200))
+}
+
 export async function generateMetadata({ params }: JobDetailPageProps): Promise<Metadata> {
   const { slug } = await params
   const job = await getJob(slug)
@@ -41,6 +46,25 @@ export async function generateMetadata({ params }: JobDetailPageProps): Promise<
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hireaible.vercel.app"
   const url = `${siteUrl}/jobs/${slug}`
 
+  // Build a dynamic OG image URL with essential fields (encoded).
+  // We avoid fetching DB from the image route — we pass job data in query params.
+  const skills = (job.skills || []).slice(0, 6).join(", ")
+  const salaryText = job.salary
+    ? job.salary.min && job.salary.max
+      ? `${job.salary.currency || "INR"} ${job.salary.min}-${job.salary.max}`
+      : job.salary.min
+      ? `${job.salary.currency || "INR"} ${job.salary.min}+`
+      : job.salary.max
+      ? `Up to ${job.salary.currency || "INR"} ${job.salary.max}`
+      : ""
+    : ""
+
+  const ogImageUrl = `${siteUrl}/api/og?title=${safeEncode(job.title)}&company=${safeEncode(
+    job.company
+  )}&location=${safeEncode(job.location)}&skills=${safeEncode(skills)}&salary=${safeEncode(
+    salaryText
+  )}&logo=${safeEncode(job.logoUrl || "")}`
+
   return {
     title,
     description,
@@ -49,13 +73,21 @@ export async function generateMetadata({ params }: JobDetailPageProps): Promise<
       description,
       url,
       type: "article",
-      images: [`${siteUrl}/og-default.jpg`],
+      // point to the dynamic OG image endpoint
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${job.title} at ${job.company}`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`${siteUrl}/og-default.jpg`],
+      images: [ogImageUrl],
     },
     alternates: {
       canonical: url,
@@ -63,6 +95,7 @@ export async function generateMetadata({ params }: JobDetailPageProps): Promise<
   }
 }
 
+// (rest of the file unchanged — your existing JobDetailPage component stays the same)
 export default async function JobDetailPage({ params }: JobDetailPageProps) {
   const { slug } = await params
   const job = await getJob(slug)
