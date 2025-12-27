@@ -1,3 +1,4 @@
+// app/api/ai/analyze-resume/route.ts
 import { NextResponse } from "next/server"
 import { GoogleGenerativeAI } from "@google/generative-ai"
 
@@ -18,50 +19,60 @@ export async function POST(request: Request) {
       )
     }
 
+    // Use the cost-efficient flash-lite variant
     const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" })
 
-    const prompt = `You are a senior HR professional from a top multinational company (FAANG level). Analyze this resume thoroughly and provide comprehensive feedback.
+    // Comprehensive, role-adaptive prompt (covers many roles and instructs to adapt to unknown roles)
+    const prompt = `
+You are a senior HR professional / hiring manager at a top multinational (FAANG-level). Analyze the resume text between <<RESUME_START>> and <<RESUME_END>> and return ONLY valid JSON that exactly matches the required response format (no extra keys, no commentary).
+
+CRITICAL: Detect the candidate's primary role(s) and seniority and adapt all parts of your analysis to that role. Use role-specific rubrics (examples below) and if the resume describes a role not listed, automatically map it to the closest category and tailor recommendations accordingly.
+
+Example role categories to consider (not exhaustive — adapt automatically to others):
+- Software Engineering (Frontend, Backend, Fullstack, Mobile, Embedded, Game, Graphics)
+- Data & ML (Data Engineer, Data Scientist, ML Engineer, Research Scientist)
+- DevOps / SRE / Cloud / Infrastructure / Security
+- QA / Test Engineering / Automation / Performance
+- Product (Product Manager, Associate PM, Growth PM)
+- UX / UI / Visual / Motion / Service / Product Design
+- Design Engineering (Figma/Protoyping / Design Systems)
+- Marketing (Growth, Content, Brand, Performance/SEM/SEO, Social)
+- Sales & BizDev (Inside Sales, Enterprise Sales, Account Executive, SDR/BDR, Channel/Partnerships, Customer Success)
+- Finance / Accounting / FP&A / Risk / Audit
+- Operations / Supply Chain / Logistics / Procurement
+- HR / Talent / Recruiting / L&D
+- Legal / Compliance / Contracts
+- Consulting / Strategy / Management
+- Healthcare / Clinical / Pharma / Medical Affairs
+- Education / Instructional Design / Research / Academia
+- Creative / Content / Copywriting / Multimedia / Video / Audio
+- Retail / Hospitality / Real Estate / FMCG / Manufacturing
+If you encounter an uncommon role, infer the role's core function (engineering, data, product, sales, marketing, design, operations, etc.) and apply that rubric.
+
+Role-specific rubric highlights (tailor advice):
+- Engineering: code quality, architecture, systems design, testing, CI/CD, infra, OSS/GitHub presence, quantifiable impact.
+- Data/ML: data pipelines, modeling, metrics, experiments, reproducibility, model performance, tools (Spark, SQL, Python, PyTorch/TensorFlow).
+- DevOps/SRE: uptime/SLAs, automation, monitoring, IaC, cloud (AWS/GCP/Azure), incident response.
+- Design: portfolio links, case studies, process, outcomes, tools (Figma/Sketch/Adobe).
+- Marketing: campaign metrics, channel mix, ROI/CPA, analytics, SEO/SEM, martech stacks.
+- Sales: quota attainment, deal sizes, pipeline, CRM, enterprise vs SMB focus.
+- Product: roadmap ownership, KPIs, product outcomes, experiments, cross-functional leadership.
+- Operations/Finance/HR: process metrics, cost savings, scale, compliance outcomes.
+
+Formatting & scoring:
+- Be strict: resumeScore 0–100 (integer). Evaluate format, clarity, relevance, metrics, and role fit.
+- Provide 3–5 concise strengths, 3–5 critical weaknesses, and 3–5 skill gaps.
+- Provide 3–5 targeted certification recommendations (use real cert names).
+- careerAdvice: 2–3 sentences, role-aware and strategic.
+- salaryExpectation: estimate INR/year rounded to nearest 1,000 INR. If location unclear, mark estimate as "location-informed" in your internal reasoning (but still return a numeric INR value).
 
 Resume Text:
+<<RESUME_START>>
 ${resumeText}
+<<RESUME_END>>
 
-Extract the following information and provide critical analysis:
+Return EXACTLY this JSON structure and nothing else (no surrounding text) — maintain these keys and types:
 
-1. Profile Information:
-   - name: Full name (if available)
-   - email: Email address (if available)
-   - currentRole: Current job title
-   - experience: Total years of professional experience (number)
-   - location: Current location
-
-2. Job Search Filters:
-   - skills: Array of ALL technical and soft skills (prioritize most relevant)
-   - experience: Years of experience (number)
-   - preferredLocations: Array of locations from resume or "Remote" if remote work is mentioned
-   - preferredJobTypes: Array from [Full-time, Part-time, Contract, Internship, Temporary]
-   - industryPreferences: Array of industries/domains
-   - salaryExpectation: Estimated annual salary in INR based on experience and skills
-   - remotePreference: Boolean - true if resume mentions remote work, WFH, or distributed teams
-
-3. Resume Quality Score (0-100):
-   Be harsh and critical like a top MNC HR would be.
-
-4. Strengths (3-5 points):
-   What stands out positively?
-
-5. Weaknesses (3-5 critical points):
-   What needs immediate improvement?
-
-6. Skill Gaps (3-5 points):
-   What skills are missing for current job market?
-
-7. Certification Recommendations (3-5 specific certifications):
-   Be specific - include actual certification names like "AWS Certified Solutions Architect", "Google Cloud Professional Data Engineer", etc.
-
-8. Career Advice (2-3 sentences):
-   Strategic guidance for career growth.
-
-Respond ONLY with valid JSON in this exact format:
 {
   "profile": {
     "name": "John Doe",
@@ -101,22 +112,91 @@ Respond ONLY with valid JSON in this exact format:
     "Certified Kubernetes Administrator (CKA)"
   ],
   "careerAdvice": "Focus on gaining cloud architecture experience and obtaining relevant certifications. Consider taking on more leadership roles in projects to demonstrate team management skills."
-}`
+}
+`
 
+    // call the model
     const result = await model.generateContent(prompt)
-    const responseText = result.response.text()
 
-    // Parse JSON response
-    const jsonMatch = responseText.match(/\{[\s\S]*\}/)
-    if (!jsonMatch) {
-      throw new Error("Failed to parse AI response as JSON")
+    // Robust parsing that handles different response shapes across SDK versions
+    let rawText = ""
+    // 1) Preferred: response.text() (some SDK variants)
+    try {
+      if (result?.response?.text && typeof result.response.text === "function") {
+        rawText = await result.response.text()
+      } else if (result?.response && typeof result.response === "string") {
+        rawText = result.response
+      }
+    } catch (e) {
+      // ignore and try other shapes
     }
 
-    const analysis = JSON.parse(jsonMatch[0])
+    // 2) Try other common shapes returned by different SDK versions/providers
+    if (!rawText) {
+      // SDKs sometimes return output -> [{ content: [{ type: "output_text", text: "..." }] }]
+      try {
+        if (Array.isArray((result as any)?.output) && (result as any).output.length > 0) {
+          const out = (result as any).output[0]
+          if (Array.isArray(out.content) && out.content[0]?.text) {
+            rawText = out.content[0].text
+          }
+        }
+      } catch (e) { /* ignore */ }
+    }
 
-    // Validate structure
-    if (!analysis.profile || !analysis.filters || !analysis.resumeScore) {
-      throw new Error("Invalid response structure from AI")
+    if (!rawText) {
+      // Another common shape: result.candidates or result.outputText
+      rawText =
+        (result as any)?.outputText ||
+        (result as any)?.candidates?.[0]?.message ||
+        (result as any)?.candidates?.[0]?.content ||
+        typeof result === "string"
+          ? (result as any)
+          : ""
+    }
+
+    // Final fallback: stringify whole object (useful for debugging)
+    if (!rawText) {
+      rawText = JSON.stringify(result)
+    }
+
+    // Try to parse JSON directly. The response SHOULD be strict JSON thanks to responseMimeType+schema.
+    let analysis: any = null
+    try {
+      analysis = JSON.parse(rawText)
+    } catch (firstErr) {
+      // Fallback: try to extract first {...} JSON block
+      const jsonMatch = String(rawText).match(/\{[\s\S]*\}/)
+      if (jsonMatch) {
+        try {
+          analysis = JSON.parse(jsonMatch[0])
+        } catch (secondErr) {
+          // parsing failed
+          console.error("JSON parse error (secondary):", secondErr)
+        }
+      }
+    }
+
+    // If still no analysis, return a helpful error with a short snippet of rawText for debugging
+    if (!analysis) {
+      console.error("Failed to parse AI response. Raw model output:", rawText)
+      const snippet = (rawText || "").slice(0, 2000) // truncated snippet
+      return NextResponse.json(
+        {
+          error: "Failed to parse AI response as JSON",
+          debugSnippet: snippet,
+        },
+        { status: 500 },
+      )
+    }
+
+    // Basic structural validation
+    if (!analysis.profile || !analysis.filters || typeof analysis.resumeScore !== "number") {
+      console.error("Invalid structure from AI:", analysis)
+      return NextResponse.json(
+        { error: "Invalid response structure from AI", sample: analysis },
+        { status: 500 },
+      )
     }
 
     return NextResponse.json(analysis)
