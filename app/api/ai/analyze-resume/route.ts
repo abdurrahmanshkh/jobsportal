@@ -59,7 +59,7 @@ Role-specific rubric highlights (tailor advice):
 - Product: roadmap ownership, KPIs, product outcomes, experiments, cross-functional leadership.
 - Operations/Finance/HR: process metrics, cost savings, scale, compliance outcomes.
 
-Formatting & scoring:
+Formatting & scoring(Include everything from skills, experience, location, preferences, resume format, clarity, relevance, metrics, role fit):
 - Be strict: resumeScore 0–100 (integer). Evaluate format, clarity, relevance, metrics, and role fit.
 - Provide 3–5 concise strengths, 3–5 critical weaknesses, and 3–5 skill gaps.
 - Provide 3–5 targeted certification recommendations (use real cert names).
