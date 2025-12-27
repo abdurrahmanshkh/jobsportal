@@ -533,7 +533,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="space-y-2">
-              <Label htmlFor="salaryMin">Min Salary</Label>
+              <Label htmlFor="salaryMin">Min Annual Salary</Label>
               <Input
                 id="salaryMin"
                 type="number"
@@ -543,7 +543,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="salaryMax">Max Salary</Label>
+              <Label htmlFor="salaryMax">Max Annual Salary</Label>
               <Input
                 id="salaryMax"
                 type="number"

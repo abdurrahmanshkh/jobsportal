@@ -178,7 +178,7 @@ export function SearchFilters() {
               </Button>
             </SheetTrigger>
 
-            <SheetContent className="w-full sm:max-w-md">
+            <SheetContent className="w-full sm:max-w-md px-4">
               <SheetHeader className="pb-4">
                 <SheetTitle className="text-xl">Filter Jobs</SheetTitle>
               </SheetHeader>
@@ -274,7 +274,7 @@ export function SearchFilters() {
                 {/* Minimum Salary */}
                 <div className="space-y-2">
                   <Label htmlFor="salaryMin" className="text-sm font-medium">
-                    Minimum Salary (INR)
+                    Minimum Annual Salary (INR)
                   </Label>
                   <Input
                     id="salaryMin"

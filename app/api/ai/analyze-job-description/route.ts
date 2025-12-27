@@ -1,3 +1,4 @@
+// app/api/ai/analyze-job-description/route.ts
 import { NextResponse } from "next/server"
 import { GoogleGenerativeAI } from "@google/generative-ai"
 
@@ -31,7 +32,7 @@ Extract job search filters:
 - preferredLocations: Array of locations mentioned (use ["Remote"] if remote is mentioned, ["Any"] if not specified)
 - preferredJobTypes: Array from (Full-time, Part-time, Contract, Internship, Temporary) - default to ["Full-time"] if unclear
 - industryPreferences: Array of industries/domains mentioned
-- salaryExpectation: Number (estimate based on their description, in INR annually - default to 600000 if unclear)
+- salaryExpectation: Number (estimate based on their description, in INR annually - default to null if not mentioned). If not annual, convert to annual.
 - remotePreference: Boolean - true if they mention remote work, WFH, work from home, distributed, or similar terms
 
 Respond ONLY with valid JSON in this exact format (no analysis, no recommendations):
