@@ -62,6 +62,11 @@ Respond ONLY with valid JSON in this exact format (no analysis, no recommendatio
       throw new Error("Invalid response structure from AI")
     }
 
+    analysis.filters.skills = Array.isArray(analysis.filters.skills) ? analysis.filters.skills : []
+    analysis.filters.preferredLocations = Array.isArray(analysis.filters.preferredLocations) ? analysis.filters.preferredLocations : []
+    analysis.filters.preferredJobTypes = Array.isArray(analysis.filters.preferredJobTypes) ? analysis.filters.preferredJobTypes : []
+    analysis.filters.industryPreferences = Array.isArray(analysis.filters.industryPreferences) ? analysis.filters.industryPreferences : []
+
     return NextResponse.json(analysis)
   } catch (error) {
     console.error("Job description analysis error:", error)

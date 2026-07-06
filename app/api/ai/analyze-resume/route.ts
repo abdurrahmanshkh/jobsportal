@@ -199,6 +199,16 @@ Return EXACTLY this JSON structure and nothing else (no surrounding text) — ma
       )
     }
 
+    analysis.strengths = Array.isArray(analysis.strengths) ? analysis.strengths : []
+    analysis.weaknesses = Array.isArray(analysis.weaknesses) ? analysis.weaknesses : []
+    analysis.skillGaps = Array.isArray(analysis.skillGaps) ? analysis.skillGaps : []
+    analysis.certificationRecommendations = Array.isArray(analysis.certificationRecommendations) ? analysis.certificationRecommendations : []
+    
+    analysis.filters.skills = Array.isArray(analysis.filters.skills) ? analysis.filters.skills : []
+    analysis.filters.preferredLocations = Array.isArray(analysis.filters.preferredLocations) ? analysis.filters.preferredLocations : []
+    analysis.filters.preferredJobTypes = Array.isArray(analysis.filters.preferredJobTypes) ? analysis.filters.preferredJobTypes : []
+    analysis.filters.industryPreferences = Array.isArray(analysis.filters.industryPreferences) ? analysis.filters.industryPreferences : []
+
     return NextResponse.json(analysis)
   } catch (error) {
     console.error("Resume analysis error:", error)
