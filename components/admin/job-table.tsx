@@ -69,6 +69,24 @@ export function JobTable({ jobs, onEdit, onRefresh }: JobTableProps) {
     })
   }
 
+  const formatExperience = (min?: number | null, max?: number | null) => {
+    if (min !== undefined && min !== null && max !== undefined && max !== null) return `${min}-${max} yrs`
+    if (min !== undefined && min !== null) return `${min}+ yrs`
+    if (max !== undefined && max !== null) return `Up to ${max} yrs`
+    return "Not specified"
+  }
+
+  const formatSalary = (salary?: { min?: number | null; max?: number | null; currency?: string }) => {
+    if (!salary) return "Not specified"
+    const currency = salary.currency || "₹"
+    if (salary.min && salary.max) {
+      return `${currency}${salary.min.toLocaleString()} - ${salary.max.toLocaleString()}`
+    }
+    if (salary.min) return `${currency}${salary.min.toLocaleString()}+`
+    if (salary.max) return `Up to ${currency}${salary.max.toLocaleString()}`
+    return "Not specified"
+  }
+
   if (jobs.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border py-16">
@@ -87,9 +105,11 @@ export function JobTable({ jobs, onEdit, onRefresh }: JobTableProps) {
               <TableHead>Title</TableHead>
               <TableHead>Company</TableHead>
               <TableHead className="hidden md:table-cell">Location</TableHead>
+              <TableHead className="hidden lg:table-cell">Experience</TableHead>
+              <TableHead className="hidden lg:table-cell">Salary</TableHead>
               <TableHead className="hidden md:table-cell">Type</TableHead>
-              <TableHead className="hidden lg:table-cell">Posted By</TableHead>
-              <TableHead className="hidden lg:table-cell">Date</TableHead>
+              <TableHead className="hidden xl:table-cell">Posted By</TableHead>
+              <TableHead className="hidden xl:table-cell">Date</TableHead>
               <TableHead>Status</TableHead>
               <TableHead className="w-[70px]">Actions</TableHead>
             </TableRow>
@@ -110,11 +130,13 @@ export function JobTable({ jobs, onEdit, onRefresh }: JobTableProps) {
                 </TableCell>
                 <TableCell>{job.company}</TableCell>
                 <TableCell className="hidden md:table-cell">{job.location}</TableCell>
+                <TableCell className="hidden lg:table-cell text-muted-foreground text-sm">{formatExperience(job.minExperience, job.maxExperience)}</TableCell>
+                <TableCell className="hidden lg:table-cell text-muted-foreground text-sm">{formatSalary(job.salary)}</TableCell>
                 <TableCell className="hidden md:table-cell">
                   <Badge variant="outline">{job.employmentType}</Badge>
                 </TableCell>
-                <TableCell className="hidden lg:table-cell">{job.postedBy?.name}</TableCell>
-                <TableCell className="hidden lg:table-cell">{formatDate(job.createdAt)}</TableCell>
+                <TableCell className="hidden xl:table-cell">{job.postedBy?.name}</TableCell>
+                <TableCell className="hidden xl:table-cell">{formatDate(job.createdAt)}</TableCell>
                 <TableCell>
                   <Badge variant={job.isActive ? "default" : "secondary"}>{job.isActive ? "Active" : "Inactive"}</Badge>
                 </TableCell>

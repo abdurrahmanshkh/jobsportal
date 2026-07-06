@@ -74,6 +74,9 @@ export async function POST(request: Request) {
     // Parse the JSON string returned by Gemini
     const extractedData = JSON.parse(text)
 
+    extractedData.requirements = Array.isArray(extractedData.requirements) ? extractedData.requirements : []
+    extractedData.skills = Array.isArray(extractedData.skills) ? extractedData.skills : []
+
     let finalApplyUrl = extractedData.applyUrl
 
     if (!finalApplyUrl || finalApplyUrl.trim() === "") {
