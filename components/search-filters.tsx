@@ -186,7 +186,7 @@ export function SearchFilters() {
               <div className="space-y-6">
                 {/* Location - shown in sheet for mobile */}
                 <div className="space-y-2 sm:hidden">
-                  <Label htmlFor="location-mobile" className="text-sm font-medium">
+                  <Label htmlFor="location-mobile" className="text-sm font-semibold tracking-wide">
                     Location
                   </Label>
                   <Input
@@ -201,7 +201,7 @@ export function SearchFilters() {
                 {/* Remote Toggle */}
                 <div className="flex items-center justify-between rounded-lg border p-4">
                   <div className="space-y-0.5">
-                    <Label htmlFor="remote" className="text-sm font-medium">
+                    <Label htmlFor="remote" className="text-sm font-semibold tracking-wide">
                       Remote Only
                     </Label>
                     <p className="text-xs text-muted-foreground">Show only remote positions</p>
@@ -215,7 +215,7 @@ export function SearchFilters() {
 
                 {/* Employment Type */}
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium">Employment Type</Label>
+                  <Label className="text-sm font-semibold tracking-wide">Employment Type</Label>
                   <Select
                     value={filters.employmentType || "all"}
                     onValueChange={(value) =>
@@ -238,7 +238,7 @@ export function SearchFilters() {
 
                 {/* Experience Range */}
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium">Experience (years)</Label>
+                  <Label className="text-sm font-semibold tracking-wide">Experience (years)</Label>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
                       <Label htmlFor="minExp" className="text-xs text-muted-foreground">
@@ -273,7 +273,7 @@ export function SearchFilters() {
 
                 {/* Minimum Salary */}
                 <div className="space-y-2">
-                  <Label htmlFor="salaryMin" className="text-sm font-medium">
+                  <Label htmlFor="salaryMin" className="text-sm font-semibold tracking-wide">
                     Minimum Annual Salary (INR)
                   </Label>
                   <Input
@@ -309,7 +309,7 @@ export function SearchFilters() {
           <span className="text-sm text-muted-foreground">Active filters:</span>
 
           {filters.location && (
-            <Badge variant="secondary" className="gap-1.5 px-3 py-1">
+            <Badge variant="secondary" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary hover:bg-primary/20 border-transparent">
               <div className="flex items-center gap-2">
                 <MapPin className="h-3 w-3" />
                 <span>{filters.location}</span>
@@ -329,7 +329,7 @@ export function SearchFilters() {
           )}
 
           {filters.remote && (
-            <Badge variant="secondary" className="gap-1.5 px-3 py-1">
+            <Badge variant="secondary" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary hover:bg-primary/20 border-transparent">
               <div className="flex items-center gap-2">
                 <span>Remote Only</span>
                 <button
@@ -348,7 +348,7 @@ export function SearchFilters() {
           )}
 
           {filters.employmentType && (
-            <Badge variant="secondary" className="gap-1.5 px-3 py-1">
+            <Badge variant="secondary" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary hover:bg-primary/20 border-transparent">
               <div className="flex items-center gap-2">
                 <span>{filters.employmentType}</span>
                 <button
@@ -367,7 +367,7 @@ export function SearchFilters() {
           )}
 
           {(filters.minExperience || filters.maxExperience) && (
-            <Badge variant="secondary" className="gap-1.5 px-3 py-1">
+            <Badge variant="secondary" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary hover:bg-primary/20 border-transparent">
               <div className="flex items-center gap-2">
                 <span>
                   {filters.minExperience || "0"} - {filters.maxExperience || "10+"} years
@@ -388,7 +388,7 @@ export function SearchFilters() {
           )}
 
           {filters.salaryMin && (
-            <Badge variant="secondary" className="gap-1.5 px-3 py-1">
+            <Badge variant="secondary" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary hover:bg-primary/20 border-transparent">
               <div className="flex items-center gap-2">
                 <span>
                   ₹{Number.parseInt(filters.salaryMin, 10).toLocaleString("en-IN")}+

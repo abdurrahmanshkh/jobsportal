@@ -10,9 +10,9 @@ export function Footer() {
           <div className="flex items-center gap-2">
             <Image src="/logo.svg" alt="hireAIble" width={32} height={32} className="h-8 w-8" />
             <div>
-              <p className="text-sm font-semibold text-foreground">
+              <p className="font-heading text-sm font-semibold text-foreground">
                 hire
-                <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">AI</span>
+                <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">AI</span>
                 ble
               </p>
               <p className="flex items-center gap-1 text-xs text-muted-foreground">

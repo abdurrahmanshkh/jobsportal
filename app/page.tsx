@@ -49,9 +49,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         {/* Hero Section */}
         <section className="border-b border-border bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-16 dark:from-blue-950/20 dark:via-purple-950/20 dark:to-pink-950/20 md:py-24">
           <div className="container mx-auto px-4 text-center">
-            <h1 className="text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl">
+            <h1 className="font-heading text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl">
               AI-Powered Job Discovery That Makes You{" "}
-              <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                 hireAIble
               </span>
             </h1>
@@ -63,7 +63,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               <Button
                 size="lg"
                 asChild
-                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 hover:scale-[1.02] transition-transform"
+                className="bg-gradient-to-r from-primary to-secondary text-white hover:opacity-90 hover:scale-[1.02] transition-transform rounded-md"
               >
                 <Link href="/jobs">
                   Browse All Jobs
@@ -81,40 +81,40 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <section className="border-b border-border py-12">
           <div className="container mx-auto px-4">
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-              <div className="flex flex-col items-center rounded-xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100 p-6 text-center dark:border-blue-800 dark:from-blue-950/30 dark:to-blue-900/20 hover:scale-[1.02] transition-transform">
-                <div className="mb-4 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 p-3">
-                  <Brain className="h-6 w-6 text-white" />
+              <div className="flex flex-col items-center rounded-xl border border-border bg-white shadow-[0_4px_12px_rgba(15,23,42,0.04)] p-6 text-center hover:scale-[1.02] transition-transform">
+                <div className="mb-4 rounded-full bg-primary/10 p-3">
+                  <Brain className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="mb-2 font-semibold text-foreground">AI Resume Analysis</h3>
+                <h3 className="font-heading mb-2 font-semibold text-foreground">AI Resume Analysis</h3>
                 <p className="text-sm text-muted-foreground">
                   Upload your resume and get personalized job matches with career recommendations powered by advanced
                   AI.
                 </p>
               </div>
-              <div className="flex flex-col items-center rounded-xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100 p-6 text-center dark:border-purple-800 dark:from-purple-950/30 dark:to-purple-900/20 hover:scale-[1.02] transition-transform">
-                <div className="mb-4 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 p-3">
-                  <Target className="h-6 w-6 text-white" />
+              <div className="flex flex-col items-center rounded-xl border border-border bg-white shadow-[0_4px_12px_rgba(15,23,42,0.04)] p-6 text-center hover:scale-[1.02] transition-transform">
+                <div className="mb-4 rounded-full bg-secondary/10 p-3">
+                  <Target className="h-6 w-6 text-secondary" />
                 </div>
-                <h3 className="mb-2 font-semibold text-foreground">Smart Job Matching</h3>
+                <h3 className="font-heading mb-2 font-semibold text-foreground">Smart Job Matching</h3>
                 <p className="text-sm text-muted-foreground">
                   AI-powered filters automatically match you with jobs that fit your skills, experience, and career
                   goals.
                 </p>
               </div>
-              <div className="flex flex-col items-center rounded-xl border-2 border-pink-200 bg-gradient-to-br from-pink-50 to-pink-100 p-6 text-center dark:border-pink-800 dark:from-pink-950/30 dark:to-pink-900/20 hover:scale-[1.02] transition-transform">
-                <div className="mb-4 rounded-full bg-gradient-to-br from-pink-500 to-pink-600 p-3">
-                  <TrendingUp className="h-6 w-6 text-white" />
+              <div className="flex flex-col items-center rounded-xl border border-border bg-white shadow-[0_4px_12px_rgba(15,23,42,0.04)] p-6 text-center hover:scale-[1.02] transition-transform">
+                <div className="mb-4 rounded-full bg-primary/10 p-3">
+                  <TrendingUp className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="mb-2 font-semibold text-foreground">Career Insights</h3>
+                <h3 className="font-heading mb-2 font-semibold text-foreground">Career Insights</h3>
                 <p className="text-sm text-muted-foreground">
                   Get AI-driven recommendations to improve your resume and upgrade skills for today's job market.
                 </p>
               </div>
-              <div className="flex flex-col items-center rounded-xl border-2 border-green-200 bg-gradient-to-br from-green-50 to-green-100 p-6 text-center dark:border-green-800 dark:from-green-950/30 dark:to-green-900/20 hover:scale-[1.02] transition-transform">
-                <div className="mb-4 rounded-full bg-gradient-to-br from-green-500 to-green-600 p-3">
-                  <Share2 className="h-6 w-6 text-white" />
+              <div className="flex flex-col items-center rounded-xl border border-border bg-white shadow-[0_4px_12px_rgba(15,23,42,0.04)] p-6 text-center hover:scale-[1.02] transition-transform">
+                <div className="mb-4 rounded-full bg-secondary/10 p-3">
+                  <Share2 className="h-6 w-6 text-secondary" />
                 </div>
-                <h3 className="mb-2 font-semibold text-foreground">Easy Sharing</h3>
+                <h3 className="font-heading mb-2 font-semibold text-foreground">Easy Sharing</h3>
                 <p className="text-sm text-muted-foreground">
                   Share job opportunities with your network via WhatsApp, Telegram, LinkedIn, and more.
                 </p>
@@ -128,9 +128,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           <div className="container mx-auto px-4">
             <ResumeAnalyzer />
 
-            <div className="mb-8 flex items-center justify-between">
+            <div className="mb-8 flex items-center justify-between mt-12">
               <div>
-                <h2 className="text-2xl font-bold text-foreground">Latest Jobs</h2>
+                <h2 className="font-heading text-2xl font-bold text-foreground">Latest Jobs</h2>
                 <p className="text-muted-foreground">{totalCount} opportunities available</p>
               </div>
               <Button variant="outline" asChild className="hover:scale-[1.02] transition-transform">

@@ -37,11 +37,11 @@ export function JobCard({ job }: JobCardProps) {
 
   return (
     <Link href={`/jobs/${job.slug}`}>
-      <Card className="group h-full transition-all hover:border-primary/50 hover:shadow-md hover:bg-secondary/10 dark:hover:bg-secondary/20 hover:scale-[1.01] transition-transform">
+      <Card className="group h-full bg-white border border-border shadow-[0_4px_12px_rgba(15,23,42,0.04)] transition-all hover:border-primary/50 hover:shadow-md hover:bg-slate-50 dark:hover:bg-slate-900/50 hover:-translate-y-0.5">
         <CardHeader className="pb-2">
           <div className="flex items-start justify-between gap-2">
             <div className="space-y-1">
-              <h3 className="font-semibold text-foreground group-hover:text-primary line-clamp-1">{job.title}</h3>
+              <h3 className="font-heading font-semibold text-lg text-foreground group-hover:text-primary line-clamp-1">{job.title}</h3>
               <div className="flex items-center gap-1 text-sm text-muted-foreground">
                 <Building2 className="h-4 w-4" />
                 <span className="line-clamp-1">{job.company}</span>
@@ -77,12 +77,12 @@ export function JobCard({ job }: JobCardProps) {
           {job.skills.length > 0 && (
             <div className="flex flex-wrap gap-1">
               {job.skills.slice(0, 4).map((skill) => (
-                <Badge key={skill} variant="outline" className="text-xs">
+                <Badge key={skill} variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 border-transparent text-xs font-medium">
                   {skill}
                 </Badge>
               ))}
               {job.skills.length > 4 && (
-                <Badge variant="outline" className="text-xs">
+                <Badge variant="secondary" className="bg-secondary/10 text-secondary hover:bg-secondary/20 border-transparent text-xs font-medium">
                   +{job.skills.length - 4}
                 </Badge>
               )}

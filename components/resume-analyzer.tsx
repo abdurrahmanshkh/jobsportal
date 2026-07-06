@@ -272,7 +272,7 @@ export function ResumeAnalyzer() {
   const showingJobSearch = activeMode === "jobSearch" && jobSearchFilters
 
   return (
-    <Card className="mb-8 overflow-hidden border-2 border-primary/20 bg-gradient-to-br from-primary/5 via-background to-background">
+    <Card className="mb-8 overflow-hidden bg-white/60 dark:bg-slate-900/60 backdrop-blur-[12px] border border-slate-200/50 dark:border-slate-700/50 shadow-[0_8px_32px_rgba(15,23,42,0.04)]">
       <div className="p-6">
         <div className="mb-4 flex items-start justify-between">
           <div className="flex items-start gap-3">
@@ -280,7 +280,7 @@ export function ResumeAnalyzer() {
               <Sparkles className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <h2 className="text-xl font-semibold">AI-Powered Job Search</h2>
+              <h2 className="font-heading text-xl font-bold">AI-Powered Job Search</h2>
               <p className="text-sm text-muted-foreground">Upload your resume or describe the job you're looking for</p>
             </div>
           </div>
@@ -447,7 +447,7 @@ export function ResumeAnalyzer() {
                 <Button
                   onClick={handleTextAnalysis}
                   disabled={isAnalyzing || jobDescription.trim().length < 50}
-                  className="w-full gap-2 hover:scale-[1.02] transition-transform"
+                  className="w-full gap-2 bg-gradient-to-r from-primary to-secondary text-white hover:opacity-90 hover:scale-[1.02] transition-all border-0"
                   size="lg"
                 >
                   {isAnalyzing ? (
@@ -468,7 +468,7 @@ export function ResumeAnalyzer() {
         ) : (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <Button onClick={() => applyFiltersToSearch(activeMode!)} size="lg" className="gap-2 hover:scale-[1.02] transition-transform">
+              <Button onClick={() => applyFiltersToSearch(activeMode!)} size="lg" className="gap-2 bg-gradient-to-r from-primary to-secondary text-white hover:opacity-90 hover:scale-[1.02] transition-all border-0">
                 <Target className="h-4 w-4" />
                 Apply AI Filters to Search
               </Button>
@@ -597,10 +597,10 @@ export function ResumeAnalyzer() {
                   </ul>
                 </div>
 
-                <Alert>
-                  <Sparkles className="h-4 w-4" />
-                  <AlertDescription className="ml-2">
-                    <strong>Strategic Career Advice:</strong> {resumeAnalysis.careerAdvice}
+                <Alert className="bg-primary/5 border-primary/20">
+                  <Sparkles className="h-4 w-4 text-primary" />
+                  <AlertDescription className="ml-2 text-foreground">
+                    <strong className="text-primary font-semibold">Strategic Career Advice:</strong> {resumeAnalysis.careerAdvice}
                   </AlertDescription>
                 </Alert>
 

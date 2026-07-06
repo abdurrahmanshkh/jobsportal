@@ -121,7 +121,7 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
       <main className="flex-1 py-8">
         <div className="container mx-auto px-4">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-foreground">Browse Jobs</h1>
+            <h1 className="font-heading text-3xl font-bold text-foreground">Browse Jobs</h1>
             <p className="text-muted-foreground">
               {totalCount} {totalCount === 1 ? "opportunity" : "opportunities"} found
             </p>
