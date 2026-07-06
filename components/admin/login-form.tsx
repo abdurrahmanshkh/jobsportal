@@ -71,9 +71,9 @@ export function LoginForm() {
   }
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full max-w-md bg-white border border-border shadow-[0_4px_12px_rgba(15,23,42,0.04)]">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl font-bold">Admin Login</CardTitle>
+        <CardTitle className="font-heading text-2xl font-bold">Admin Login</CardTitle>
         <CardDescription>Enter your credentials to access the admin dashboard</CardDescription>
       </CardHeader>
       <CardContent>
@@ -113,7 +113,7 @@ export function LoginForm() {
             {errors.password && <p className="text-sm text-destructive">{errors.password}</p>}
           </div>
 
-          <Button type="submit" className="w-full" disabled={isLoading}>
+          <Button type="submit" className="w-full bg-gradient-to-r from-primary to-secondary text-white border-0 hover:opacity-90 hover:scale-[1.02] transition-all" disabled={isLoading}>
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Sign In
           </Button>

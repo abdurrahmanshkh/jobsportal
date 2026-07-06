@@ -89,29 +89,29 @@ export function JobTable({ jobs, onEdit, onRefresh }: JobTableProps) {
 
   if (jobs.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border py-16">
-        <p className="text-lg font-medium text-muted-foreground">No jobs found</p>
-        <p className="text-sm text-muted-foreground">Create your first job posting to get started</p>
+      <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-primary/20 bg-primary/5 py-16 shadow-sm">
+        <p className="font-heading text-lg font-semibold text-primary">No jobs found</p>
+        <p className="text-sm text-muted-foreground mt-1">Create your first job posting to get started</p>
       </div>
     )
   }
 
   return (
     <>
-      <div className="rounded-md border">
+      <div className="rounded-xl border border-border bg-white shadow-[0_4px_12px_rgba(15,23,42,0.04)] overflow-hidden">
         <Table>
-          <TableHeader>
+          <TableHeader className="bg-slate-50/50">
             <TableRow>
-              <TableHead>Title</TableHead>
-              <TableHead>Company</TableHead>
-              <TableHead className="hidden md:table-cell">Location</TableHead>
-              <TableHead className="hidden lg:table-cell">Experience</TableHead>
-              <TableHead className="hidden lg:table-cell">Salary</TableHead>
-              <TableHead className="hidden md:table-cell">Type</TableHead>
-              <TableHead className="hidden xl:table-cell">Posted By</TableHead>
-              <TableHead className="hidden xl:table-cell">Date</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="w-[70px]">Actions</TableHead>
+              <TableHead className="font-semibold tracking-wide text-slate-600">Title</TableHead>
+              <TableHead className="font-semibold tracking-wide text-slate-600">Company</TableHead>
+              <TableHead className="hidden md:table-cell font-semibold tracking-wide text-slate-600">Location</TableHead>
+              <TableHead className="hidden lg:table-cell font-semibold tracking-wide text-slate-600">Experience</TableHead>
+              <TableHead className="hidden lg:table-cell font-semibold tracking-wide text-slate-600">Salary</TableHead>
+              <TableHead className="hidden md:table-cell font-semibold tracking-wide text-slate-600">Type</TableHead>
+              <TableHead className="hidden xl:table-cell font-semibold tracking-wide text-slate-600">Posted By</TableHead>
+              <TableHead className="hidden xl:table-cell font-semibold tracking-wide text-slate-600">Date</TableHead>
+              <TableHead className="font-semibold tracking-wide text-slate-600">Status</TableHead>
+              <TableHead className="w-[70px] font-semibold tracking-wide text-slate-600">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -133,12 +133,12 @@ export function JobTable({ jobs, onEdit, onRefresh }: JobTableProps) {
                 <TableCell className="hidden lg:table-cell text-muted-foreground text-sm">{formatExperience(job.minExperience, job.maxExperience)}</TableCell>
                 <TableCell className="hidden lg:table-cell text-muted-foreground text-sm">{formatSalary(job.salary)}</TableCell>
                 <TableCell className="hidden md:table-cell">
-                  <Badge variant="outline">{job.employmentType}</Badge>
+                  <Badge variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 border-transparent font-medium">{job.employmentType}</Badge>
                 </TableCell>
                 <TableCell className="hidden xl:table-cell">{job.postedBy?.name}</TableCell>
                 <TableCell className="hidden xl:table-cell">{formatDate(job.createdAt)}</TableCell>
                 <TableCell>
-                  <Badge variant={job.isActive ? "default" : "secondary"}>{job.isActive ? "Active" : "Inactive"}</Badge>
+                  <Badge variant={job.isActive ? "secondary" : "secondary"} className={job.isActive ? "bg-green-500/10 text-green-600 hover:bg-green-500/20 border-transparent" : "bg-slate-500/10 text-slate-600 hover:bg-slate-500/20 border-transparent"}>{job.isActive ? "Active" : "Inactive"}</Badge>
                 </TableCell>
                 <TableCell>
                   <DropdownMenu>

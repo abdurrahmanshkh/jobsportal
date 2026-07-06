@@ -312,7 +312,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>{job ? "Edit Job" : "Create New Job"}</DialogTitle>
+          <DialogTitle className="font-heading text-xl font-bold">{job ? "Edit Job" : "Create New Job"}</DialogTitle>
         </DialogHeader>
 
         {!job && (
@@ -322,7 +322,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                 type="button"
                 variant="outline"
                 onClick={() => setShowAiInput(true)}
-                className="w-full gap-2 border-dashed hover:scale-[1.02] transition-transform"
+                className="w-full gap-2 border-dashed border-primary/30 text-primary hover:bg-primary/5 hover:scale-[1.02] transition-transform"
               >
                 <Sparkles className="h-4 w-4" />
                 AI Autofill from LinkedIn / WhatsApp / Image / PDF
@@ -415,7 +415,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                   type="button"
                   onClick={handleAiExtract}
                   disabled={isExtracting || !aiText.trim() || isProcessingFile}
-                  className="w-full gap-2 hover:scale-[1.02] transition-transform"
+                  className="w-full gap-2 bg-gradient-to-r from-primary to-secondary text-white border-0 hover:opacity-90 hover:scale-[1.02] transition-all"
                 >
                   {isExtracting ? (
                     <>
@@ -685,7 +685,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
             <Button type="button" variant="outline" onClick={onClose} className="hover:scale-[1.02] transition-transform">
               Cancel
             </Button>
-            <Button type="submit" disabled={isLoading} className="hover:scale-[1.02] transition-transform">
+            <Button type="submit" disabled={isLoading} className="bg-gradient-to-r from-primary to-secondary text-white border-0 hover:opacity-90 hover:scale-[1.02] transition-all">
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {job ? "Update Job" : "Create Job"}
             </Button>
