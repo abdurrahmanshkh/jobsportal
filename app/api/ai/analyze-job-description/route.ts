@@ -19,7 +19,7 @@ export async function POST(request: Request) {
       )
     }
 
-    const model = genAI.getGenerativeModel({ model: "gemini-3.1-flash-lite" })
+    const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" })
 
     const prompt = `You are an AI job search assistant. A user has described the type of job they're looking for. Extract ONLY the search filters from their description.
 

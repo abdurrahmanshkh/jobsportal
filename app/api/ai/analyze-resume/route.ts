@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     }
 
     // Use the cost-efficient flash-lite variant
-    const model = genAI.getGenerativeModel({ model: "gemini-3.1-flash-lite" })
+    const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" })
 
     // Comprehensive, role-adaptive prompt (covers many roles and instructs to adapt to unknown roles)
     const prompt = `
