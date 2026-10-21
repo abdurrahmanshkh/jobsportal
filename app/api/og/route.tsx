@@ -1,7 +1,6 @@
 // app/api/og/route.tsx
 import { ImageResponse } from "next/og"
-
-export const runtime = "edge"
+// In Next.js 16+, Node.js runtime is the default and recommended for ImageResponse
 
 // Helper to limit text length
 function take(v: string | null | undefined, n = 60) {
