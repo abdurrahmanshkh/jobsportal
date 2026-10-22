@@ -44,99 +44,210 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     <div className="flex min-h-screen flex-col">
       <ShareBanner />
       <Header />
-
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="border-b border-border bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-16 dark:from-blue-950/20 dark:via-purple-950/20 dark:to-pink-950/20 md:py-24">
-          <div className="container mx-auto px-4 text-center">
-            <h1 className="font-heading text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl">
-              AI-Powered Job Discovery That Makes You{" "}
-              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+        <section className="relative border-b border-border bg-card/40 py-16 md:py-24 bg-grid-pattern overflow-hidden">
+          {/* Subtle architectural ambient accent */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background to-transparent" />
+          
+          <div className="container relative mx-auto px-4 text-center sm:px-6">
+            {/* Live Status Pill */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3.5 py-1 text-xs font-mono text-muted-foreground shadow-xs">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="font-semibold text-foreground">{totalCount} Live Verified Roles</span>
+              <span className="text-muted-foreground/60">•</span>
+              <span>Updated Today</span>
+            </div>
+
+            {/* Headline */}
+            <h1 className="font-heading mt-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+              Job discovery engineered for{" "}
+              <span className="relative inline-block text-primary">
                 hireAIble
-              </span>
+                <span className="absolute -bottom-1 left-0 right-0 h-1 bg-secondary/30 rounded-full" />
+              </span>{" "}
+              talent.
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-pretty text-lg text-muted-foreground md:text-xl">
-              Upload your resume for instant AI-powered job matching, career recommendations, and personalized
-              opportunities that fit your profile perfectly.
+
+            {/* Subtitle */}
+            <p className="mx-auto mt-5 max-w-2xl text-pretty text-base text-muted-foreground sm:text-lg md:text-xl">
+              Bypass generic job boards. Upload your resume or prompt our AI engine to uncover curated opportunities calibrated to your exact salary, seniority, and stack.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
+
+            {/* Action Buttons */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Button
                 size="lg"
                 asChild
-                className="bg-gradient-to-r from-primary to-secondary text-white hover:opacity-90 hover:scale-[1.02] transition-transform rounded-md"
+                className="h-12 bg-primary px-6 text-primary-foreground font-medium shadow-xs hover:bg-primary/90"
               >
-                <Link href="/jobs">
-                  Browse All Jobs
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                <Link href="/jobs" className="gap-2">
+                  Browse All Opportunities
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild className="border-2 bg-transparent hover:scale-[1.02] transition-transform">
-                <Link href="/contact">Post a Job</Link>
+              <Button
+                size="lg"
+                variant="outline"
+                asChild
+                className="h-12 border-border bg-background px-6 text-foreground font-medium shadow-xs hover:bg-muted"
+              >
+                <Link href="/contact">Post a Role</Link>
               </Button>
+            </div>
+
+            {/* Instant Category Chips */}
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-2 pt-2">
+              <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">Trending:</span>
+              {[
+                { label: "Remote Only", query: "remote=true" },
+                { label: "React / Frontend", query: "q=React" },
+                { label: "Node.js / Backend", query: "q=Node.js" },
+                { label: "Full Stack", query: "q=Full+Stack" },
+                { label: "UI/UX Design", query: "q=Design" },
+              ].map((chip) => (
+                <Link
+                  key={chip.label}
+                  href={`/jobs?${chip.query}`}
+                  className="rounded-md border border-border bg-background/80 px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  {chip.label}
+                </Link>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Features Section */}
-        <section className="border-b border-border py-12">
-          <div className="container mx-auto px-4">
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-              <div className="flex flex-col items-center rounded-xl border border-border bg-white shadow-[0_4px_12px_rgba(15,23,42,0.04)] p-6 text-center hover:scale-[1.02] transition-transform">
-                <div className="mb-4 rounded-full bg-primary/10 p-3">
-                  <Brain className="h-6 w-6 text-primary" />
+        {/* Bento Features Section */}
+        <section className="border-b border-border bg-background py-16 sm:py-20">
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="mb-12 flex flex-col items-center text-center">
+              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-secondary">
+                Precision Recruitment Intelligence
+              </span>
+              <h2 className="font-heading mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
+                Built to elevate your career search.
+              </h2>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-3">
+              {/* Feature 1: Large Bento Card (Span 2) */}
+              <div className="studio-card md:col-span-2 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-primary/10 text-primary">
+                      <Brain className="h-5 w-5" />
+                    </div>
+                    <span className="font-mono text-xs text-muted-foreground border border-border rounded px-2 py-0.5">
+                      GEMINI-POWERED
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-xl font-bold text-foreground">
+                    Deep Resume & Skill Gap Diagnostics
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground max-w-xl">
+                    Our AI models analyze your experience against FAANG and multinational standards. Receive an objective 0–100 quality score, strategic certifications, and targeted missing competencies to upgrade your candidacy.
+                  </p>
                 </div>
-                <h3 className="font-heading mb-2 font-semibold text-foreground">AI Resume Analysis</h3>
-                <p className="text-sm text-muted-foreground">
-                  Upload your resume and get personalized job matches with career recommendations powered by advanced
-                  AI.
-                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-2 pt-4 border-t border-border/80">
+                  <span className="font-mono text-xs text-muted-foreground">Capabilities:</span>
+                  <span className="rounded bg-muted px-2 py-0.5 text-xs font-mono text-foreground">PDF Extraction</span>
+                  <span className="rounded bg-muted px-2 py-0.5 text-xs font-mono text-foreground">Salary Benchmarking</span>
+                  <span className="rounded bg-muted px-2 py-0.5 text-xs font-mono text-foreground">Actionable Advice</span>
+                </div>
               </div>
-              <div className="flex flex-col items-center rounded-xl border border-border bg-white shadow-[0_4px_12px_rgba(15,23,42,0.04)] p-6 text-center hover:scale-[1.02] transition-transform">
-                <div className="mb-4 rounded-full bg-secondary/10 p-3">
-                  <Target className="h-6 w-6 text-secondary" />
+
+              {/* Feature 2: Smart Filter Matching */}
+              <div className="studio-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-secondary/10 text-secondary mb-4">
+                    <Target className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-heading text-lg font-bold text-foreground">
+                    Smart Multi-Axis Search
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Filter by exact monthly compensation (₹/mo), remote preference, years of experience, and tech stacks with zero irrelevant filler.
+                  </p>
                 </div>
-                <h3 className="font-heading mb-2 font-semibold text-foreground">Smart Job Matching</h3>
-                <p className="text-sm text-muted-foreground">
-                  AI-powered filters automatically match you with jobs that fit your skills, experience, and career
-                  goals.
-                </p>
+                <div className="mt-6 pt-4 border-t border-border/80 flex items-center gap-2 font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                  <span>✓ Monthly Net Compensation Filter</span>
+                </div>
               </div>
-              <div className="flex flex-col items-center rounded-xl border border-border bg-white shadow-[0_4px_12px_rgba(15,23,42,0.04)] p-6 text-center hover:scale-[1.02] transition-transform">
-                <div className="mb-4 rounded-full bg-primary/10 p-3">
-                  <TrendingUp className="h-6 w-6 text-primary" />
+
+              {/* Feature 3: Career Growth Ticker */}
+              <div className="studio-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-emerald-500/10 text-emerald-600 mb-4">
+                    <TrendingUp className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-heading text-lg font-bold text-foreground">
+                    Actionable Upskilling Insights
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Identifies exactly which frameworks, cloud certs, or system design skills unlock the next salary bracket for your target role.
+                  </p>
                 </div>
-                <h3 className="font-heading mb-2 font-semibold text-foreground">Career Insights</h3>
-                <p className="text-sm text-muted-foreground">
-                  Get AI-driven recommendations to improve your resume and upgrade skills for today's job market.
-                </p>
+                <div className="mt-6 pt-4 border-t border-border/80 flex items-center gap-2 font-mono text-xs text-muted-foreground">
+                  <span>Industry-tested rubrics</span>
+                </div>
               </div>
-              <div className="flex flex-col items-center rounded-xl border border-border bg-white shadow-[0_4px_12px_rgba(15,23,42,0.04)] p-6 text-center hover:scale-[1.02] transition-transform">
-                <div className="mb-4 rounded-full bg-secondary/10 p-3">
-                  <Share2 className="h-6 w-6 text-secondary" />
+
+              {/* Feature 4: Verified Network Sharing (Span 2) */}
+              <div className="studio-card md:col-span-2 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-primary/10 text-primary">
+                      <Share2 className="h-5 w-5" />
+                    </div>
+                    <span className="font-mono text-xs text-muted-foreground border border-border rounded px-2 py-0.5">
+                      SEAMLESS COMMUNITY
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-xl font-bold text-foreground">
+                    Instant Multi-Channel Job Dissemination
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground max-w-xl">
+                    Share verified roles across WhatsApp groups, Telegram tech communities, LinkedIn, and Twitter with auto-generated rich metadata cards.
+                  </p>
                 </div>
-                <h3 className="font-heading mb-2 font-semibold text-foreground">Easy Sharing</h3>
-                <p className="text-sm text-muted-foreground">
-                  Share job opportunities with your network via WhatsApp, Telegram, LinkedIn, and more.
-                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-2 pt-4 border-t border-border/80">
+                  <span className="font-mono text-xs text-muted-foreground">Networks:</span>
+                  <span className="rounded bg-muted px-2 py-0.5 text-xs font-mono text-foreground">WhatsApp</span>
+                  <span className="rounded bg-muted px-2 py-0.5 text-xs font-mono text-foreground">LinkedIn</span>
+                  <span className="rounded bg-muted px-2 py-0.5 text-xs font-mono text-foreground">Telegram</span>
+                  <span className="rounded bg-muted px-2 py-0.5 text-xs font-mono text-foreground">OpenGraph Cards</span>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {/* Jobs Section */}
-        <section className="py-12">
-          <div className="container mx-auto px-4">
+        <section className="py-14 sm:py-18">
+          <div className="container mx-auto px-4 sm:px-6">
             <ResumeAnalyzer />
 
-            <div className="mb-8 flex items-center justify-between mt-12">
+            <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-14 pt-4 border-t border-border">
               <div>
-                <h2 className="font-heading text-2xl font-bold text-foreground">Latest Jobs</h2>
-                <p className="text-muted-foreground">{totalCount} opportunities available</p>
+                <div className="flex items-center gap-2">
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-foreground">Verified Opportunities</h2>
+                  <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+                    {totalCount} LIVE
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Actively hiring positions matching our verified quality criteria
+                </p>
               </div>
-              <Button variant="outline" asChild className="hover:scale-[1.02] transition-transform">
-                <Link href="/jobs">View All</Link>
+              <Button variant="outline" asChild className="border-border hover:bg-muted shrink-0 font-mono text-xs uppercase tracking-wider">
+                <Link href="/jobs" className="gap-1.5">
+                  Browse Full Directory
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </Button>
             </div>
+
 
             <div className="mb-8">
               <Suspense fallback={<div className="h-12 animate-pulse rounded-md bg-muted" />}>

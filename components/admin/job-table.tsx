@@ -92,80 +92,95 @@ export function JobTable({ jobs, onEdit, onRefresh }: JobTableProps) {
 
   if (jobs.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-primary/20 bg-primary/5 py-16 shadow-sm">
-        <p className="font-heading text-lg font-semibold text-primary">No jobs found</p>
-        <p className="text-sm text-muted-foreground mt-1">Create your first job posting to get started</p>
+      <div className="studio-card flex flex-col items-center justify-center p-14 text-center">
+        <p className="font-heading text-lg font-bold text-foreground">No positions indexed</p>
+        <p className="font-mono text-xs text-muted-foreground mt-1">
+          Create your first job posting using the &quot;Add Position&quot; button above.
+        </p>
       </div>
     )
   }
 
   return (
     <>
-      <div className="rounded-xl border border-border bg-white shadow-[0_4px_12px_rgba(15,23,42,0.04)] overflow-hidden">
-        <Table>
-          <TableHeader className="bg-slate-50/50">
-            <TableRow>
-              <TableHead className="font-semibold tracking-wide text-slate-600">Title</TableHead>
-              <TableHead className="font-semibold tracking-wide text-slate-600">Company</TableHead>
-              <TableHead className="hidden md:table-cell font-semibold tracking-wide text-slate-600">Location</TableHead>
-              <TableHead className="hidden lg:table-cell font-semibold tracking-wide text-slate-600">Experience</TableHead>
-              <TableHead className="hidden lg:table-cell font-semibold tracking-wide text-slate-600">Salary (Monthly)</TableHead>
-              <TableHead className="hidden md:table-cell font-semibold tracking-wide text-slate-600">Type</TableHead>
-              <TableHead className="hidden xl:table-cell font-semibold tracking-wide text-slate-600">Posted By</TableHead>
-              <TableHead className="hidden xl:table-cell font-semibold tracking-wide text-slate-600">Date</TableHead>
-              <TableHead className="font-semibold tracking-wide text-slate-600">Status</TableHead>
-              <TableHead className="w-[70px] font-semibold tracking-wide text-slate-600">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {jobs.map((job) => (
-              <TableRow key={job._id?.toString()}>
-                <TableCell className="font-medium">
-                  <a
-                    href={`/jobs/${job.slug}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 hover:underline"
-                  >
-                    {job.title}
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                </TableCell>
-                <TableCell>{job.company}</TableCell>
-                <TableCell className="hidden md:table-cell">{job.location}</TableCell>
-                <TableCell className="hidden lg:table-cell text-muted-foreground text-sm">{formatExperience(job.minExperience, job.maxExperience)}</TableCell>
-                <TableCell className="hidden lg:table-cell text-muted-foreground text-sm">{formatSalary(job.salary)}</TableCell>
-                <TableCell className="hidden md:table-cell">
-                  <Badge variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 border-transparent font-medium">{job.employmentType}</Badge>
-                </TableCell>
-                <TableCell className="hidden xl:table-cell">{job.postedBy?.name}</TableCell>
-                <TableCell className="hidden xl:table-cell">{formatDate(job.createdAt)}</TableCell>
-                <TableCell>
-                  <Badge variant={job.isActive ? "secondary" : "secondary"} className={job.isActive ? "bg-green-500/10 text-green-600 hover:bg-green-500/20 border-transparent" : "bg-slate-500/10 text-slate-600 hover:bg-slate-500/20 border-transparent"}>{job.isActive ? "Active" : "Inactive"}</Badge>
-                </TableCell>
-                <TableCell>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon">
-                        <MoreHorizontal className="h-4 w-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onClick={() => onEdit(job)}>
-                        <Pencil className="mr-2 h-4 w-4" />
-                        Edit
-                      </DropdownMenuItem>
-                      <DropdownMenuItem className="text-destructive" onClick={() => setDeleteJob(job)}>
-                        <Trash2 className="mr-2 h-4 w-4" />
-                        Delete
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
+      <div className="studio-card overflow-hidden">
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader className="bg-muted/40 border-b border-border">
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Title</TableHead>
+                <TableHead className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Company</TableHead>
+                <TableHead className="hidden md:table-cell font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Location</TableHead>
+                <TableHead className="hidden lg:table-cell font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Experience</TableHead>
+                <TableHead className="hidden lg:table-cell font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Monthly Salary</TableHead>
+                <TableHead className="hidden md:table-cell font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Agreement</TableHead>
+                <TableHead className="hidden xl:table-cell font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Author</TableHead>
+                <TableHead className="hidden xl:table-cell font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Indexed</TableHead>
+                <TableHead className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">State</TableHead>
+                <TableHead className="w-[70px] font-mono text-[11px] uppercase tracking-wider text-muted-foreground text-right">Ops</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {jobs.map((job) => (
+                <TableRow key={job._id?.toString()} className="border-b border-border/60 hover:bg-muted/30 transition-colors">
+                  <TableCell className="font-medium">
+                    <a
+                      href={`/jobs/${job.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-heading font-bold text-sm text-foreground hover:text-primary transition-colors flex items-center gap-1.5"
+                    >
+                      <span>{job.title}</span>
+                      <ExternalLink className="h-3 w-3 text-muted-foreground shrink-0" />
+                    </a>
+                  </TableCell>
+                  <TableCell className="font-sans text-sm text-muted-foreground font-medium">{job.company}</TableCell>
+                  <TableCell className="hidden md:table-cell font-sans text-xs text-muted-foreground">{job.location}</TableCell>
+                  <TableCell className="hidden lg:table-cell font-mono text-xs text-muted-foreground">{formatExperience(job.minExperience, job.maxExperience)}</TableCell>
+                  <TableCell className="hidden lg:table-cell font-mono text-xs font-semibold text-foreground">{formatSalary(job.salary)}</TableCell>
+                  <TableCell className="hidden md:table-cell">
+                    <span className="font-mono text-[11px] px-2 py-0.5 rounded border border-border bg-card text-foreground">
+                      {job.employmentType}
+                    </span>
+                  </TableCell>
+                  <TableCell className="hidden xl:table-cell font-mono text-xs text-muted-foreground">{job.postedBy?.name || "—"}</TableCell>
+                  <TableCell className="hidden xl:table-cell font-mono text-xs text-muted-foreground">{formatDate(job.createdAt)}</TableCell>
+                  <TableCell>
+                    <Badge 
+                      variant="outline" 
+                      className={`font-mono text-[10px] uppercase tracking-wider ${
+                        job.isActive 
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" 
+                          : "border-border bg-muted/40 text-muted-foreground"
+                      }`}
+                    >
+                      {job.isActive ? "Active" : "Inactive"}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="border-border bg-card">
+                        <DropdownMenuItem onClick={() => onEdit(job)} className="font-mono text-xs cursor-pointer">
+                          <Pencil className="mr-2 h-3.5 w-3.5 text-primary" />
+                          Edit Position
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive font-mono text-xs cursor-pointer" onClick={() => setDeleteJob(job)}>
+                          <Trash2 className="mr-2 h-3.5 w-3.5" />
+                          Delete Position
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       </div>
 
       <AlertDialog open={!!deleteJob} onOpenChange={() => setDeleteJob(null)}>

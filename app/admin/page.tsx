@@ -124,47 +124,104 @@ export default function AdminDashboard() {
     toast.success("Jobs exported successfully!")
   }
 
+  const activeCount = jobs.filter((j) => j.isActive).length
+  const remoteCount = jobs.filter((j) => j.remote).length
+
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-background">
       <Header />
 
-      <main className="flex-1 py-8">
-        <div className="container mx-auto px-4">
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h1 className="font-heading text-3xl font-bold text-foreground">Job Management Dashboard</h1>
-              {mounted && adminName && <p className="text-muted-foreground">Welcome back, {adminName}</p>}
+      <main className="flex-1 py-10">
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+          {/* Studio Admin Header */}
+          <div className="mb-8 border-b border-border/80 pb-6">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
+                [ ADMIN TELEMETRY // OPERATIONS ]
+              </span>
+              <span className="h-1 w-1 rounded-full bg-border" />
+              <span className="font-mono text-xs text-muted-foreground uppercase">
+                Console Active
+              </span>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="default" onClick={fetchJobs} className="hover:scale-[1.02] transition-transform">
-                <RefreshCw className="mr-2 h-4 w-4" />
-                Refresh
-              </Button>
-              <Button variant="outline" size="default" onClick={handleExportCSV} className="hover:scale-[1.02] transition-transform">
-                <Download className="mr-2 h-4 w-4" />
-                Export CSV
-              </Button>
-              <Button
-                size="default"
-                onClick={() => {
-                  setEditingJob(null)
-                  setIsFormOpen(true)
-                }}
-                className="bg-gradient-to-r from-primary to-secondary text-white border-0 hover:opacity-90 hover:scale-[1.02] transition-all"
-              >
-                <Plus className="mr-2 h-4 w-4" />
-                Add Job
-              </Button>
-              <Button variant="destructive" size="default" onClick={handleLogout} className="hover:scale-[1.02] transition-transform">
-                <LogOut className="mr-2 h-4 w-4" />
-                Logout
-              </Button>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div>
+                <h1 className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                  Job Management Console
+                </h1>
+                {mounted && adminName && (
+                  <p className="font-sans text-sm text-muted-foreground mt-1">
+                    Authenticated session active for <span className="font-semibold text-foreground">{adminName}</span>
+                  </p>
+                )}
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-2">
+                <Button 
+                  variant="outline" 
+                  size="default" 
+                  onClick={fetchJobs} 
+                  className="h-10 font-mono text-xs uppercase tracking-wider border-border bg-card"
+                >
+                  <RefreshCw className="mr-2 h-3.5 w-3.5 text-primary" />
+                  Sync
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="default" 
+                  onClick={handleExportCSV} 
+                  className="h-10 font-mono text-xs uppercase tracking-wider border-border bg-card"
+                >
+                  <Download className="mr-2 h-3.5 w-3.5" />
+                  CSV Export
+                </Button>
+                <Button
+                  size="default"
+                  onClick={() => {
+                    setEditingJob(null)
+                    setIsFormOpen(true)
+                  }}
+                  className="h-10 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm border-0"
+                >
+                  <Plus className="mr-2 h-3.5 w-3.5" />
+                  Add Position
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="default" 
+                  onClick={handleLogout} 
+                  className="h-10 font-mono text-xs uppercase tracking-wider border-destructive/30 text-destructive hover:bg-destructive/10"
+                >
+                  <LogOut className="mr-2 h-3.5 w-3.5" />
+                  Sign Out
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* KPI Telemetry Cards */}
+          <div className="mb-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="studio-card p-5">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Total Listings</span>
+              <p className="font-heading text-3xl font-extrabold text-foreground mt-1">{jobs.length}</p>
+              <p className="font-mono text-xs text-muted-foreground mt-1">Indexed in database</p>
+            </div>
+            <div className="studio-card p-5 border-emerald-500/20">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Live & Published</span>
+              <p className="font-heading text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">{activeCount}</p>
+              <p className="font-mono text-xs text-muted-foreground mt-1">Accepting active applications</p>
+            </div>
+            <div className="studio-card p-5">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Remote Work Index</span>
+              <p className="font-heading text-3xl font-extrabold text-primary mt-1">{remoteCount}</p>
+              <p className="font-mono text-xs text-muted-foreground mt-1">Distributed location roles</p>
             </div>
           </div>
 
           {isLoading ? (
-            <div className="flex items-center justify-center py-16">
-              <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+            <div className="studio-card flex items-center justify-center py-20">
+              <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
             </div>
           ) : (
             <JobTable jobs={jobs} onEdit={handleEdit} onRefresh={fetchJobs} />
@@ -178,3 +235,4 @@ export default function AdminDashboard() {
     </div>
   )
 }
+

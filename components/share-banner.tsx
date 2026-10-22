@@ -22,17 +22,24 @@ export function ShareBanner() {
   if (!isVisible || !shareHref) return null
 
   return (
-    <div className="bg-primary text-primary-foreground">
-      <div className="container mx-auto flex items-center justify-between gap-4 px-4 py-2">
-        <p className="text-sm">
-          Share hireAIble with your network to help more job seekers discover AI-powered opportunities!
-        </p>
-        {/* </CHANGE> */}
-
+    <div className="border-b border-border bg-foreground text-background py-2 text-xs">
+      <div className="container mx-auto flex items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-2">
-          <Button size="sm" variant="secondary" className="gap-1" asChild>
+          <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-mono font-semibold text-white uppercase tracking-wider">
+            ANNOUNCEMENT
+          </span>
+          <p className="hidden text-xs text-background/90 sm:inline">
+            Share hireAIble with your network to help more talent connect with verified opportunities.
+          </p>
+          <p className="text-xs text-background/90 sm:hidden">
+            Share hireAIble with your network!
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <Button size="sm" variant="secondary" className="h-7 text-xs bg-background text-foreground hover:bg-background/90" asChild>
             <a href={shareHref} target="_blank" rel="noopener noreferrer">
-              <Share2 className="h-3 w-3" />
+              <Share2 className="h-3 w-3 mr-1" />
               Share
             </a>
           </Button>
@@ -40,10 +47,11 @@ export function ShareBanner() {
           <Button
             size="icon"
             variant="ghost"
-            className="h-6 w-6 text-primary-foreground hover:bg-primary-foreground/10"
+            className="h-6 w-6 text-background/70 hover:bg-background/10 hover:text-background"
             onClick={() => setIsVisible(false)}
+            aria-label="Dismiss banner"
           >
-            <X className="h-4 w-4" />
+            <X className="h-3.5 w-3.5" />
           </Button>
         </div>
       </div>

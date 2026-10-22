@@ -4,55 +4,56 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Hireaible UI/UX Redesign Color Palette */
-  --background: #F9FAFB;
-  --foreground: #0F172A;
+  /* Neo-Editorial Tech Studio Palette */
+  --background: #FBFBF9;
+  --foreground: #111315;
   --card: #FFFFFF;
-  --card-foreground: #0F172A;
+  --card-foreground: #111315;
   --popover: #FFFFFF;
-  --popover-foreground: #0F172A;
-  --primary: #2563EB;
+  --popover-foreground: #111315;
+  --primary: #1040E0; /* Electric International Cobalt */
   --primary-foreground: #FFFFFF;
-  --secondary: #9333EA;
+  --secondary: #FF4800; /* Persimmon Vermilion Energy */
   --secondary-foreground: #FFFFFF;
-  --muted: #F1F5F9;
-  --muted-foreground: #64748B;
-  --accent: #F8FAFC;
-  --accent-foreground: #0F172A;
-  --destructive: #BA1A1A;
+  --muted: #F2F0EA;
+  --muted-foreground: #575C66;
+  --accent: #EFECE4;
+  --accent-foreground: #111315;
+  --destructive: #DC2626;
   --destructive-foreground: #FFFFFF;
-  --border: #E2E8F0;
-  --input: #E2E8F0;
-  --ring: #2563EB;
-  --radius: 0.75rem;
+  --border: #E5E2D9; /* Hairline Architectural Rule */
+  --input: #E5E2D9;
+  --ring: #1040E0;
+  --radius: 0.625rem;
 }
 
 .dark {
-  /* Minimal dark mode support for now, mapping closely to the required tokens */
-  --background: #0F172A;
-  --foreground: #F9FAFB;
-  --card: #1E293B;
-  --card-foreground: #F9FAFB;
-  --popover: #1E293B;
-  --popover-foreground: #F9FAFB;
+  --background: #0B0C0E;
+  --foreground: #F4F4F6;
+  --card: #131519;
+  --card-foreground: #F4F4F6;
+  --popover: #131519;
+  --popover-foreground: #F4F4F6;
   --primary: #3B82F6;
   --primary-foreground: #FFFFFF;
-  --secondary: #A855F7;
+  --secondary: #FF5C1A;
   --secondary-foreground: #FFFFFF;
-  --muted: #334155;
-  --muted-foreground: #94A3B8;
-  --accent: #1E293B;
-  --accent-foreground: #F9FAFB;
+  --muted: #1A1D23;
+  --muted-foreground: #9CA3AF;
+  --accent: #1A1D23;
+  --accent-foreground: #F4F4F6;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: #334155;
-  --input: #334155;
+  --border: #23272F;
+  --input: #23272F;
   --ring: #3B82F6;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-heading: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
   
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -74,10 +75,10 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: var(--radius); /* 12px */
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 4px);
-  --radius-xl: 1.5rem; /* 24px */
+  --radius-xl: 1rem;
 }
 
 @layer base {
@@ -85,6 +86,27 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground selection:bg-primary/20 selection:text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+}
+
+/* Subtle architectural dot grid background */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(17, 19, 21, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-grid-pattern {
+  background-image: radial-gradient(rgba(244, 244, 246, 0.08) 1px, transparent 1px);
+}
+
+/* Studio precision hairline card */
+.studio-card {
+  @apply bg-card border border-border transition-all duration-200;
+  box-shadow: 0 1px 3px rgba(17, 19, 21, 0.02), 0 4px 12px -2px rgba(17, 19, 21, 0.04);
+}
+
+.studio-card:hover {
+  box-shadow: 0 4px 6px -1px rgba(17, 19, 21, 0.05), 0 12px 24px -4px rgba(17, 19, 21, 0.08);
 }

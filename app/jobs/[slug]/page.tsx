@@ -172,152 +172,208 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-screen flex-col bg-background">
         <Header />
 
-        <main className="flex-1 py-8">
-          <div className="container mx-auto px-4">
-            <Button variant="ghost" size="sm" className="mb-6" asChild>
-              <Link href="/jobs">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Jobs
+        <main className="flex-1 py-10">
+          <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+            {/* Back Navigation */}
+            <div className="mb-6">
+              <Link 
+                href="/jobs" 
+                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Return to Opportunities Index</span>
               </Link>
-            </Button>
+            </div>
 
             <div className="grid gap-8 lg:grid-cols-3">
-              {/* Main Content */}
+              {/* Main Content Column (2 Cols) */}
               <div className="lg:col-span-2 space-y-6">
-                <div>
-                  <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
-                    <div>
-                      <h1 className="font-heading text-3xl font-bold text-foreground">{job.title}</h1>
-                      <div className="mt-2 flex items-center gap-2 text-lg text-muted-foreground">
-                        <Building2 className="h-5 w-5" />
-                        <span>{job.company}</span>
+                {/* Header Overview Card */}
+                <div className="studio-card p-6 sm:p-8">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-start gap-4">
+                      {/* Monogram */}
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-border bg-muted/60 text-foreground font-heading font-black text-xl shadow-2xs">
+                        {(job.company || "C").charAt(0).toUpperCase()}
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                            {job.company}
+                          </span>
+                          <span className="h-1 w-1 rounded-full bg-border" />
+                          <span className="font-mono text-xs text-primary font-semibold">
+                            ACTIVE OPENING
+                          </span>
+                        </div>
+                        <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground mt-1">
+                          {job.title}
+                        </h1>
                       </div>
                     </div>
-                    <Badge variant={job.remote ? "default" : "secondary"} className="text-sm">
+
+                    <Badge 
+                      variant="outline" 
+                      className={`shrink-0 font-mono text-xs uppercase tracking-wider px-2.5 py-1 border ${
+                        job.remote 
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" 
+                          : "border-border bg-muted/40 text-muted-foreground"
+                      }`}
+                    >
                       {job.remote ? "Remote" : "On-site"}
                     </Badge>
                   </div>
 
-                  <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-1">
-                      <MapPin className="h-4 w-4" />
-                      <span>{job.location}</span>
+                  {/* Metadata Ribbon */}
+                  <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-border/80 pt-5">
+                    <div className="rounded-lg border border-border/70 bg-card p-3">
+                      <p className="font-mono text-[11px] uppercase text-muted-foreground flex items-center gap-1">
+                        <MapPin className="h-3 w-3 text-primary" /> Location
+                      </p>
+                      <p className="font-heading font-bold text-sm text-foreground mt-1 truncate">{job.location}</p>
                     </div>
-                    <div className="flex items-center gap-1">
-                      <Briefcase className="h-4 w-4" />
-                      <span>{job.employmentType}</span>
+
+                    <div className="rounded-lg border border-border/70 bg-card p-3">
+                      <p className="font-mono text-[11px] uppercase text-muted-foreground flex items-center gap-1">
+                        <Briefcase className="h-3 w-3 text-primary" /> Agreement
+                      </p>
+                      <p className="font-heading font-bold text-sm text-foreground mt-1 truncate">{job.employmentType}</p>
                     </div>
-                    {(job.minExperience !== undefined || job.maxExperience !== undefined) && (
-                      <div className="flex items-center gap-1">
-                        <Clock className="h-4 w-4" />
-                        <span>
-                          {job.minExperience || 0} - {job.maxExperience || "10+"} years
-                        </span>
-                      </div>
-                    )}
-                    {salary && (
-                      <div className="flex items-center gap-1">
-                        <DollarSign className="h-4 w-4" />
-                        <span>{salary}</span>
-                      </div>
-                    )}
+
+                    <div className="rounded-lg border border-border/70 bg-card p-3">
+                      <p className="font-mono text-[11px] uppercase text-muted-foreground flex items-center gap-1">
+                        <Clock className="h-3 w-3 text-primary" /> Experience
+                      </p>
+                      <p className="font-heading font-bold text-sm text-foreground mt-1 truncate">
+                        {job.minExperience !== undefined || job.maxExperience !== undefined
+                          ? `${job.minExperience || 0} - ${job.maxExperience || "10+"} yrs`
+                          : "Any"}
+                      </p>
+                    </div>
+
+                    <div className="rounded-lg border border-border/70 bg-card p-3">
+                      <p className="font-mono text-[11px] uppercase text-muted-foreground flex items-center gap-1">
+                        <DollarSign className="h-3 w-3 text-primary" /> Monthly Pay
+                      </p>
+                      <p className="font-heading font-bold text-sm text-foreground mt-1 truncate">
+                        {salary || "Competitive"}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                <Separator />
-
-                {/* Description */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Job Description</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div
-                      className="prose prose-sm max-w-none text-foreground dark:prose-invert"
-                      dangerouslySetInnerHTML={{ __html: renderDescription(job.description) }}
-                    />
-                  </CardContent>
-                </Card>
+                {/* Job Description Card */}
+                <div className="studio-card p-6 sm:p-8 space-y-4">
+                  <div className="flex items-center gap-2 border-b border-border/80 pb-3">
+                    <span className="font-mono text-xs font-bold text-primary uppercase">[ ROLE SPECIFICATION ]</span>
+                  </div>
+                  <div
+                    className="prose prose-sm max-w-none text-foreground dark:prose-invert font-sans leading-relaxed pt-2"
+                    dangerouslySetInnerHTML={{ __html: renderDescription(job.description) }}
+                  />
+                </div>
 
                 {/* Requirements */}
                 {job.requirements && job.requirements.length > 0 && (
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>Requirements</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <ul className="list-inside list-disc space-y-2 text-muted-foreground">
-                        {job.requirements.map((req: string, index: number) => (
-                          <li key={index}>{req}</li>
-                        ))}
-                      </ul>
-                    </CardContent>
-                  </Card>
+                  <div className="studio-card p-6 sm:p-8 space-y-4">
+                    <div className="flex items-center gap-2 border-b border-border/80 pb-3">
+                      <span className="font-mono text-xs font-bold text-primary uppercase">[ PREREQUISITES & QUALIFICATIONS ]</span>
+                    </div>
+                    <ul className="space-y-2.5 pt-2">
+                      {job.requirements.map((req: string, index: number) => (
+                        <li key={index} className="flex items-start gap-2.5 text-sm text-foreground/90">
+                          <span className="font-mono text-primary font-bold shrink-0 mt-0.5">•</span>
+                          <span className="leading-relaxed">{req}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
 
-                {/* Skills */}
+                {/* Skills Chips */}
                 {job.skills && job.skills.length > 0 && (
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>Skills</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="flex flex-wrap gap-2">
-                        {job.skills.map((skill: string) => (
-                          <Badge key={skill} variant="outline">
-                            {skill}
-                          </Badge>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <div className="studio-card p-6 sm:p-8 space-y-4">
+                    <div className="flex items-center gap-2 border-b border-border/80 pb-3">
+                      <span className="font-mono text-xs font-bold text-primary uppercase">[ TECH STACK & COMPETENCIES ]</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2 pt-2">
+                      {job.skills.map((skill: string) => (
+                        <span 
+                          key={skill} 
+                          className="font-mono text-xs px-3 py-1.5 rounded-md border border-border bg-card text-foreground shadow-2xs"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
 
-              {/* Sidebar */}
+              {/* Sticky Sidebar Action Column (1 Col) */}
               <div className="space-y-6">
-                {/* Apply Card */}
-                <Card className="sticky top-24">
-                  <CardHeader>
-                    <CardTitle>Apply Now</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <Button className="w-full" size="lg" asChild>
+                <div className="studio-card p-6 sm:p-7 sticky top-24 space-y-6">
+                  {/* Verified Header */}
+                  <div className="flex items-center justify-between pb-4 border-b border-border/80">
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
+                        Verified Listing
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] text-muted-foreground uppercase">
+                      ID: {job._id?.toString().slice(-6)}
+                    </span>
+                  </div>
+
+                  {/* Apply Action */}
+                  <div className="space-y-3">
+                    <Button 
+                      className="w-full h-12 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm" 
+                      size="lg" 
+                      asChild
+                    >
                       <a href={job.applyUrl} target="_blank" rel="noopener noreferrer">
-                        Apply for this Job
+                        <span>Apply on Company Portal</span>
                         <ExternalLink className="ml-2 h-4 w-4" />
                       </a>
                     </Button>
+                    <p className="font-mono text-[11px] text-center text-muted-foreground">
+                      Redirects to the official applicant tracking portal
+                    </p>
+                  </div>
 
-                    <Separator />
-
-                    <div className="space-y-3 text-sm">
-                      <div className="flex items-center gap-2 text-muted-foreground">
-                        <User className="h-4 w-4" />
-                        <span>Posted by {job.postedBy?.name}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-muted-foreground">
-                        <Calendar className="h-4 w-4" />
-                        <span>Posted on {formatDate(job.createdAt)}</span>
-                      </div>
-                      <div className="text-xs text-muted-foreground">Job ID: {job._id}</div>
+                  {/* Meta Details */}
+                  <div className="space-y-2.5 rounded-lg border border-border/70 bg-card p-4 font-mono text-xs text-muted-foreground">
+                    <div className="flex items-center justify-between">
+                      <span className="text-muted-foreground">POSTED BY</span>
+                      <span className="text-foreground font-semibold">{job.postedBy?.name || "Direct Recruiter"}</span>
                     </div>
-
-                    <Separator />
-
-                    <div>
-                      <p className="mb-3 text-sm font-medium text-foreground">Share this job</p>
-                      <ShareButtons
-                        url={jobUrl}
-                        title="New Job Opportunity Alert! Check out the full details and apply here:"
-                        description={truncateText(job.description, 100)}
-                      />
+                    <div className="flex items-center justify-between">
+                      <span className="text-muted-foreground">PUBLISHED</span>
+                      <span className="text-foreground">{formatDate(job.createdAt)}</span>
                     </div>
-                  </CardContent>
-                </Card>
+                    <div className="flex items-center justify-between">
+                      <span className="text-muted-foreground">STATUS</span>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-bold">ACCEPTING APPLICANTS</span>
+                    </div>
+                  </div>
+
+                  {/* Share buttons */}
+                  <div className="pt-2 border-t border-border/80 space-y-3">
+                    <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                      Broadcast Opportunity
+                    </p>
+                    <ShareButtons
+                      url={jobUrl}
+                      title={`Open role: ${job.title} at ${job.company}`}
+                      description={truncateText(job.description, 100)}
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           </div>

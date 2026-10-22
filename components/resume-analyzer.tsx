@@ -272,43 +272,55 @@ export function ResumeAnalyzer() {
   const showingJobSearch = activeMode === "jobSearch" && jobSearchFilters
 
   return (
-    <Card className="mb-8 overflow-hidden bg-white/60 dark:bg-slate-900/60 backdrop-blur-[12px] border border-slate-200/50 dark:border-slate-700/50 shadow-[0_8px_32px_rgba(15,23,42,0.04)]">
-      <div className="p-6">
-        <div className="mb-4 flex items-start justify-between">
-          <div className="flex items-start gap-3">
-            <div className="rounded-full bg-primary/10 p-2">
-              <Sparkles className="h-5 w-5 text-primary" />
+    <div className="studio-card mb-8 overflow-hidden bg-card/90">
+      <div className="p-5 sm:p-7">
+        {/* Top Header */}
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border/70 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 text-primary">
+              <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="font-heading text-xl font-bold">AI-Powered Job Search</h2>
-              <p className="text-sm text-muted-foreground">Upload your resume or describe the job you're looking for</p>
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[11px] font-bold tracking-widest text-primary uppercase">
+                  [ AI Match Studio ]
+                </span>
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              </div>
+              <h2 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-foreground">
+                Resume & Role Match Terminal
+              </h2>
             </div>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {hasStoredResume && (
-              <Badge variant="secondary" className="gap-1">
-                <CheckCircle2 className="h-3 w-3" />
-                Resume Analyzed
+              <Badge variant="secondary" className="font-mono text-xs gap-1.5 border border-primary/20 bg-primary/5 text-primary">
+                <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                Resume Indexed
               </Badge>
             )}
             {hasStoredJobSearch && (
-              <Badge variant="outline" className="gap-1">
-                <Filter className="h-3 w-3" />
-                Search Filters Ready
+              <Badge variant="outline" className="font-mono text-xs gap-1.5 border-border bg-muted/40">
+                <Filter className="h-3 w-3 text-primary" />
+                Target Query Ready
               </Badge>
             )}
           </div>
         </div>
 
+        {/* Cached Status Alert / Quick Actions */}
         {(hasStoredResume || hasStoredJobSearch) && !isExpanded && (
-          <div className="mb-4 space-y-2">
+          <div className="mb-6 space-y-2.5">
             {hasStoredResume && (
-              <div className="flex items-center justify-between rounded-lg border bg-card p-3">
-                <div className="flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-primary" />
-                  <span className="text-sm font-medium">Resume Analysis Available</span>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-border bg-muted/30 p-3.5">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <FileText className="h-4 w-4 text-primary shrink-0" />
+                  <div className="truncate">
+                    <span className="font-sans text-sm font-semibold text-foreground">Resume Analysis Cached</span>
+                    <span className="ml-2 font-mono text-xs text-muted-foreground">Score: {resumeAnalysis?.resumeScore ?? "--"}/100</span>
+                  </div>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <Button
                     size="sm"
                     variant="outline"
@@ -316,26 +328,39 @@ export function ResumeAnalyzer() {
                       setActiveMode("resume")
                       setIsExpanded(true)
                     }}
-                    className="hover:scale-[1.02] transition-transform"
+                    className="h-8 font-mono text-xs border-border"
                   >
-                    View
+                    Inspect
                   </Button>
-                  <Button size="sm" onClick={() => applyFiltersToSearch("resume")} className="hover:scale-[1.02] transition-transform">
-                    Apply Filters
+                  <Button 
+                    size="sm" 
+                    onClick={() => applyFiltersToSearch("resume")} 
+                    className="h-8 font-mono text-xs bg-primary text-white hover:bg-primary/95"
+                  >
+                    Apply Filter Deck
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => clearAnalysis("resume")} className="hover:scale-[1.02] transition-transform">
+                  <Button 
+                    size="sm" 
+                    variant="ghost" 
+                    onClick={() => clearAnalysis("resume")} 
+                    className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+                    title="Clear cached analysis"
+                  >
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
               </div>
             )}
             {hasStoredJobSearch && (
-              <div className="flex items-center justify-between rounded-lg border bg-card p-3">
-                <div className="flex items-center gap-2">
-                  <MessageSquare className="h-4 w-4 text-primary" />
-                  <span className="text-sm font-medium">Job Search Filters Available</span>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-border bg-muted/30 p-3.5">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <MessageSquare className="h-4 w-4 text-primary shrink-0" />
+                  <div className="truncate">
+                    <span className="font-sans text-sm font-semibold text-foreground">Custom Role Profile Ready</span>
+                    <span className="ml-2 font-mono text-xs text-muted-foreground">({jobSearchFilters?.filters.skills.length ?? 0} skills identified)</span>
+                  </div>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <Button
                     size="sm"
                     variant="outline"
@@ -343,14 +368,24 @@ export function ResumeAnalyzer() {
                       setActiveMode("jobSearch")
                       setIsExpanded(true)
                     }}
-                    className="hover:scale-[1.02] transition-transform"
+                    className="h-8 font-mono text-xs border-border"
                   >
-                    View
+                    Inspect
                   </Button>
-                  <Button size="sm" onClick={() => applyFiltersToSearch("jobSearch")} className="hover:scale-[1.02] transition-transform">
-                    Apply Filters
+                  <Button 
+                    size="sm" 
+                    onClick={() => applyFiltersToSearch("jobSearch")} 
+                    className="h-8 font-mono text-xs bg-primary text-white hover:bg-primary/95"
+                  >
+                    Apply Filter Deck
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => clearAnalysis("jobSearch")} className="hover:scale-[1.02] transition-transform">
+                  <Button 
+                    size="sm" 
+                    variant="ghost" 
+                    onClick={() => clearAnalysis("jobSearch")} 
+                    className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+                    title="Clear cached analysis"
+                  >
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
@@ -359,16 +394,23 @@ export function ResumeAnalyzer() {
           </div>
         )}
 
+        {/* Input Modes */}
         {!showingResume && !showingJobSearch ? (
           <Tabs defaultValue="upload" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="upload" className="gap-2 hover:scale-[1.02] transition-transform">
-                <Upload className="h-4 w-4" />
-                Upload Resume
+            <TabsList className="grid w-full grid-cols-2 p-1 bg-muted/50 border border-border rounded-lg h-11">
+              <TabsTrigger 
+                value="upload" 
+                className="gap-2 font-mono text-xs uppercase tracking-wider data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm rounded-md"
+              >
+                <Upload className="h-3.5 w-3.5" />
+                Upload PDF Resume
               </TabsTrigger>
-              <TabsTrigger value="describe" className="gap-2 hover:scale-[1.02] transition-transform">
-                <MessageSquare className="h-4 w-4" />
-                Describe Job
+              <TabsTrigger 
+                value="describe" 
+                className="gap-2 font-mono text-xs uppercase tracking-wider data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm rounded-md"
+              >
+                <MessageSquare className="h-3.5 w-3.5" />
+                Describe Target Role
               </TabsTrigger>
             </TabsList>
 
@@ -377,17 +419,21 @@ export function ResumeAnalyzer() {
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
-                className={`flex flex-col items-center gap-4 rounded-lg border-2 border-dashed bg-muted/30 p-8 text-center transition-colors ${
-                  isDragging ? "border-primary bg-primary/5" : "border-muted-foreground/25"
+                className={`relative flex flex-col items-center justify-center gap-3.5 rounded-xl border border-dashed p-8 sm:p-10 text-center transition-all ${
+                  isDragging 
+                    ? "border-primary bg-primary/5 ring-4 ring-primary/10" 
+                    : "border-border/80 bg-background/50 hover:border-primary/50 hover:bg-muted/30"
                 }`}
               >
-                <div className="rounded-full bg-primary/10 p-3">
-                  <Upload className="h-6 w-6 text-primary" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 border border-primary/20 text-primary">
+                  <Upload className="h-6 w-6" />
                 </div>
                 <div>
-                  <p className="mb-1 font-medium">Upload Your Resume (PDF only)</p>
-                  <p className="text-sm text-muted-foreground">
-                    Get comprehensive analysis, recommendations, and smart job filters
+                  <p className="font-heading text-base font-bold text-foreground">
+                    Drop your PDF resume or click to browse
+                  </p>
+                  <p className="font-mono text-xs text-muted-foreground mt-1">
+                    PDF ONLY // EXTRACTS SKILLS, GAP AUDIT & SALARY PROJECTION
                   </p>
                 </div>
                 <input
@@ -400,18 +446,18 @@ export function ResumeAnalyzer() {
                 />
                 <Button
                   disabled={isAnalyzing}
-                  className="gap-2 hover:scale-[1.02] transition-transform"
+                  className="mt-2 h-10 px-6 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm"
                   onClick={() => document.getElementById("resume-upload")?.click()}
                 >
                   {isAnalyzing ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Analyzing Resume...
+                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                      Parsing Document...
                     </>
                   ) : (
                     <>
-                      <FileText className="h-4 w-4" />
-                      Choose File
+                      <FileText className="h-4 w-4 mr-2" />
+                      Select PDF File
                     </>
                   )}
                 </Button>
@@ -420,45 +466,45 @@ export function ResumeAnalyzer() {
 
             <TabsContent value="describe" className="mt-4">
               <div className="space-y-4">
-                <div className="rounded-lg border-2 border-muted-foreground/25 bg-muted/30 p-6">
-                  <div className="mb-4 flex items-start gap-3">
-                    <div className="rounded-full bg-primary/10 p-2">
-                      <MessageSquare className="h-5 w-5 text-primary" />
+                <div className="rounded-xl border border-border bg-background/50 p-5">
+                  <div className="mb-3 flex items-start gap-3">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <MessageSquare className="h-4 w-4" />
                     </div>
                     <div>
-                      <p className="font-medium">Describe Your Ideal Job</p>
-                      <p className="text-sm text-muted-foreground">
-                        AI will extract filters to find matching jobs
+                      <p className="font-heading text-sm font-bold text-foreground">Natural Language Job Specification</p>
+                      <p className="font-sans text-xs text-muted-foreground">
+                        State your preferred tech stack, seniority, location preference, and target compensation.
                       </p>
                     </div>
                   </div>
                   <Textarea
-                    placeholder="Example: I'm looking for a full-stack developer position with 3-5 years experience in React and Node.js. I prefer remote work or positions in San Francisco. Looking for roles in tech startups with competitive salary..."
+                    placeholder="Example: Senior Frontend Engineer with 4+ years in Next.js, TypeScript, and Tailwind. Looking for remote or Bangalore hybrid roles with a target monthly salary of 1.2 to 1.8 Lakhs..."
                     value={jobDescription}
                     onChange={(e) => setJobDescription(e.target.value)}
                     disabled={isAnalyzing}
-                    rows={6}
-                    className="resize-none"
+                    rows={5}
+                    className="resize-none font-sans text-sm border-border bg-card focus-visible:ring-1 focus-visible:ring-primary"
                   />
-                  <div className="mt-2 text-right text-xs text-muted-foreground">
-                    {jobDescription.length} characters (minimum 50)
+                  <div className="mt-2 flex items-center justify-between text-xs font-mono text-muted-foreground">
+                    <span>MINIMUM 50 CHARS</span>
+                    <span>{jobDescription.length} CHARS</span>
                   </div>
                 </div>
                 <Button
                   onClick={handleTextAnalysis}
                   disabled={isAnalyzing || jobDescription.trim().length < 50}
-                  className="w-full gap-2 bg-gradient-to-r from-primary to-secondary text-white hover:opacity-90 hover:scale-[1.02] transition-all border-0"
-                  size="lg"
+                  className="w-full h-11 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm border-0"
                 >
                   {isAnalyzing ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Analyzing Description...
+                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                      Extracting Specifications...
                     </>
                   ) : (
                     <>
-                      <Sparkles className="h-4 w-4" />
-                      Find Matching Jobs
+                      <Sparkles className="h-4 w-4 mr-2" />
+                      Extract Filters & Match Jobs
                     </>
                   )}
                 </Button>
@@ -466,201 +512,199 @@ export function ResumeAnalyzer() {
             </TabsContent>
           </Tabs>
         ) : (
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <Button onClick={() => applyFiltersToSearch(activeMode!)} size="lg" className="gap-2 bg-gradient-to-r from-primary to-secondary text-white hover:opacity-90 hover:scale-[1.02] transition-all border-0">
-                <Target className="h-4 w-4" />
-                Apply AI Filters to Search
-              </Button>
-              <Button onClick={() => setIsExpanded(!isExpanded)} variant="outline" size="lg" className="gap-2 hover:scale-[1.02] transition-transform">
-                {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-                {isExpanded ? "Hide" : "View"} Details
-              </Button>
-              <Button onClick={() => clearAnalysis(activeMode!)} variant="ghost" size="lg" className="gap-2 hover:scale-[1.02] transition-transform">
-                <X className="h-4 w-4" />
-                Remove
-              </Button>
-              <Button
-                onClick={() => {
-                  setActiveMode(null)
-                  setIsExpanded(false)
-                }}
-                variant="outline"
-                size="lg"
-                className="gap-2 hover:scale-[1.02] transition-transform"
-              >
-                <Sparkles className="h-4 w-4" />
-                New Search
-              </Button>
+          /* Analysis Inspection Deck */
+          <div className="space-y-5">
+            {/* Action Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-lg border border-border bg-muted/30">
+              <div className="flex flex-wrap items-center gap-2">
+                <Button 
+                  onClick={() => applyFiltersToSearch(activeMode!)} 
+                  className="h-9 px-4 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm"
+                >
+                  <Target className="h-3.5 w-3.5 mr-1.5" />
+                  Apply Filter Deck
+                </Button>
+                <Button 
+                  onClick={() => setIsExpanded(!isExpanded)} 
+                  variant="outline" 
+                  className="h-9 px-3.5 font-mono text-xs border-border"
+                >
+                  {isExpanded ? <ChevronUp className="h-3.5 w-3.5 mr-1" /> : <ChevronDown className="h-3.5 w-3.5 mr-1" />}
+                  {isExpanded ? "Collapse" : "Expand"} Audit
+                </Button>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Button
+                  onClick={() => {
+                    setActiveMode(null)
+                    setIsExpanded(false)
+                  }}
+                  variant="outline"
+                  className="h-9 px-3 font-mono text-xs border-border"
+                >
+                  <Sparkles className="h-3.5 w-3.5 mr-1" />
+                  New Query
+                </Button>
+                <Button 
+                  onClick={() => clearAnalysis(activeMode!)} 
+                  variant="ghost" 
+                  className="h-9 px-2.5 font-mono text-xs text-muted-foreground hover:text-destructive"
+                  title="Remove this analysis"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
 
+            {/* Resume Breakdown */}
             {isExpanded && showingResume && (
-              <div className="space-y-6 rounded-lg border bg-card p-6">
-                <div>
-                  <div className="mb-2 flex items-center justify-between">
-                    <h3 className="font-semibold">Resume Quality Score</h3>
-                    <span className={`text-2xl font-bold ${getScoreColor(resumeAnalysis.resumeScore)}`}>
-                      {resumeAnalysis.resumeScore}/100
-                    </span>
-                  </div>
-                  <Progress value={resumeAnalysis.resumeScore} className="h-2" />
-                </div>
-
-                <div>
-                  <div className="mb-3 flex items-center gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-green-600" />
-                    <h3 className="font-semibold">Strengths</h3>
-                  </div>
-                  <ul className="space-y-2">
-                    {resumeAnalysis.strengths.map((strength, idx) => (
-                      <li key={idx} className="flex gap-2 text-sm">
-                        <span className="text-green-600">•</span>
-                        <span>{strength}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <div className="mb-3 flex items-center gap-2">
-                    <AlertCircle className="h-5 w-5 text-amber-600" />
-                    <h3 className="font-semibold">Areas for Improvement</h3>
-                  </div>
-                  <ul className="space-y-2">
-                    {resumeAnalysis.weaknesses.map((weakness, idx) => (
-                      <li key={idx} className="flex gap-2 text-sm">
-                        <span className="text-amber-600">•</span>
-                        <span>{weakness}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {resumeAnalysis.skillGaps.length > 0 && (
+              <div className="space-y-6 rounded-xl border border-border bg-background/80 p-5 sm:p-6">
+                {/* Score Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/80 pb-5">
                   <div>
+                    <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Audit Metric</span>
+                    <h3 className="font-heading text-lg font-bold text-foreground">ATS Readiness Score</h3>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="text-right">
+                      <span className={`font-mono text-3xl font-black ${getScoreColor(resumeAnalysis.resumeScore)}`}>
+                        {resumeAnalysis.resumeScore}
+                      </span>
+                      <span className="font-mono text-sm text-muted-foreground"> / 100</span>
+                    </div>
+                  </div>
+                </div>
+
+                <Progress value={resumeAnalysis.resumeScore} className="h-2 bg-muted" />
+
+                {/* Grid for Strengths & Gaps */}
+                <div className="grid gap-5 md:grid-cols-2">
+                  <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-4">
                     <div className="mb-3 flex items-center gap-2">
-                      <AlertCircle className="h-5 w-5 text-red-600" />
-                      <h3 className="font-semibold">Critical Missing Elements</h3>
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                      <h4 className="font-heading text-sm font-bold text-foreground uppercase tracking-wide">Key Strengths</h4>
                     </div>
                     <ul className="space-y-2">
-                      {resumeAnalysis.skillGaps.map((skillGap, idx) => (
-                        <li key={idx} className="flex gap-2 text-sm">
-                          <span className="text-red-600">•</span>
-                          <span>{skillGap}</span>
+                      {resumeAnalysis.strengths.map((strength, idx) => (
+                        <li key={idx} className="flex gap-2 text-xs text-foreground/90 leading-relaxed">
+                          <span className="font-mono text-emerald-600 font-bold shrink-0">✓</span>
+                          <span>{strength}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
+
+                  <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-4">
+                    <div className="mb-3 flex items-center gap-2">
+                      <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
+                      <h4 className="font-heading text-sm font-bold text-foreground uppercase tracking-wide">Areas For Improvement</h4>
+                    </div>
+                    <ul className="space-y-2">
+                      {resumeAnalysis.weaknesses.map((weakness, idx) => (
+                        <li key={idx} className="flex gap-2 text-xs text-foreground/90 leading-relaxed">
+                          <span className="font-mono text-amber-600 font-bold shrink-0">!</span>
+                          <span>{weakness}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Skill Gaps & Certifications */}
+                {resumeAnalysis.skillGaps.length > 0 && (
+                  <div>
+                    <div className="mb-2.5 flex items-center gap-2">
+                      <Target className="h-4 w-4 text-primary shrink-0" />
+                      <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                        Recommended Skill Additions
+                      </h4>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {resumeAnalysis.skillGaps.map((skillGap, idx) => (
+                        <Badge key={idx} variant="outline" className="font-mono text-xs border-primary/20 bg-primary/5 text-primary">
+                          + {skillGap}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
                 )}
 
-                <div>
-                  <div className="mb-3 flex items-center gap-2">
-                    <TrendingUp className="h-5 w-5 text-blue-600" />
-                    <h3 className="font-semibold">Immediate Actions</h3>
-                  </div>
-                  <ul className="space-y-2">
-                    {resumeAnalysis.certificationRecommendations.map((certification, idx) => (
-                      <li key={idx} className="flex gap-2 text-sm">
-                        <span className="text-blue-600">•</span>
-                        <span>{certification}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <div className="mb-3 flex items-center gap-2">
-                    <Target className="h-5 w-5 text-purple-600" />
-                    <h3 className="font-semibold">Skills to Develop</h3>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {resumeAnalysis.skillGaps.map((skillGap, idx) => (
-                      <Badge key={idx} variant="secondary">
-                        {skillGap}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <div className="mb-3 flex items-center gap-2">
-                    <Award className="h-5 w-5 text-orange-600" />
-                    <h3 className="font-semibold">Recommended Certifications</h3>
-                  </div>
-                  <ul className="space-y-2">
-                    {resumeAnalysis.certificationRecommendations.map((certification, idx) => (
-                      <li key={idx} className="flex gap-2 text-sm">
-                        <span className="text-orange-600">•</span>
-                        <span>{certification}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Alert className="bg-primary/5 border-primary/20">
-                  <Sparkles className="h-4 w-4 text-primary" />
-                  <AlertDescription className="ml-2 text-foreground">
-                    <strong className="text-primary font-semibold">Strategic Career Advice:</strong> {resumeAnalysis.careerAdvice}
-                  </AlertDescription>
-                </Alert>
-
-                <div>
-                  <h3 className="mb-3 font-semibold">Extracted Profile</h3>
-                  <div className="grid gap-3 sm:grid-cols-2">
+                {/* Strategic Career Advice */}
+                <div className="rounded-lg border border-primary/20 bg-primary/5 p-4">
+                  <div className="flex items-start gap-3">
+                    <Sparkles className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                     <div>
-                      <p className="mb-1 text-xs text-muted-foreground">Experience</p>
-                      <p className="text-sm font-medium">{resumeAnalysis.profile.experience} years</p>
-                    </div>
-                    <div>
-                      <p className="mb-1 text-xs text-muted-foreground">Expected Salary</p>
-                      <p className="text-sm font-medium">
-                        {resumeAnalysis.filters.salaryExpectation ? `₹${resumeAnalysis.filters.salaryExpectation.toLocaleString()}/month` : "Not specified"}
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary">
+                        Editorial Career Directive
+                      </span>
+                      <p className="mt-1 text-xs text-foreground/90 leading-relaxed">
+                        {resumeAnalysis.careerAdvice}
                       </p>
                     </div>
-                    <div className="sm:col-span-2">
-                      <p className="mb-1 text-xs text-muted-foreground">Top Skills</p>
-                      <div className="flex flex-wrap gap-1">
-                        {resumeAnalysis.filters.skills.slice(0, 6).map((skill, idx) => (
-                          <Badge key={idx} variant="outline" className="text-xs">
-                            {skill}
-                          </Badge>
-                        ))}
-                      </div>
+                  </div>
+                </div>
+
+                {/* Extracted Profile Ribbon */}
+                <div className="border-t border-border pt-4">
+                  <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Indexed Attributes</span>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                    <div className="rounded-md border border-border bg-card p-3">
+                      <p className="font-mono text-[11px] uppercase text-muted-foreground">Experience</p>
+                      <p className="font-heading text-base font-bold text-foreground mt-0.5">{resumeAnalysis.profile.experience} years</p>
+                    </div>
+                    <div className="rounded-md border border-border bg-card p-3">
+                      <p className="font-mono text-[11px] uppercase text-muted-foreground">Target Salary</p>
+                      <p className="font-heading text-base font-bold text-foreground mt-0.5">
+                        {resumeAnalysis.filters.salaryExpectation 
+                          ? `₹${resumeAnalysis.filters.salaryExpectation.toLocaleString()}/mo` 
+                          : "Not specified"}
+                      </p>
+                    </div>
+                    <div className="rounded-md border border-border bg-card p-3 sm:col-span-1">
+                      <p className="font-mono text-[11px] uppercase text-muted-foreground">Core Skills</p>
+                      <p className="font-mono text-xs text-foreground truncate mt-0.5">
+                        {resumeAnalysis.filters.skills.slice(0, 4).join(", ") || "—"}
+                      </p>
                     </div>
                   </div>
                 </div>
               </div>
             )}
 
+            {/* Job Search Breakdown */}
             {isExpanded && showingJobSearch && (
-              <div className="space-y-6 rounded-lg border bg-card p-6">
-                <Alert>
-                  <Filter className="h-4 w-4" />
-                  <AlertDescription className="ml-2">
-                    <strong>Job Search Mode:</strong> AI has extracted filters from your description. Apply them to find
-                    matching jobs!
-                  </AlertDescription>
-                </Alert>
+              <div className="space-y-5 rounded-xl border border-border bg-background/80 p-5 sm:p-6">
+                <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 flex items-center gap-3">
+                  <Filter className="h-4 w-4 text-primary shrink-0" />
+                  <p className="text-xs text-foreground/90 leading-relaxed">
+                    <strong className="font-semibold text-primary">Extracted Filters:</strong> The studio matched key specifications from your input. Click "Apply Filter Deck" to find live matching opportunities.
+                  </p>
+                </div>
 
                 <div>
-                  <h3 className="mb-3 font-semibold">Extracted Search Filters</h3>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div>
-                      <p className="mb-1 text-xs text-muted-foreground">Experience Level</p>
-                      <p className="text-sm font-medium">{jobSearchFilters.filters.experience} years</p>
+                  <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Parsed Parameters</span>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-md border border-border bg-card p-3">
+                      <p className="font-mono text-[11px] uppercase text-muted-foreground">Experience Level</p>
+                      <p className="font-heading text-base font-bold text-foreground mt-0.5">
+                        {jobSearchFilters.filters.experience} years
+                      </p>
                     </div>
-                    <div>
-                      <p className="mb-1 text-xs text-muted-foreground">Target Salary</p>
-                      <p className="text-sm font-medium">
-                        {jobSearchFilters.filters.salaryExpectation ? `₹${jobSearchFilters.filters.salaryExpectation.toLocaleString()}/month` : "Not specified"}
+                    <div className="rounded-md border border-border bg-card p-3">
+                      <p className="font-mono text-[11px] uppercase text-muted-foreground">Target Monthly Salary</p>
+                      <p className="font-heading text-base font-bold text-foreground mt-0.5">
+                        {jobSearchFilters.filters.salaryExpectation 
+                          ? `₹${jobSearchFilters.filters.salaryExpectation.toLocaleString()}/mo` 
+                          : "Not specified"}
                       </p>
                     </div>
                     {jobSearchFilters.filters.preferredLocations.length > 0 && (
-                      <div>
-                        <p className="mb-1 text-xs text-muted-foreground">Preferred Locations</p>
-                        <div className="flex flex-wrap gap-1">
+                      <div className="rounded-md border border-border bg-card p-3">
+                        <p className="font-mono text-[11px] uppercase text-muted-foreground">Locations</p>
+                        <div className="flex flex-wrap gap-1 mt-1.5">
                           {jobSearchFilters.filters.preferredLocations.map((loc, idx) => (
-                            <Badge key={idx} variant="outline" className="text-xs">
+                            <Badge key={idx} variant="outline" className="font-mono text-xs">
                               {loc}
                             </Badge>
                           ))}
@@ -668,39 +712,27 @@ export function ResumeAnalyzer() {
                       </div>
                     )}
                     {jobSearchFilters.filters.preferredJobTypes.length > 0 && (
-                      <div>
-                        <p className="mb-1 text-xs text-muted-foreground">Job Types</p>
-                        <div className="flex flex-wrap gap-1">
+                      <div className="rounded-md border border-border bg-card p-3">
+                        <p className="font-mono text-[11px] uppercase text-muted-foreground">Employment Type</p>
+                        <div className="flex flex-wrap gap-1 mt-1.5">
                           {jobSearchFilters.filters.preferredJobTypes.map((type, idx) => (
-                            <Badge key={idx} variant="outline" className="text-xs">
+                            <Badge key={idx} variant="outline" className="font-mono text-xs">
                               {type}
                             </Badge>
                           ))}
                         </div>
                       </div>
                     )}
-                    <div className="sm:col-span-2">
-                      <p className="mb-1 text-xs text-muted-foreground">Target Skills</p>
-                      <div className="flex flex-wrap gap-1">
+                    <div className="rounded-md border border-border bg-card p-3 sm:col-span-2">
+                      <p className="font-mono text-[11px] uppercase text-muted-foreground">Target Skills</p>
+                      <div className="flex flex-wrap gap-1 mt-1.5">
                         {jobSearchFilters.filters.skills.map((skill, idx) => (
-                          <Badge key={idx} variant="outline" className="text-xs">
+                          <Badge key={idx} variant="outline" className="font-mono text-xs border-primary/20 bg-primary/5 text-primary">
                             {skill}
                           </Badge>
                         ))}
                       </div>
                     </div>
-                    {jobSearchFilters.filters.industryPreferences.length > 0 && (
-                      <div className="sm:col-span-2">
-                        <p className="mb-1 text-xs text-muted-foreground">Industry Preferences</p>
-                        <div className="flex flex-wrap gap-1">
-                          {jobSearchFilters.filters.industryPreferences.map((industry, idx) => (
-                            <Badge key={idx} variant="outline" className="text-xs">
-                              {industry}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>
@@ -709,12 +741,13 @@ export function ResumeAnalyzer() {
         )}
 
         {error && (
-          <Alert variant="destructive" className="mt-4">
+          <Alert variant="destructive" className="mt-4 font-sans text-xs">
             <AlertCircle className="h-4 w-4" />
-            <AlertDescription>{error}</AlertDescription>
+            <AlertDescription className="ml-2">{error}</AlertDescription>
           </Alert>
         )}
       </div>
-    </Card>
+    </div>
   )
 }
+

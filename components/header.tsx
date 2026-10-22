@@ -1,42 +1,127 @@
+"use client"
+
+import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Search, Sparkles, Mail } from "lucide-react"
+import { Search, Sparkles, Mail, Shield, Menu, X, ArrowUpRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 export function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 shadow-[0_4px_12px_rgba(15,23,42,0.04)]">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-2 hover:scale-[1.02] transition-transform">
-          <Image src="/logo.svg" alt="hireAIble" width={40} height={40} className="h-10 w-10" />
+    <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/80 backdrop-blur-md">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6">
+        {/* Brand */}
+        <Link href="/" className="group flex items-center gap-2.5 focus:outline-none">
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card p-1.5 shadow-xs transition-colors group-hover:border-primary">
+            <Image src="/logo.svg" alt="hireAIble" width={32} height={32} className="h-full w-full object-contain" />
+          </div>
           <div className="flex flex-col">
-            <span className="font-heading text-xl font-bold text-foreground">
-              hire<span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">AI</span>
-              ble
-            </span>
-            <span className="hidden text-xs text-muted-foreground sm:flex sm:items-center sm:gap-1">
-              <Sparkles className="h-3 w-3" />
-              AI-first job search
+            <div className="flex items-center gap-1.5">
+              <span className="font-heading text-xl font-bold tracking-tight text-foreground">
+                hire<span className="text-primary">AI</span>ble
+              </span>
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-secondary" />
+            </div>
+            <span className="hidden text-[11px] font-mono tracking-wide text-muted-foreground uppercase sm:block">
+              AI Job Intelligence
             </span>
           </div>
         </Link>
 
-        <nav className="flex items-center gap-4">
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-1 md:flex">
           <Link
             href="/jobs"
-            className="flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground hover:scale-[1.02] transition-transform"
+            className="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <Search className="h-4 w-4" />
-            <span className="hidden sm:inline">Browse Jobs</span>
+            <span>Browse Jobs</span>
           </Link>
           <Link
             href="/contact"
-            className="flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground hover:scale-[1.02] transition-transform"
+            className="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <Mail className="h-4 w-4" />
-            <span className="hidden sm:inline">Contact</span>
+            <span>Post a Job</span>
           </Link>
+          <Link
+            href="/admin"
+            className="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <Shield className="h-3.5 w-3.5" />
+            <span>Admin</span>
+          </Link>
+
+          <div className="ml-3 h-4 w-px bg-border" />
+
+          <Button
+            asChild
+            size="sm"
+            className="ml-3 bg-primary text-primary-foreground font-medium shadow-xs transition-colors hover:bg-primary/90"
+          >
+            <Link href="/jobs" className="gap-1">
+              Find Opportunities
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </Button>
         </nav>
+
+        {/* Mobile Menu Button */}
+        <div className="flex items-center gap-2 md:hidden">
+          <Button
+            variant="outline"
+            size="icon"
+            className="h-10 w-10 border-border bg-card"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
+        </div>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="border-b border-border bg-card px-4 py-5 shadow-lg md:hidden">
+          <nav className="flex flex-col gap-2">
+            <Link
+              href="/jobs"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex h-11 items-center gap-3 rounded-lg px-3 text-base font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              <Search className="h-4 w-4 text-primary" />
+              <span>Browse All Jobs</span>
+            </Link>
+            <Link
+              href="/contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex h-11 items-center gap-3 rounded-lg px-3 text-base font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              <Mail className="h-4 w-4 text-primary" />
+              <span>Post a Job / Inquire</span>
+            </Link>
+            <Link
+              href="/admin"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex h-11 items-center gap-3 rounded-lg px-3 text-base font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              <Shield className="h-4 w-4 text-muted-foreground" />
+              <span>Admin Management</span>
+            </Link>
+            <div className="pt-3">
+              <Button asChild className="h-11 w-full bg-primary font-medium text-white shadow-xs">
+                <Link href="/jobs" onClick={() => setMobileMenuOpen(false)}>
+                  Explore Opportunities
+                </Link>
+              </Button>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   )
 }
+

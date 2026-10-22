@@ -310,35 +310,42 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle className="font-heading text-xl font-bold">{job ? "Edit Job" : "Create New Job"}</DialogTitle>
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl border-border bg-background p-6">
+        <DialogHeader className="border-b border-border/80 pb-4">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary">
+              [ SPECIFICATION CONSOLE ]
+            </span>
+          </div>
+          <DialogTitle className="font-heading text-2xl font-bold tracking-tight text-foreground">
+            {job ? "Edit Position Listing" : "Deploy New Job Listing"}
+          </DialogTitle>
         </DialogHeader>
 
         {!job && (
-          <div className="mb-4">
+          <div className="my-2">
             {!showAiInput ? (
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setShowAiInput(true)}
-                className="w-full gap-2 border-dashed border-primary/30 text-primary hover:bg-primary/5 hover:scale-[1.02] transition-transform"
+                className="w-full h-11 gap-2 border-dashed border-primary/40 bg-primary/5 text-primary hover:bg-primary/10 font-mono text-xs uppercase tracking-wider"
               >
                 <Sparkles className="h-4 w-4" />
-                AI Autofill from LinkedIn / WhatsApp / Image / PDF
+                Autofill via AI (LinkedIn / WhatsApp / Image / PDF)
               </Button>
             ) : (
-              <div className="space-y-3 rounded-lg border border-dashed p-4">
-                <div className="flex items-center justify-between">
+              <div className="space-y-3.5 rounded-xl border border-dashed border-primary/40 bg-primary/5 p-4 sm:p-5">
+                <div className="flex items-center justify-between border-b border-primary/15 pb-2.5">
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-primary" />
-                    <Label className="font-medium">AI Job Extractor</Label>
+                    <Label className="font-mono text-xs uppercase font-bold text-primary">AI Extraction Terminal</Label>
                   </div>
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="h-6 w-6 hover:scale-[1.02] transition-transform"
+                    className="h-7 w-7 text-muted-foreground hover:text-foreground"
                     onClick={() => {
                       setShowAiInput(false)
                       setAiText("")
@@ -363,119 +370,119 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                       type="button"
                       variant="outline"
                       size="sm"
-                      className="gap-2 hover:scale-[1.02] transition-transform"
+                      className="h-9 font-mono text-xs border-border bg-card"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={isProcessingFile}
                     >
                       {isProcessingFile ? (
                         <>
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                          Processing...
+                          <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
+                          Processing Document...
                         </>
                       ) : (
                         <>
-                          <Upload className="h-4 w-4" />
-                          Upload Image / PDF
+                          <Upload className="h-3.5 w-3.5 mr-1.5" />
+                          Upload Poster / PDF
                         </>
                       )}
                     </Button>
                     {uploadedFileName && (
-                      <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                      <div className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
                         {uploadedFileName.toLowerCase().endsWith(".pdf") ? (
-                          <FileText className="h-4 w-4" />
+                          <FileText className="h-3.5 w-3.5 text-primary" />
                         ) : (
-                          <ImageIcon className="h-4 w-4" />
+                          <ImageIcon className="h-3.5 w-3.5 text-primary" />
                         )}
-                        <span className="max-w-[150px] truncate">{uploadedFileName}</span>
+                        <span className="max-w-[160px] truncate">{uploadedFileName}</span>
                       </div>
                     )}
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    Upload a job poster image or JD PDF to extract text automatically
+                  <p className="font-mono text-[11px] text-muted-foreground">
+                    Upload a hiring poster graphic or PDF to extract details directly.
                   </p>
                 </div>
 
-                <div className="relative">
+                <div className="relative my-1">
                   <div className="absolute inset-0 flex items-center">
-                    <span className="w-full border-t" />
+                    <span className="w-full border-t border-border/80" />
                   </div>
-                  <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-background px-2 text-muted-foreground">Or paste text</span>
+                  <div className="relative flex justify-center text-[10px] font-mono uppercase tracking-widest">
+                    <span className="bg-card px-2 text-muted-foreground border border-border rounded">Or paste text</span>
                   </div>
                 </div>
 
                 <Textarea
-                  placeholder="Paste job posting text from LinkedIn, WhatsApp, or any source..."
+                  placeholder="Paste unformatted job posting description from any channel..."
                   value={aiText}
                   onChange={(e) => setAiText(e.target.value)}
-                  rows={5}
-                  className="resize-none"
+                  rows={4}
+                  className="resize-none font-sans text-xs border-border bg-card"
                 />
                 <Button
                   type="button"
                   onClick={handleAiExtract}
                   disabled={isExtracting || !aiText.trim() || isProcessingFile}
-                  className="w-full gap-2 bg-gradient-to-r from-primary to-secondary text-white border-0 hover:opacity-90 hover:scale-[1.02] transition-all"
+                  className="w-full h-10 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm border-0"
                 >
                   {isExtracting ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Extracting...
+                      <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
+                      Parsing Data Model...
                     </>
                   ) : (
                     <>
-                      <Sparkles className="h-4 w-4" />
-                      Extract Job Details
+                      <Sparkles className="h-3.5 w-3.5 mr-1.5" />
+                      Extract & Autofill Form
                     </>
                   )}
                 </Button>
-                <p className="text-xs text-muted-foreground">
-                  AI will extract job details and autofill the form. You can review and edit before submitting.
-                </p>
               </div>
             )}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 pt-2">
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="title">Job Title *</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="title" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Job Title *</Label>
               <Input
                 id="title"
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 required
+                className="h-10 border-border bg-card font-sans text-sm"
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="company">Company *</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="company" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Company Name *</Label>
               <Input
                 id="company"
                 value={formData.company}
                 onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                 required
+                className="h-10 border-border bg-card font-sans text-sm"
               />
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="location">Location</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="location" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Location</Label>
               <Input
                 id="location"
                 placeholder="City, State, Country"
                 value={formData.location}
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                className="h-10 border-border bg-card font-sans text-sm"
               />
             </div>
-            <div className="space-y-2">
-              <Label>Employment Type</Label>
+            <div className="space-y-1.5">
+              <Label className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Employment Agreement</Label>
               <Select
                 value={formData.employmentType}
                 onValueChange={(value) => setFormData({ ...formData, employmentType: value })}
               >
-                <SelectTrigger>
+                <SelectTrigger className="h-10 border-border bg-card font-sans text-sm">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -489,14 +496,14 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-6 p-3 rounded-lg border border-border bg-card">
             <div className="flex items-center gap-2">
               <Switch
                 id="remote"
                 checked={formData.remote}
                 onCheckedChange={(checked) => setFormData({ ...formData, remote: checked })}
               />
-              <Label htmlFor="remote">Remote Position</Label>
+              <Label htmlFor="remote" className="font-heading text-xs font-bold text-foreground">Remote Role</Label>
             </div>
             <div className="flex items-center gap-2">
               <Switch
@@ -504,95 +511,102 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                 checked={formData.isActive}
                 onCheckedChange={(checked) => setFormData({ ...formData, isActive: checked })}
               />
-              <Label htmlFor="isActive">Active</Label>
+              <Label htmlFor="isActive" className="font-heading text-xs font-bold text-foreground">Active & Published</Label>
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="minExp">Min Experience (years)</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="minExp" className="font-mono text-[11px] uppercase text-muted-foreground">Min Experience (Years)</Label>
               <Input
                 id="minExp"
                 type="number"
                 min="0"
                 value={formData.minExperience}
                 onChange={(e) => setFormData({ ...formData, minExperience: e.target.value })}
+                className="h-10 border-border bg-card font-mono text-sm"
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="maxExp">Max Experience (years)</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="maxExp" className="font-mono text-[11px] uppercase text-muted-foreground">Max Experience (Years)</Label>
               <Input
                 id="maxExp"
                 type="number"
                 min="0"
                 value={formData.maxExperience}
                 onChange={(e) => setFormData({ ...formData, maxExperience: e.target.value })}
+                className="h-10 border-border bg-card font-mono text-sm"
               />
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="space-y-2">
-              <Label htmlFor="salaryMin">Min Monthly Salary</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="salaryMin" className="font-mono text-[11px] uppercase text-muted-foreground">Min Monthly Pay</Label>
               <Input
                 id="salaryMin"
                 type="number"
                 min="0"
-                placeholder="e.g., 25000"
+                placeholder="e.g. 50000"
                 value={formData.salaryMin}
                 onChange={(e) => setFormData({ ...formData, salaryMin: e.target.value })}
+                className="h-10 border-border bg-card font-mono text-sm"
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="salaryMax">Max Monthly Salary</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="salaryMax" className="font-mono text-[11px] uppercase text-muted-foreground">Max Monthly Pay</Label>
               <Input
                 id="salaryMax"
                 type="number"
                 min="0"
-                placeholder="e.g., 50000"
+                placeholder="e.g. 100000"
                 value={formData.salaryMax}
                 onChange={(e) => setFormData({ ...formData, salaryMax: e.target.value })}
+                className="h-10 border-border bg-card font-mono text-sm"
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="currency">Currency</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="currency" className="font-mono text-[11px] uppercase text-muted-foreground">Currency</Label>
               <Input
                 id="currency"
                 value={formData.salaryCurrency}
                 onChange={(e) => setFormData({ ...formData, salaryCurrency: e.target.value })}
+                className="h-10 border-border bg-card font-mono text-sm"
               />
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="description">Description *</Label>
+          <div className="space-y-1.5">
+            <Label htmlFor="description" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Role Specification *</Label>
             <Textarea
               id="description"
               rows={5}
-              placeholder="Job description (supports basic markdown: **bold**, *italic*)"
+              placeholder="Full role description (supports markdown formatting)"
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               required
+              className="resize-none border-border bg-card font-sans text-xs"
             />
           </div>
 
-          <div className="space-y-2">
-            <Label>Skills</Label>
+          <div className="space-y-1.5">
+            <Label className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Required Skills</Label>
             <div className="flex gap-2">
               <Input
-                placeholder="Add a skill"
+                placeholder="Add a skill and press Enter"
                 value={skillInput}
                 onChange={(e) => setSkillInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addSkill())}
+                className="h-10 border-border bg-card font-sans text-sm"
               />
-              <Button type="button" size="icon" onClick={addSkill} className="hover:scale-[1.02] transition-transform">
+              <Button type="button" size="icon" onClick={addSkill} className="h-10 w-10 border-border bg-card text-foreground hover:bg-muted" variant="outline">
                 <Plus className="h-4 w-4" />
               </Button>
             </div>
             {formData.skills.length > 0 && (
-              <div className="flex flex-wrap gap-1 pt-2">
+              <div className="flex flex-wrap gap-1.5 pt-2">
                 {formData.skills.map((skill) => (
-                  <Badge key={skill} variant="secondary" className="gap-1">
+                  <Badge key={skill} variant="outline" className="font-mono text-xs border-primary/20 bg-primary/5 text-primary gap-1">
                     {skill}
                     <X className="h-3 w-3 cursor-pointer" onClick={() => removeSkill(skill)} />
                   </Badge>
@@ -601,26 +615,27 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
             )}
           </div>
 
-          <div className="space-y-2">
-            <Label>Requirements</Label>
+          <div className="space-y-1.5">
+            <Label className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Requirements & Qualifications</Label>
             <div className="flex gap-2">
               <Input
-                placeholder="Add a requirement"
+                placeholder="Add a requirement bullet and press Enter"
                 value={requirementInput}
                 onChange={(e) => setRequirementInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addRequirement())}
+                className="h-10 border-border bg-card font-sans text-sm"
               />
-              <Button type="button" size="icon" onClick={addRequirement} className="hover:scale-[1.02] transition-transform">
+              <Button type="button" size="icon" onClick={addRequirement} className="h-10 w-10 border-border bg-card text-foreground hover:bg-muted" variant="outline">
                 <Plus className="h-4 w-4" />
               </Button>
             </div>
             {formData.requirements.length > 0 && (
-              <ul className="mt-2 space-y-1">
+              <ul className="mt-2 space-y-1.5">
                 {formData.requirements.map((req, index) => (
-                  <li key={index} className="flex items-center gap-2 text-sm">
+                  <li key={index} className="flex items-center gap-2 font-sans text-xs text-foreground bg-card p-2 rounded border border-border/60">
                     <span className="flex-1">• {req}</span>
                     <X
-                      className="h-4 w-4 cursor-pointer text-muted-foreground hover:text-foreground"
+                      className="h-3.5 w-3.5 cursor-pointer text-muted-foreground hover:text-foreground"
                       onClick={() => removeRequirement(index)}
                     />
                   </li>
@@ -629,67 +644,76 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
             )}
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="applyUrl">Apply URL *</Label>
+          <div className="space-y-1.5">
+            <Label htmlFor="applyUrl" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Application Target URL *</Label>
             <Input
               id="applyUrl"
               type="url"
-              placeholder="https://company.com/apply"
+              placeholder="https://company.com/careers/apply"
               value={formData.applyUrl}
               onChange={(e) => setFormData({ ...formData, applyUrl: e.target.value })}
               required
+              className="h-10 border-border bg-card font-sans text-sm"
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="postedByName">Posted By (Name) *</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="postedByName" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Recruiter / Author *</Label>
               <Input
                 id="postedByName"
                 value={formData.postedByName}
                 onChange={(e) => setFormData({ ...formData, postedByName: e.target.value })}
                 required
+                className="h-10 border-border bg-card font-sans text-sm"
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="postedByPhone">Posted By (Phone)</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="postedByPhone" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Contact Phone</Label>
               <Input
                 id="postedByPhone"
                 value={formData.postedByPhone}
                 onChange={(e) => setFormData({ ...formData, postedByPhone: e.target.value })}
+                className="h-10 border-border bg-card font-sans text-sm"
               />
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="source">Source</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="source" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Listing Source</Label>
               <Input
                 id="source"
-                placeholder="e.g., WhatsApp Group A"
+                placeholder="e.g. Direct / Editorial Index"
                 value={formData.source}
                 onChange={(e) => setFormData({ ...formData, source: e.target.value })}
+                className="h-10 border-border bg-card font-sans text-sm"
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="logoUrl">Company Logo URL</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="logoUrl" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Company Logo URL</Label>
               <Input
                 id="logoUrl"
                 type="url"
                 placeholder="https://company.com/logo.png"
                 value={formData.logoUrl}
                 onChange={(e) => setFormData({ ...formData, logoUrl: e.target.value })}
+                className="h-10 border-border bg-card font-sans text-sm"
               />
             </div>
           </div>
 
-          <div className="flex justify-end gap-2 pt-4">
-            <Button type="button" variant="outline" onClick={onClose} className="hover:scale-[1.02] transition-transform">
+          <div className="flex justify-end gap-2.5 pt-4 border-t border-border/80">
+            <Button type="button" variant="outline" onClick={onClose} className="h-10 px-5 font-mono text-xs uppercase tracking-wider border-border">
               Cancel
             </Button>
-            <Button type="submit" disabled={isLoading} className="bg-gradient-to-r from-primary to-secondary text-white border-0 hover:opacity-90 hover:scale-[1.02] transition-all">
+            <Button 
+              type="submit" 
+              disabled={isLoading} 
+              className="h-10 px-6 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm border-0"
+            >
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {job ? "Update Job" : "Create Job"}
+              {job ? "Save Modifications" : "Deploy Listing"}
             </Button>
           </div>
         </form>
@@ -697,3 +721,4 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
     </Dialog>
   )
 }
+

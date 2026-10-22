@@ -39,58 +39,77 @@ export function ShareButtons({ url, title, description }: ShareButtonsProps) {
   }
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-1.5">
       <Button
         variant="outline"
         size="sm"
-        className="gap-2 bg-green-500/10 text-green-600 hover:bg-green-500/20"
+        className="h-8 gap-1.5 font-mono text-xs border-border bg-card text-foreground hover:bg-muted"
         asChild
       >
         <a href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer">
-          <MessageCircle className="h-4 w-4" />
+          <MessageCircle className="h-3.5 w-3.5 text-emerald-600" />
           WhatsApp
         </a>
       </Button>
 
-      <Button variant="outline" size="sm" className="gap-2 bg-blue-400/10 text-blue-500 hover:bg-blue-400/20" asChild>
+      <Button 
+        variant="outline" 
+        size="sm" 
+        className="h-8 gap-1.5 font-mono text-xs border-border bg-card text-foreground hover:bg-muted" 
+        asChild
+      >
         <a href={shareLinks.telegram} target="_blank" rel="noopener noreferrer">
-          <Send className="h-4 w-4" />
+          <Send className="h-3.5 w-3.5 text-sky-500" />
           Telegram
         </a>
       </Button>
 
-      <Button variant="outline" size="sm" className="gap-2 bg-sky-400/10 text-sky-500 hover:bg-sky-400/20" asChild>
+      <Button 
+        variant="outline" 
+        size="sm" 
+        className="h-8 gap-1.5 font-mono text-xs border-border bg-card text-foreground hover:bg-muted" 
+        asChild
+      >
         <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer">
-          <Twitter className="h-4 w-4" />
-          Twitter
+          <Twitter className="h-3.5 w-3.5 text-foreground" />
+          X / Tweet
         </a>
       </Button>
 
-      <Button variant="outline" size="sm" className="gap-2 bg-blue-600/10 text-blue-600 hover:bg-blue-600/20" asChild>
-        <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer">
-          <Facebook className="h-4 w-4" />
-          Facebook
-        </a>
-      </Button>
-
-      <Button variant="outline" size="sm" className="gap-2 bg-blue-700/10 text-blue-700 hover:bg-blue-700/20" asChild>
+      <Button 
+        variant="outline" 
+        size="sm" 
+        className="h-8 gap-1.5 font-mono text-xs border-border bg-card text-foreground hover:bg-muted" 
+        asChild
+      >
         <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer">
-          <Linkedin className="h-4 w-4" />
+          <Linkedin className="h-3.5 w-3.5 text-blue-600" />
           LinkedIn
         </a>
       </Button>
 
-      <Button variant="outline" size="sm" className="gap-2 bg-transparent" asChild>
+      <Button 
+        variant="outline" 
+        size="sm" 
+        className="h-8 gap-1.5 font-mono text-xs border-border bg-card text-foreground hover:bg-muted" 
+        asChild
+      >
         <a href={shareLinks.email}>
-          <Mail className="h-4 w-4" />
+          <Mail className="h-3.5 w-3.5 text-muted-foreground" />
           Email
         </a>
       </Button>
 
-      <Button variant="outline" size="sm" className="gap-2 bg-transparent" onClick={copyToClipboard}>
-        {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-        {copied ? "Copied!" : "Copy Link"}
+      <Button 
+        variant="outline" 
+        size="sm" 
+        className="h-8 gap-1.5 font-mono text-xs border-border bg-card text-foreground hover:bg-muted" 
+        onClick={copyToClipboard}
+      >
+        {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5 text-muted-foreground" />}
+        {copied ? "Copied" : "Copy URL"}
       </Button>
     </div>
+
   )
 }

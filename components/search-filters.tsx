@@ -127,25 +127,25 @@ export function SearchFilters() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         {/* Search Input */}
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search jobs, companies, skills..."
+            placeholder="Search roles, tech stack, company names..."
             value={filters.q}
             onChange={(e) => setFilters((p) => ({ ...p, q: e.target.value }))}
             onKeyDown={(e) => e.key === "Enter" && applyFilters()}
-            className="h-11 pl-10 pr-4"
+            className="h-11 pl-10 pr-4 font-sans text-sm border-border bg-card shadow-2xs focus-visible:ring-1 focus-visible:ring-primary"
           />
         </div>
 
         {/* Location Input - visible on larger screens */}
-        <div className="relative hidden w-full sm:block sm:w-48 lg:w-64">
-          <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <div className="relative hidden w-full sm:block sm:w-52 lg:w-64">
+          <MapPin className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Location"
+            placeholder="City, region, or remote"
             value={filters.location}
             onChange={(e) => setFilters((p) => ({ ...p, location: e.target.value }))}
             onKeyDown={(e) => e.key === "Enter" && applyFilters()}
-            className="h-11 pl-10 pr-4"
+            className="h-11 pl-10 pr-4 font-sans text-sm border-border bg-card shadow-2xs focus-visible:ring-1 focus-visible:ring-primary"
           />
         </div>
 
@@ -153,24 +153,24 @@ export function SearchFilters() {
         <div className="flex gap-2">
           <Button
             onClick={applyFilters}
-            className="h-11 flex-1 sm:flex-none sm:px-6 hover:scale-[1.02] transition-transform"
+            className="h-11 flex-1 sm:flex-none sm:px-6 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm"
           >
             <Search className="mr-2 h-4 w-4 sm:hidden" />
-            Search
+            Query Index
           </Button>
 
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <Button
                 variant="outline"
-                className="relative h-11 gap-2 bg-transparent px-4 hover:scale-[1.02] transition-transform"
+                className="relative h-11 gap-2 border-border bg-card px-4 font-mono text-xs uppercase tracking-wider shadow-2xs hover:bg-muted"
               >
-                <SlidersHorizontal className="h-4 w-4" />
+                <SlidersHorizontal className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Filters</span>
                 {activeFilterCount > 0 && (
                   <Badge
                     variant="default"
-                    className="ml-1 h-5 min-w-5 rounded-full px-1.5 text-xs font-medium"
+                    className="ml-1 h-5 min-w-5 rounded-full px-1.5 font-mono text-[10px] bg-primary text-white"
                   >
                     {activeFilterCount}
                   </Badge>
@@ -178,15 +178,20 @@ export function SearchFilters() {
               </Button>
             </SheetTrigger>
 
-            <SheetContent className="w-full sm:max-w-md px-4">
-              <SheetHeader className="pb-4">
-                <SheetTitle className="text-xl">Filter Jobs</SheetTitle>
+            <SheetContent className="w-full sm:max-w-md px-5 border-l border-border bg-background">
+              <SheetHeader className="pb-4 border-b border-border">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-xs font-bold text-primary uppercase">[ FILTER DECK ]</span>
+                </div>
+                <SheetTitle className="font-heading text-xl font-bold tracking-tight text-foreground">
+                  Refine Opportunities
+                </SheetTitle>
               </SheetHeader>
 
-              <div className="space-y-6">
+              <div className="space-y-6 pt-5">
                 {/* Location - shown in sheet for mobile */}
                 <div className="space-y-2 sm:hidden">
-                  <Label htmlFor="location-mobile" className="text-sm font-semibold tracking-wide">
+                  <Label htmlFor="location-mobile" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                     Location
                   </Label>
                   <Input
@@ -194,17 +199,17 @@ export function SearchFilters() {
                     placeholder="City, State, or Country"
                     value={filters.location}
                     onChange={(e) => setFilters((p) => ({ ...p, location: e.target.value }))}
-                    className="h-11"
+                    className="h-11 border-border font-sans text-sm"
                   />
                 </div>
 
                 {/* Remote Toggle */}
-                <div className="flex items-center justify-between rounded-lg border p-4">
+                <div className="flex items-center justify-between rounded-lg border border-border bg-card p-4">
                   <div className="space-y-0.5">
-                    <Label htmlFor="remote" className="text-sm font-semibold tracking-wide">
-                      Remote Only
+                    <Label htmlFor="remote" className="font-heading text-sm font-bold text-foreground">
+                      Remote First Roles
                     </Label>
-                    <p className="text-xs text-muted-foreground">Show only remote positions</p>
+                    <p className="font-mono text-xs text-muted-foreground">Filter to 100% remote listings</p>
                   </div>
                   <Switch
                     id="remote"
@@ -215,18 +220,18 @@ export function SearchFilters() {
 
                 {/* Employment Type */}
                 <div className="space-y-2">
-                  <Label className="text-sm font-semibold tracking-wide">Employment Type</Label>
+                  <Label className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Employment Agreement</Label>
                   <Select
                     value={filters.employmentType || "all"}
                     onValueChange={(value) =>
                       setFilters((p) => ({ ...p, employmentType: value === "all" ? "" : value }))
                     }
                   >
-                    <SelectTrigger className="h-11">
+                    <SelectTrigger className="h-11 border-border bg-card font-sans text-sm">
                       <SelectValue placeholder="Select type" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">All Types</SelectItem>
+                      <SelectItem value="all">All Agreements</SelectItem>
                       {EMPLOYMENT_TYPES.map((type) => (
                         <SelectItem key={type} value={type}>
                           {type}
@@ -238,10 +243,10 @@ export function SearchFilters() {
 
                 {/* Experience Range */}
                 <div className="space-y-2">
-                  <Label className="text-sm font-semibold tracking-wide">Experience (years)</Label>
+                  <Label className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Experience Range (Years)</Label>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label htmlFor="minExp" className="text-xs text-muted-foreground">
+                      <Label htmlFor="minExp" className="font-mono text-[11px] text-muted-foreground">
                         Minimum
                       </Label>
                       <Input
@@ -251,11 +256,11 @@ export function SearchFilters() {
                         placeholder="0"
                         value={filters.minExperience}
                         onChange={(e) => setFilters((p) => ({ ...p, minExperience: e.target.value }))}
-                        className="h-11"
+                        className="h-11 border-border bg-card font-mono text-sm"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label htmlFor="maxExp" className="text-xs text-muted-foreground">
+                      <Label htmlFor="maxExp" className="font-mono text-[11px] text-muted-foreground">
                         Maximum
                       </Label>
                       <Input
@@ -265,36 +270,39 @@ export function SearchFilters() {
                         placeholder="10+"
                         value={filters.maxExperience}
                         onChange={(e) => setFilters((p) => ({ ...p, maxExperience: e.target.value }))}
-                        className="h-11"
+                        className="h-11 border-border bg-card font-mono text-sm"
                       />
                     </div>
                   </div>
                 </div>
 
-                {/* Minimum Salary */}
+                {/* Minimum Monthly Salary */}
                 <div className="space-y-2">
-                  <Label htmlFor="salaryMin" className="text-sm font-semibold tracking-wide">
-                    Minimum Monthly Salary (INR)
+                  <Label htmlFor="salaryMin" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                    Target Monthly Compensation (INR)
                   </Label>
                   <Input
                     id="salaryMin"
                     type="number"
                     min={0}
-                    placeholder="e.g., 25000"
+                    placeholder="e.g. 50000"
                     value={filters.salaryMin}
                     onChange={(e) => setFilters((p) => ({ ...p, salaryMin: e.target.value }))}
-                    className="h-11"
+                    className="h-11 border-border bg-card font-mono text-sm"
                   />
+                  <p className="font-mono text-[11px] text-muted-foreground">
+                    Standard monthly compensation index
+                  </p>
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex gap-3 pt-4">
-                  <Button onClick={applyFilters} className="h-11 flex-1">
-                    Apply Filters
+                <div className="flex gap-3 pt-4 border-t border-border">
+                  <Button onClick={applyFilters} className="h-11 flex-1 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95">
+                    Apply Deck
                   </Button>
-                  <Button variant="outline" onClick={clearFilters} className="h-11 gap-2 bg-transparent">
-                    <X className="h-4 w-4" />
-                    Clear
+                  <Button variant="outline" onClick={clearFilters} className="h-11 gap-1.5 font-mono text-xs uppercase tracking-wider border-border">
+                    <X className="h-3.5 w-3.5" />
+                    Reset
                   </Button>
                 </div>
               </div>
@@ -305,106 +313,96 @@ export function SearchFilters() {
 
       {/* Active Filters Display */}
       {activeFilterCount > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm text-muted-foreground">Active filters:</span>
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Active:</span>
 
           {filters.location && (
-            <Badge variant="secondary" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary hover:bg-primary/20 border-transparent">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-3 w-3" />
-                <span>{filters.location}</span>
-                <button
-                  type="button"
-                  aria-label="Remove location filter"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    removeFilter("location")
-                  }}
-                  className="ml-0 -mr-1 flex h-5 w-5 items-center justify-center rounded hover:bg-muted focus:outline-none"
-                >
-                  <X className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100" />
-                </button>
-              </div>
+            <Badge variant="outline" className="font-mono text-xs gap-1.5 border-border bg-card text-foreground px-2.5 py-1">
+              <MapPin className="h-3 w-3 text-primary" />
+              <span>{filters.location}</span>
+              <button
+                type="button"
+                aria-label="Remove location filter"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  removeFilter("location")
+                }}
+                className="ml-1 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-3 w-3" />
+              </button>
             </Badge>
           )}
 
           {filters.remote && (
-            <Badge variant="secondary" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary hover:bg-primary/20 border-transparent">
-              <div className="flex items-center gap-2">
-                <span>Remote Only</span>
-                <button
-                  type="button"
-                  aria-label="Remove remote filter"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    removeFilter("remote")
-                  }}
-                  className="ml-0 -mr-1 flex h-5 w-5 items-center justify-center rounded hover:bg-muted focus:outline-none"
-                >
-                  <X className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100" />
-                </button>
-              </div>
+            <Badge variant="outline" className="font-mono text-xs gap-1.5 border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 px-2.5 py-1">
+              <span>Remote Only</span>
+              <button
+                type="button"
+                aria-label="Remove remote filter"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  removeFilter("remote")
+                }}
+                className="ml-1 text-emerald-700 dark:text-emerald-400 hover:opacity-75"
+              >
+                <X className="h-3 w-3" />
+              </button>
             </Badge>
           )}
 
           {filters.employmentType && (
-            <Badge variant="secondary" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary hover:bg-primary/20 border-transparent">
-              <div className="flex items-center gap-2">
-                <span>{filters.employmentType}</span>
-                <button
-                  type="button"
-                  aria-label="Remove employment type filter"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    removeFilter("employmentType")
-                  }}
-                  className="ml-0 -mr-1 flex h-5 w-5 items-center justify-center rounded hover:bg-muted focus:outline-none"
-                >
-                  <X className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100" />
-                </button>
-              </div>
+            <Badge variant="outline" className="font-mono text-xs gap-1.5 border-border bg-card text-foreground px-2.5 py-1">
+              <span>{filters.employmentType}</span>
+              <button
+                type="button"
+                aria-label="Remove employment type filter"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  removeFilter("employmentType")
+                }}
+                className="ml-1 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-3 w-3" />
+              </button>
             </Badge>
           )}
 
           {(filters.minExperience || filters.maxExperience) && (
-            <Badge variant="secondary" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary hover:bg-primary/20 border-transparent">
-              <div className="flex items-center gap-2">
-                <span>
-                  {filters.minExperience || "0"} - {filters.maxExperience || "10+"} years
-                </span>
-                <button
-                  type="button"
-                  aria-label="Remove experience filter"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    removeFilter("experience")
-                  }}
-                  className="ml-0 -mr-1 flex h-5 w-5 items-center justify-center rounded hover:bg-muted focus:outline-none"
-                >
-                  <X className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100" />
-                </button>
-              </div>
+            <Badge variant="outline" className="font-mono text-xs gap-1.5 border-border bg-card text-foreground px-2.5 py-1">
+              <span>
+                {filters.minExperience || "0"} - {filters.maxExperience || "10+"} yrs exp
+              </span>
+              <button
+                type="button"
+                aria-label="Remove experience filter"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  removeFilter("experience")
+                }}
+                className="ml-1 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-3 w-3" />
+              </button>
             </Badge>
           )}
 
           {filters.salaryMin && (
-            <Badge variant="secondary" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary hover:bg-primary/20 border-transparent">
-              <div className="flex items-center gap-2">
-                <span>
-                  ₹{Number.parseInt(filters.salaryMin, 10).toLocaleString("en-IN")}+ /mo
-                </span>
-                <button
-                  type="button"
-                  aria-label="Remove salary filter"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    removeFilter("salaryMin")
-                  }}
-                  className="ml-0 -mr-1 flex h-5 w-5 items-center justify-center rounded hover:bg-muted focus:outline-none"
-                >
-                  <X className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100" />
-                </button>
-              </div>
+            <Badge variant="outline" className="font-mono text-xs gap-1.5 border-border bg-card text-foreground px-2.5 py-1">
+              <span>
+                ₹{Number.parseInt(filters.salaryMin, 10).toLocaleString("en-IN")}+ /mo
+              </span>
+              <button
+                type="button"
+                aria-label="Remove salary filter"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  removeFilter("salaryMin")
+                }}
+                className="ml-1 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-3 w-3" />
+              </button>
             </Badge>
           )}
 
@@ -412,7 +410,7 @@ export function SearchFilters() {
             variant="ghost"
             size="sm"
             onClick={clearFilters}
-            className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
+            className="h-7 px-2 font-mono text-xs text-muted-foreground hover:text-destructive"
           >
             Clear all
           </Button>
@@ -421,3 +419,4 @@ export function SearchFilters() {
     </div>
   )
 }
+

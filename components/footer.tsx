@@ -1,52 +1,66 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Sparkles } from "lucide-react"
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-gradient-to-br from-muted/30 via-muted/20 to-background">
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-          <div className="flex items-center gap-2">
-            <Image src="/logo.svg" alt="hireAIble" width={32} height={32} className="h-8 w-8" />
+    <footer className="border-t border-border bg-card/60 backdrop-blur-xs">
+      <div className="container mx-auto px-4 py-10 sm:px-6">
+        <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+          {/* Brand & Subtext */}
+          <div className="flex items-center gap-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background p-1">
+              <Image src="/logo.svg" alt="hireAIble" width={24} height={24} className="h-full w-full object-contain" />
+            </div>
             <div>
-              <p className="font-heading text-sm font-semibold text-foreground">
-                hire
-                <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">AI</span>
-                ble
-              </p>
-              <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                <Sparkles className="h-3 w-3" />
-                AI-powered job discovery that makes you hireAIble
+              <div className="flex items-center gap-1.5">
+                <span className="font-heading text-sm font-bold tracking-tight text-foreground">
+                  hire<span className="text-primary">AI</span>ble
+                </span>
+                <span className="inline-block h-1 w-1 rounded-full bg-secondary" />
+              </div>
+              <p className="text-xs font-mono text-muted-foreground">
+                Verified Job Intelligence Platform
               </p>
             </div>
           </div>
 
-          <div className="flex gap-6 text-sm text-muted-foreground">
-            <Link href="/" className="transition-colors hover:text-foreground hover:scale-[1.02] transition-transform">
+          {/* Links */}
+          <div className="flex flex-wrap items-center justify-center gap-6 text-sm font-medium text-muted-foreground">
+            <Link href="/" className="transition-colors hover:text-foreground">
               Home
             </Link>
-            <Link href="/jobs" className="transition-colors hover:text-foreground hover:scale-[1.02] transition-transform">
-              Jobs
+            <Link href="/jobs" className="transition-colors hover:text-foreground">
+              Browse Roles
             </Link>
-            <Link href="/contact" className="transition-colors hover:text-foreground hover:scale-[1.02] transition-transform">
-              Contact
+            <Link href="/contact" className="transition-colors hover:text-foreground">
+              Post a Job
+            </Link>
+            <Link href="/admin" className="transition-colors hover:text-foreground">
+              Admin Portal
             </Link>
           </div>
 
-          <p className="text-center text-sm text-muted-foregroundhover:scale-[1.02] transition-transform">
-            Built by{" "}
-            <a
-              href="https://abdurrahmanshkh.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-primary transition-colors hover:underline"
-            >
-              Abdur Rehman Shaikh
-            </a>
-          </p>
+          {/* Status & Credits */}
+          <div className="flex flex-col items-center gap-1.5 text-xs text-muted-foreground md:items-end">
+            <div className="flex items-center gap-1.5 font-mono text-[11px]">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span>AI Engine Operational</span>
+            </div>
+            <p>
+              Crafted by{" "}
+              <a
+                href="https://abdurrahmanshkh.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-foreground transition-colors hover:text-primary hover:underline"
+              >
+                Abdur Rehman Shaikh
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
   )
 }
+
