@@ -14,6 +14,9 @@ export function JobCard({ job }: JobCardProps) {
     if (!job.salary?.min && !job.salary?.max) return null
     const currency = job.salary.currency || "INR"
     if (job.salary.min && job.salary.max) {
+      if (job.salary.min === job.salary.max) {
+        return `${currency} ${job.salary.min.toLocaleString()}/mo`
+      }
       return `${currency} ${job.salary.min.toLocaleString()} - ${job.salary.max.toLocaleString()}/mo`
     }
     if (job.salary.min) return `${currency} ${job.salary.min.toLocaleString()}+/mo`

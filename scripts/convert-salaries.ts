@@ -73,9 +73,19 @@ async function convertSalaries() {
       const highestVal = Math.max(originalMin || 0, originalMax || 0)
       const isLikelyAlreadyMonthly = highestVal > 0 && highestVal < 100000 && !forceAll
 
+      const formatSalaryDisplay = (min?: number, max?: number, curr = "INR") => {
+        if (min !== undefined && max !== undefined && min > 0 && max > 0) {
+          if (min === max) return `${curr} ${min.toLocaleString()}`
+          return `${curr} ${min.toLocaleString()} - ${max.toLocaleString()}`
+        }
+        if (min !== undefined && min > 0) return `${curr} ${min.toLocaleString()}+`
+        if (max !== undefined && max > 0) return `Up to ${curr} ${max.toLocaleString()}`
+        return "-"
+      }
+
       if (isLikelyAlreadyMonthly) {
         console.log(`ℹ️  Job: "${job.title}" at "${job.company}"`)
-        console.log(`   Current Salary  : ${currency} ${originalMin ?? "-"} - ${originalMax ?? "-"}`)
+        console.log(`   Current Salary  : ${formatSalaryDisplay(originalMin, originalMax, currency)}/mo`)
         console.log(`   Note            : [ALREADY MONTHLY (< ₹1L)] - Kept as monthly.\n`)
         alreadyMonthlyCount++
         continue
@@ -86,8 +96,8 @@ async function convertSalaries() {
       const newMax = originalMax && originalMax > 0 ? Math.round(originalMax / 12) : undefined
 
       console.log(`📌 Job: "${job.title}" at "${job.company}"`)
-      console.log(`   Before (Annual) : ${currency} ${originalMin ?? "-"} - ${originalMax ?? "-"}`)
-      console.log(`   After  (Monthly): ${currency} ${newMin ?? "-"} - ${newMax ?? "-"}/mo`)
+      console.log(`   Before (Annual) : ${formatSalaryDisplay(originalMin, originalMax, currency)}`)
+      console.log(`   After  (Monthly): ${formatSalaryDisplay(newMin, newMax, currency)}/mo`)
 
       if (!isDryRun) {
         await collection.updateOne(

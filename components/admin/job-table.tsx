@@ -80,6 +80,9 @@ export function JobTable({ jobs, onEdit, onRefresh }: JobTableProps) {
     if (!salary) return "Not specified"
     const currency = salary.currency || "₹"
     if (salary.min && salary.max) {
+      if (salary.min === salary.max) {
+        return `${currency}${salary.min.toLocaleString()}/mo`
+      }
       return `${currency}${salary.min.toLocaleString()} - ${salary.max.toLocaleString()}/mo`
     }
     if (salary.min) return `${currency}${salary.min.toLocaleString()}+/mo`

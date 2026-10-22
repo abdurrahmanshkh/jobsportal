@@ -51,7 +51,9 @@ export async function generateMetadata({ params }: JobDetailPageProps): Promise<
   const skills = (job.skills || []).slice(0, 6).join(", ")
   const salaryText = job.salary
     ? job.salary.min && job.salary.max
-      ? `${job.salary.currency || "INR"} ${job.salary.min}-${job.salary.max}/mo`
+      ? job.salary.min === job.salary.max
+        ? `${job.salary.currency || "INR"} ${job.salary.min}/mo`
+        : `${job.salary.currency || "INR"} ${job.salary.min}-${job.salary.max}/mo`
       : job.salary.min
       ? `${job.salary.currency || "INR"} ${job.salary.min}+/mo`
       : job.salary.max
@@ -111,6 +113,9 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
     if (!job.salary?.min && !job.salary?.max) return null
     const currency = job.salary.currency || "INR"
     if (job.salary.min && job.salary.max) {
+      if (job.salary.min === job.salary.max) {
+        return `${currency} ${job.salary.min.toLocaleString()}/month`
+      }
       return `${currency} ${job.salary.min.toLocaleString()} - ${job.salary.max.toLocaleString()}/month`
     }
     if (job.salary.min) return `${currency} ${job.salary.min.toLocaleString()}+/month`
