@@ -80,10 +80,10 @@ export function JobTable({ jobs, onEdit, onRefresh }: JobTableProps) {
     if (!salary) return "Not specified"
     const currency = salary.currency || "₹"
     if (salary.min && salary.max) {
-      return `${currency}${salary.min.toLocaleString()} - ${salary.max.toLocaleString()}`
+      return `${currency}${salary.min.toLocaleString()} - ${salary.max.toLocaleString()}/mo`
     }
-    if (salary.min) return `${currency}${salary.min.toLocaleString()}+`
-    if (salary.max) return `Up to ${currency}${salary.max.toLocaleString()}`
+    if (salary.min) return `${currency}${salary.min.toLocaleString()}+/mo`
+    if (salary.max) return `Up to ${currency}${salary.max.toLocaleString()}/mo`
     return "Not specified"
   }
 
@@ -106,7 +106,7 @@ export function JobTable({ jobs, onEdit, onRefresh }: JobTableProps) {
               <TableHead className="font-semibold tracking-wide text-slate-600">Company</TableHead>
               <TableHead className="hidden md:table-cell font-semibold tracking-wide text-slate-600">Location</TableHead>
               <TableHead className="hidden lg:table-cell font-semibold tracking-wide text-slate-600">Experience</TableHead>
-              <TableHead className="hidden lg:table-cell font-semibold tracking-wide text-slate-600">Salary</TableHead>
+              <TableHead className="hidden lg:table-cell font-semibold tracking-wide text-slate-600">Salary (Monthly)</TableHead>
               <TableHead className="hidden md:table-cell font-semibold tracking-wide text-slate-600">Type</TableHead>
               <TableHead className="hidden xl:table-cell font-semibold tracking-wide text-slate-600">Posted By</TableHead>
               <TableHead className="hidden xl:table-cell font-semibold tracking-wide text-slate-600">Date</TableHead>

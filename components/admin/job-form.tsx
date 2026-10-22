@@ -533,21 +533,23 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="space-y-2">
-              <Label htmlFor="salaryMin">Min Annual Salary</Label>
+              <Label htmlFor="salaryMin">Min Monthly Salary</Label>
               <Input
                 id="salaryMin"
                 type="number"
                 min="0"
+                placeholder="e.g., 25000"
                 value={formData.salaryMin}
                 onChange={(e) => setFormData({ ...formData, salaryMin: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="salaryMax">Max Annual Salary</Label>
+              <Label htmlFor="salaryMax">Max Monthly Salary</Label>
               <Input
                 id="salaryMax"
                 type="number"
                 min="0"
+                placeholder="e.g., 50000"
                 value={formData.salaryMax}
                 onChange={(e) => setFormData({ ...formData, salaryMax: e.target.value })}
               />

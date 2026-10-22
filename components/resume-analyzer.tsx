@@ -614,7 +614,7 @@ export function ResumeAnalyzer() {
                     <div>
                       <p className="mb-1 text-xs text-muted-foreground">Expected Salary</p>
                       <p className="text-sm font-medium">
-                        {resumeAnalysis.filters.salaryExpectation ? `₹${resumeAnalysis.filters.salaryExpectation.toLocaleString()}/year` : "Not specified"}
+                        {resumeAnalysis.filters.salaryExpectation ? `₹${resumeAnalysis.filters.salaryExpectation.toLocaleString()}/month` : "Not specified"}
                       </p>
                     </div>
                     <div className="sm:col-span-2">
@@ -652,7 +652,7 @@ export function ResumeAnalyzer() {
                     <div>
                       <p className="mb-1 text-xs text-muted-foreground">Target Salary</p>
                       <p className="text-sm font-medium">
-                        {jobSearchFilters.filters.salaryExpectation ? `₹${jobSearchFilters.filters.salaryExpectation.toLocaleString()}/year` : "Not specified"}
+                        {jobSearchFilters.filters.salaryExpectation ? `₹${jobSearchFilters.filters.salaryExpectation.toLocaleString()}/month` : "Not specified"}
                       </p>
                     </div>
                     {jobSearchFilters.filters.preferredLocations.length > 0 && (

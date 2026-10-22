@@ -6,7 +6,8 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "eslint .",
-    "start": "next start"
+    "start": "next start",
+    "convert-salaries": "npx tsx scripts/convert-salaries.ts"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

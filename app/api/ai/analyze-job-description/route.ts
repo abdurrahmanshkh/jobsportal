@@ -32,7 +32,7 @@ Extract job search filters:
 - preferredLocations: Array of locations mentioned (use ["Remote"] if remote is mentioned, ["Any"] if not specified)
 - preferredJobTypes: Array from (Full-time, Part-time, Contract, Internship, Temporary) - default to ["Full-time"] if unclear
 - industryPreferences: Array of industries/domains mentioned
-- salaryExpectation: Number (estimate based on their description, in INR annually - default to null if not mentioned). If not annual, convert to annual.
+- salaryExpectation: Number (estimate based on their description, in INR monthly - default to null if not mentioned). If not monthly, convert to monthly (e.g. if annual CTC/LPA is mentioned, divide by 12).
 - remotePreference: Boolean - true if they mention remote work, WFH, work from home, distributed, or similar terms
 
 Respond ONLY with valid JSON in this exact format (no analysis, no recommendations):
@@ -43,7 +43,7 @@ Respond ONLY with valid JSON in this exact format (no analysis, no recommendatio
     "preferredLocations": ["San Francisco", "Remote"],
     "preferredJobTypes": ["Full-time"],
     "industryPreferences": ["Technology", "SaaS"],
-    "salaryExpectation": 80000,
+    "salaryExpectation": 45000,
     "remotePreference": true
   }
 }`

@@ -274,13 +274,13 @@ export function SearchFilters() {
                 {/* Minimum Salary */}
                 <div className="space-y-2">
                   <Label htmlFor="salaryMin" className="text-sm font-semibold tracking-wide">
-                    Minimum Annual Salary (INR)
+                    Minimum Monthly Salary (INR)
                   </Label>
                   <Input
                     id="salaryMin"
                     type="number"
                     min={0}
-                    placeholder="e.g., 50000"
+                    placeholder="e.g., 25000"
                     value={filters.salaryMin}
                     onChange={(e) => setFilters((p) => ({ ...p, salaryMin: e.target.value }))}
                     className="h-11"
@@ -391,7 +391,7 @@ export function SearchFilters() {
             <Badge variant="secondary" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary hover:bg-primary/20 border-transparent">
               <div className="flex items-center gap-2">
                 <span>
-                  ₹{Number.parseInt(filters.salaryMin, 10).toLocaleString("en-IN")}+
+                  ₹{Number.parseInt(filters.salaryMin, 10).toLocaleString("en-IN")}+ /mo
                 </span>
                 <button
                   type="button"

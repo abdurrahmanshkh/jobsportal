@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       1. Extract the data exactly into the JSON structure defined below.
       2. **Description:** Convert the role summary, responsibilities, and "why join us" sections into a clean **Markdown** string. Use bold (**text**) and italics (*text*) if required. EXCLUDE Salary, Requirements, and Skills from the description if they are captured in their own fields.
       3. **Experience:** Extract distinct numbers for minExperience and maxExperience. If only "5+ years" is written, set min=5 and max=null.
-      4. **Salary:** Extract min, max, and currency. If not annual, convert to annual. If text says "$150k", convert to 150000.
+      4. **Salary:** Extract monthly min, max, and currency in numbers. IMPORTANT: All salaries must be monthly. If salary in text is given as annual (e.g., "12 LPA", "12,00,000 per annum", "$120k/yr"), convert it to monthly by dividing by 12 (e.g., 12 LPA becomes 100000). If text says "50k/month" or "50,000 per month", keep it as 50000.
       5. **Remote:** Boolean true/false based on keywords like "Remote", "Work from home", "Anywhere".
       6. **HR Contact:** Extract HR/recruiter email and phone number separately for fallback application links.
       7. **Missing Data:** If a field is not found, return null.

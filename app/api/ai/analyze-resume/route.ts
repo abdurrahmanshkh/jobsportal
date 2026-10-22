@@ -64,7 +64,7 @@ Formatting & scoring(Include everything from skills, experience, location, prefe
 - Provide 3–5 concise strengths, 3–5 critical weaknesses, and 3–5 skill gaps.
 - Provide 3–5 targeted certification recommendations (use real cert names).
 - careerAdvice: 2–3 sentences, role-aware and strategic.
-- salaryExpectation: estimate INR/year rounded to nearest 1,000 INR. If location unclear, mark estimate as "location-informed" in your internal reasoning (but still return a numeric INR value).
+- salaryExpectation: estimate monthly salary in INR (i.e. INR/month) rounded to nearest 1,000 INR (e.g., 25000, 50000, 80000, 150000). If candidate mentions annual CTC/LPA, convert to monthly by dividing by 12.
 
 Resume Text:
 <<RESUME_START>>
@@ -87,7 +87,7 @@ Return EXACTLY this JSON structure and nothing else (no surrounding text) — ma
     "preferredLocations": ["San Francisco", "Remote"],
     "preferredJobTypes": ["Full-time"],
     "industryPreferences": ["Technology", "SaaS"],
-    "salaryExpectation": 120000,
+    "salaryExpectation": 60000,
     "remotePreference": true
   },
   "resumeScore": 75,
