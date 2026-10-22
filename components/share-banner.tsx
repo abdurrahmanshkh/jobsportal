@@ -23,21 +23,21 @@ export function ShareBanner() {
 
   return (
     <div className="border-b border-border bg-foreground text-background py-2 text-xs">
-      <div className="container mx-auto flex items-center justify-between gap-4 px-4 sm:px-6">
-        <div className="flex items-center gap-2">
-          <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-mono font-semibold text-white uppercase tracking-wider">
-            ANNOUNCEMENT
+      <div className="container mx-auto flex items-center justify-between gap-2 px-3 sm:px-6 min-w-0">
+        <div className="flex items-center gap-2 min-w-0 overflow-hidden">
+          <span className="rounded bg-secondary px-1.5 py-0.5 text-[9px] sm:text-[10px] font-mono font-semibold text-white uppercase tracking-wider shrink-0">
+            NOTICE
           </span>
-          <p className="hidden text-xs text-background/90 sm:inline">
+          <p className="hidden text-xs text-background/90 sm:inline truncate">
             Share hireAIble with your network to help more talent connect with verified opportunities.
           </p>
-          <p className="text-xs text-background/90 sm:hidden">
+          <p className="text-[11px] text-background/90 sm:hidden truncate">
             Share hireAIble with your network!
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <Button size="sm" variant="secondary" className="h-7 text-xs bg-background text-foreground hover:bg-background/90" asChild>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <Button size="sm" variant="secondary" className="h-6 sm:h-7 px-2.5 text-[11px] sm:text-xs bg-background text-foreground hover:bg-background/90" asChild>
             <a href={shareHref} target="_blank" rel="noopener noreferrer">
               <Share2 className="h-3 w-3 mr-1" />
               Share
@@ -58,3 +58,4 @@ export function ShareBanner() {
     </div>
   )
 }
+

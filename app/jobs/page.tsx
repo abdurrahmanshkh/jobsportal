@@ -133,14 +133,14 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
             </div>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
-                <h1 className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                <h1 className="font-heading text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
                   Browse Opportunities
                 </h1>
-                <p className="font-sans text-sm text-muted-foreground mt-1 max-w-2xl">
+                <p className="font-sans text-xs sm:text-sm text-muted-foreground mt-1 max-w-2xl">
                   Curated engineering, product, and leadership openings indexed across tech ecosystems. Filter manually or parse against your credentials.
                 </p>
               </div>
-              <div className="shrink-0 font-mono text-xs px-3 py-1.5 rounded-md border border-border bg-card text-foreground">
+              <div className="self-start sm:self-auto shrink-0 font-mono text-xs px-3 py-1.5 rounded-md border border-border bg-card text-foreground">
                 <span className="font-bold text-primary">{totalCount}</span> {totalCount === 1 ? "OPEN ROLE" : "OPEN ROLES"}
               </div>
             </div>

@@ -310,7 +310,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl border-border bg-background p-6">
+      <DialogContent className="max-h-[90vh] overflow-y-auto w-[95vw] sm:max-w-2xl border-border bg-background p-4 sm:p-6">
         <DialogHeader className="border-b border-border/80 pb-4">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary">
@@ -540,7 +540,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-3">
             <div className="space-y-1.5">
               <Label htmlFor="salaryMin" className="font-mono text-[11px] uppercase text-muted-foreground">Min Monthly Pay</Label>
               <Input

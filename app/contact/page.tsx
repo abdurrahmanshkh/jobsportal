@@ -36,74 +36,74 @@ export default function ContactPage() {
           <div className="container mx-auto max-w-5xl px-4 sm:px-6">
             <div className="grid gap-6 md:grid-cols-2">
               {/* Direct Inquiries Card */}
-              <div className="studio-card p-6 sm:p-7 space-y-5">
-                <div className="flex items-center justify-between border-b border-border/80 pb-4">
+              <div className="studio-card p-4 sm:p-6 md:p-7 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-border/80 pb-4">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-bold text-primary uppercase">[ DIRECT CHANNELS ]</span>
                   </div>
-                  <span className="font-mono text-xs text-muted-foreground">EST RESPONSE &lt; 24H</span>
+                  <span className="font-mono text-[11px] sm:text-xs text-muted-foreground">EST RESPONSE &lt; 24H</span>
                 </div>
 
                 <div className="space-y-3">
                   <a
                     href="mailto:as31@somaiya.edu"
-                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
+                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
-                        <Mail className="h-5 w-5" />
+                    <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                      <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
+                        <Mail className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Direct Mail</p>
                         <p className="font-heading text-sm font-bold text-foreground truncate">as31@somaiya.edu</p>
                       </div>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 ml-2" />
                   </a>
 
                   <a
                     href="tel:+919653332540"
-                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
+                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
-                        <Phone className="h-5 w-5" />
+                    <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                      <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
+                        <Phone className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Voice Line</p>
                         <p className="font-heading text-sm font-bold text-foreground truncate">+91 96533 32540</p>
                       </div>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 ml-2" />
                   </a>
 
                   <a
                     href="https://wa.me/919653332540"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-4 transition-all hover:border-emerald-500/50 hover:bg-muted/40 group"
+                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-emerald-500/50 hover:bg-muted/40 group"
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-emerald-600 transition-colors">
-                        <MessageSquare className="h-5 w-5" />
+                    <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                      <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-emerald-600 transition-colors">
+                        <MessageSquare className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">WhatsApp Instant</p>
                         <p className="font-heading text-sm font-bold text-foreground truncate">Chat on WhatsApp</p>
                       </div>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-emerald-600 transition-colors shrink-0" />
+                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-emerald-600 transition-colors shrink-0 ml-2" />
                   </a>
                 </div>
               </div>
 
               {/* Verified Network Card */}
-              <div className="studio-card p-6 sm:p-7 space-y-5">
-                <div className="flex items-center justify-between border-b border-border/80 pb-4">
+              <div className="studio-card p-4 sm:p-6 md:p-7 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-border/80 pb-4">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-bold text-primary uppercase">[ VERIFIED PROFILES ]</span>
                   </div>
-                  <span className="font-mono text-xs text-muted-foreground">AUTHOR PROFILES</span>
+                  <span className="font-mono text-[11px] sm:text-xs text-muted-foreground">AUTHOR PROFILES</span>
                 </div>
 
                 <div className="space-y-3">
@@ -111,61 +111,61 @@ export default function ContactPage() {
                     href="https://abdurrahmanshkh.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
+                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
-                        <Globe className="h-5 w-5" />
+                    <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                      <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
+                        <Globe className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Engineering Portfolio</p>
                         <p className="font-heading text-sm font-bold text-foreground truncate">abdurrahmanshkh.vercel.app</p>
                       </div>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 ml-2" />
                   </a>
 
                   <a
                     href="https://www.linkedin.com/in/abdurrahmanshkh/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
+                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
-                        <Linkedin className="h-5 w-5" />
+                    <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                      <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
+                        <Linkedin className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Professional Network</p>
                         <p className="font-heading text-sm font-bold text-foreground truncate">linkedin.com/in/abdurrahmanshkh</p>
                       </div>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 ml-2" />
                   </a>
 
                   <a
                     href="https://github.com/abdurrahmanshkh"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
+                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
-                        <Github className="h-5 w-5" />
+                    <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                      <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
+                        <Github className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Code Repositories</p>
                         <p className="font-heading text-sm font-bold text-foreground truncate">github.com/abdurrahmanshkh</p>
                       </div>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 ml-2" />
                   </a>
                 </div>
               </div>
             </div>
 
             {/* Recruiter / Post a Job Deck */}
-            <div className="studio-card mt-8 p-6 sm:p-10 border-primary/30 bg-primary/5">
+            <div className="studio-card mt-8 p-5 sm:p-8 md:p-10 border-primary/30 bg-primary/5">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div className="space-y-2 max-w-xl">
                   <div className="flex items-center gap-2">
@@ -174,7 +174,7 @@ export default function ContactPage() {
                       Recruitment Indexing
                     </span>
                   </div>
-                  <h2 className="font-heading text-2xl font-extrabold text-foreground">
+                  <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-foreground">
                     Looking to List Verified Engineering Roles?
                   </h2>
                   <p className="font-sans text-sm text-muted-foreground leading-relaxed">
@@ -182,11 +182,11 @@ export default function ContactPage() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-3 shrink-0">
+                <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
                   <Button
                     asChild
                     size="lg"
-                    className="h-11 px-5 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm"
+                    className="h-11 px-5 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm w-full sm:w-auto"
                   >
                     <a href="mailto:as31@somaiya.edu?subject=Post a Job on hireAIble">
                       <Mail className="mr-2 h-4 w-4" />
@@ -197,7 +197,7 @@ export default function ContactPage() {
                     asChild 
                     size="lg" 
                     variant="outline" 
-                    className="h-11 px-5 font-mono text-xs uppercase tracking-wider border-border bg-card"
+                    className="h-11 px-5 font-mono text-xs uppercase tracking-wider border-border bg-card w-full sm:w-auto"
                   >
                     <a
                       href="https://wa.me/919653332540?text=Hi! I'd like to post a job on hireAIble"

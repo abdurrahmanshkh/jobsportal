@@ -52,15 +52,15 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           
           <div className="container relative mx-auto px-4 text-center sm:px-6">
             {/* Live Status Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3.5 py-1 text-xs font-mono text-muted-foreground shadow-xs">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-border bg-background px-3 sm:px-3.5 py-1 text-[11px] sm:text-xs font-mono text-muted-foreground shadow-xs max-w-full">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
               <span className="font-semibold text-foreground">{totalCount} Live Verified Roles</span>
-              <span className="text-muted-foreground/60">•</span>
-              <span>Updated Today</span>
+              <span className="text-muted-foreground/60 hidden xs:inline">•</span>
+              <span className="hidden xs:inline">Updated Today</span>
             </div>
 
             {/* Headline */}
-            <h1 className="font-heading mt-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="font-heading mt-6 text-balance text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground">
               Job discovery engineered for{" "}
               <span className="relative inline-block text-primary">
                 hireAIble
@@ -70,18 +70,18 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             </h1>
 
             {/* Subtitle */}
-            <p className="mx-auto mt-5 max-w-2xl text-pretty text-base text-muted-foreground sm:text-lg md:text-xl">
+            <p className="mx-auto mt-4 sm:mt-5 max-w-2xl text-pretty text-sm sm:text-lg md:text-xl text-muted-foreground">
               Bypass generic job boards. Upload your resume or prompt our AI engine to uncover curated opportunities calibrated to your exact salary, seniority, and stack.
             </p>
 
             {/* Action Buttons */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-md sm:max-w-none mx-auto">
               <Button
                 size="lg"
                 asChild
-                className="h-12 bg-primary px-6 text-primary-foreground font-medium shadow-xs hover:bg-primary/90"
+                className="h-11 sm:h-12 bg-primary px-6 text-primary-foreground font-medium shadow-xs hover:bg-primary/90 w-full sm:w-auto"
               >
-                <Link href="/jobs" className="gap-2">
+                <Link href="/jobs" className="gap-2 justify-center">
                   Browse All Opportunities
                   <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -90,9 +90,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                 size="lg"
                 variant="outline"
                 asChild
-                className="h-12 border-border bg-background px-6 text-foreground font-medium shadow-xs hover:bg-muted"
+                className="h-11 sm:h-12 border-border bg-background px-6 text-foreground font-medium shadow-xs hover:bg-muted w-full sm:w-auto"
               >
-                <Link href="/contact">Post a Role</Link>
+                <Link href="/contact" className="justify-center">Post a Role</Link>
               </Button>
             </div>
 
@@ -231,17 +231,17 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-14 pt-4 border-t border-border">
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-foreground">Verified Opportunities</h2>
+                  <h2 className="font-heading text-xl sm:text-3xl font-bold text-foreground">Verified Opportunities</h2>
                   <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
                     {totalCount} LIVE
                   </span>
                 </div>
-                <p className="text-sm text-muted-foreground mt-1">
+                <p className="text-xs sm:text-sm text-muted-foreground mt-1">
                   Actively hiring positions matching our verified quality criteria
                 </p>
               </div>
-              <Button variant="outline" asChild className="border-border hover:bg-muted shrink-0 font-mono text-xs uppercase tracking-wider">
-                <Link href="/jobs" className="gap-1.5">
+              <Button variant="outline" asChild className="border-border hover:bg-muted shrink-0 font-mono text-xs uppercase tracking-wider w-full sm:w-auto">
+                <Link href="/jobs" className="gap-1.5 justify-center">
                   Browse Full Directory
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
