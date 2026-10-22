@@ -8,8 +8,8 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           {/* Brand & Subtext */}
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background p-1">
-              <Image src="/logo.svg" alt="hireAIble" width={24} height={24} className="h-full w-full object-contain" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background p-0.5">
+              <Image src="/logo.png" alt="hireAIble — AI Job Intelligence" width={24} height={24} className="h-full w-full object-contain" />
             </div>
             <div>
               <div className="flex items-center gap-1.5">

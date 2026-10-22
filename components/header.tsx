@@ -14,8 +14,8 @@ export function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6">
         {/* Brand */}
         <Link href="/" className="group flex items-center gap-2.5 focus:outline-none">
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card p-1.5 shadow-xs transition-colors group-hover:border-primary">
-            <Image src="/logo.svg" alt="hireAIble" width={32} height={32} className="h-full w-full object-contain" />
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card p-1 shadow-xs transition-colors group-hover:border-primary">
+            <Image src="/logo.png" alt="hireAIble — AI Job Intelligence" width={32} height={32} priority className="h-full w-full object-contain" />
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-1.5">

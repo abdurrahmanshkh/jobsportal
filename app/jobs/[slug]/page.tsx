@@ -37,67 +37,70 @@ export async function generateMetadata({ params }: JobDetailPageProps): Promise<
 
   if (!job) {
     return {
-      title: "Job Not Found — hireAIble",
+      title: "Job Opening Not Found — hireAIble",
     }
   }
 
-  const title = `${job.title} at ${job.company} — hireAIble`
-  const description = truncateText(job.description.replace(/[#*_]/g, ""), 160)
+  const title = `${job.title} at ${job.company} — Verified Opening`
+  const skills = (job.skills || []).slice(0, 6).join(", ")
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hireaible.vercel.app"
   const url = `${siteUrl}/jobs/${slug}`
 
-  // Build a dynamic OG image URL with essential fields (encoded).
-  // We avoid fetching DB from the image route — we pass job data in query params.
-  const skills = (job.skills || []).slice(0, 6).join(", ")
   const salaryText = job.salary
     ? job.salary.min && job.salary.max
       ? job.salary.min === job.salary.max
-        ? `${job.salary.currency || "INR"} ${job.salary.min}/mo`
-        : `${job.salary.currency || "INR"} ${job.salary.min}-${job.salary.max}/mo`
+        ? `${job.salary.currency || "INR"} ${job.salary.min.toLocaleString()}/mo`
+        : `${job.salary.currency || "INR"} ${job.salary.min.toLocaleString()} - ${job.salary.max.toLocaleString()}/mo`
       : job.salary.min
-      ? `${job.salary.currency || "INR"} ${job.salary.min}+/mo`
+      ? `${job.salary.currency || "INR"} ${job.salary.min.toLocaleString()}+/mo`
       : job.salary.max
-      ? `Up to ${job.salary.currency || "INR"} ${job.salary.max}/mo`
+      ? `Up to ${job.salary.currency || "INR"} ${job.salary.max.toLocaleString()}/mo`
       : ""
     : ""
+
+  const description = truncateText(
+    `${job.title} at ${job.company} in ${job.location || "Remote"}. ${
+      salaryText ? `Compensation: ${salaryText}. ` : ""
+    }Key skills: ${skills || "Engineering"}. ${job.description.replace(/[#*_]/g, "")}`,
+    160
+  )
 
   const ogImageUrl = `${siteUrl}/api/og?title=${safeEncode(job.title)}&company=${safeEncode(
     job.company
   )}&location=${safeEncode(job.location)}&skills=${safeEncode(skills)}&salary=${safeEncode(
     salaryText
-  )}&logo=${safeEncode(job.logoUrl || "")}`
+  )}&remote=${job.remote ? "true" : "false"}&type=${safeEncode(job.employmentType)}`
 
   return {
     title,
     description,
+    alternates: {
+      canonical: url,
+    },
     openGraph: {
-      title,
+      title: `${job.title} at ${job.company} | hireAIble`,
       description,
       url,
       type: "article",
-      // point to the dynamic OG image endpoint
+      siteName: "hireAIble",
       images: [
         {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${job.title} at ${job.company}`,
+          alt: `${job.title} at ${job.company} — hireAIble Verified Opening`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: `${job.title} at ${job.company} | hireAIble`,
       description,
       images: [ogImageUrl],
-    },
-    alternates: {
-      canonical: url,
     },
   }
 }
 
-// (rest of the file unchanged — your existing JobDetailPage component stays the same)
 export default async function JobDetailPage({ params }: JobDetailPageProps) {
   const { slug } = await params
   const job = await getJob(slug)
@@ -133,35 +136,57 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
 
   const salary = formatSalary()
 
-  // JSON-LD structured data
+  // Google Jobs Structured Data
+  const validThroughDate = new Date(job.createdAt)
+  validThroughDate.setDate(validThroughDate.getDate() + 90)
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: job.title,
-    description: job.description,
-    datePosted: job.createdAt,
+    description: renderDescription(job.description),
+    datePosted: new Date(job.createdAt).toISOString(),
+    validThrough: validThroughDate.toISOString(),
+    directApply: true,
     hiringOrganization: {
       "@type": "Organization",
       name: job.company,
-      logo: job.logoUrl || undefined,
+      logo: job.logoUrl || `${siteUrl}/logo.png`,
     },
     jobLocation: {
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
-        addressLocality: job.location,
+        addressLocality: job.location || "Remote",
+        addressCountry: "IN",
       },
     },
-    employmentType: job.employmentType.toUpperCase().replace("-", "_"),
+    employmentType:
+      job.employmentType === "Full-time"
+        ? "FULL_TIME"
+        : job.employmentType === "Part-time"
+        ? "PART_TIME"
+        : job.employmentType === "Contract"
+        ? "CONTRACT"
+        : job.employmentType === "Internship"
+        ? "INTERN"
+        : "OTHER",
     jobLocationType: job.remote ? "TELECOMMUTE" : undefined,
-    baseSalary: salary
+    applicantLocationRequirements: job.remote
+      ? {
+          "@type": "Country",
+          name: "India",
+        }
+      : undefined,
+    skills: job.skills,
+    baseSalary: job.salary?.min
       ? {
           "@type": "MonetaryAmount",
           currency: job.salary?.currency || "INR",
           value: {
             "@type": "QuantitativeValue",
             minValue: job.salary?.min,
-            maxValue: job.salary?.max,
+            maxValue: job.salary?.max || job.salary?.min,
             unitText: "MONTH",
           },
         }

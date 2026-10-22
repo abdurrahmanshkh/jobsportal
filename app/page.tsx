@@ -12,7 +12,39 @@ import { ArrowRight, Share2, Brain, Target, TrendingUp } from "lucide-react"
 import { connectToDatabase } from "@/lib/db"
 import { Job } from "@/models/Job"
 
+import type { Metadata } from "next"
+
 export const dynamic = "force-dynamic"
+
+export const metadata: Metadata = {
+  title: "hireAIble — AI Job Search, ATS Resume Analyzer & Curated Tech Roles",
+  description:
+    "Discover verified engineering, product, and leadership jobs on hireAIble. Upload your resume for AI-driven ATS score auditing, skill gap diagnosis, and instant role matching calibrated to monthly salary.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "hireAIble — AI Job Search & Verified Opportunities",
+    description:
+      "Bypass generic job boards. Upload your resume or prompt our AI engine to uncover curated opportunities calibrated to your exact salary, seniority, and stack.",
+    url: "/",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "hireAIble — Smarter job discovery. A brighter career ahead.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "hireAIble — AI Job Search & Verified Opportunities",
+    description:
+      "Bypass generic job boards. Upload your resume or prompt our AI engine to uncover curated opportunities calibrated to your exact salary, seniority, and stack.",
+    images: ["/og-image.jpg"],
+  },
+}
 
 interface HomePageProps {
   searchParams: Promise<{ page?: string }>

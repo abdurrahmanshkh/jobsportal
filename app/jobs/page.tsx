@@ -14,9 +14,33 @@ import type { IJob } from "@/models/Job"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Browse Jobs — hireAIble",
+  title: "Browse Verified Tech Jobs & Engineering Openings",
   description:
-    "Find your next opportunity with AI-powered job search. Browse curated job listings with intelligent matching and career recommendations.",
+    "Explore curated engineering, product, and leadership openings on hireAIble. Filter by exact monthly pay (₹/mo), remote preference, tech stack, and experience. Updated live.",
+  alternates: {
+    canonical: "/jobs",
+  },
+  openGraph: {
+    title: "Browse Verified Tech Jobs & Engineering Openings | hireAIble",
+    description:
+      "Explore curated technical openings. Filter by exact monthly compensation, tech stack, and remote preferences.",
+    url: "/jobs",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "hireAIble — Browse Verified Tech Jobs",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Browse Verified Tech Jobs & Engineering Openings | hireAIble",
+    description:
+      "Explore curated technical openings. Filter by exact monthly compensation, tech stack, and remote preferences.",
+    images: ["/og-image.jpg"],
+  },
 }
 
 interface JobsPageProps {
@@ -113,9 +137,28 @@ async function getJobs(params: {
 export default async function JobsPage({ searchParams }: JobsPageProps) {
   const params = await searchParams
   const { jobs, totalPages, totalCount, currentPage } = await getJobs(params)
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hireaible.vercel.app"
+
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "hireAIble Verified Tech Jobs",
+    description: "Curated active tech openings matching verified standards.",
+    numberOfItems: jobs.length,
+    itemListElement: jobs.map((job: IJob, index: number) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `${job.title} at ${job.company}`,
+      url: `${siteUrl}/jobs/${job.slug}`,
+    })),
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <Header />
 
       <main className="flex-1 py-10">

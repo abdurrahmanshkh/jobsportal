@@ -5,13 +5,57 @@ import { Mail, Phone, Linkedin, Github, Briefcase, MessageSquare, Globe, ArrowUp
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Contact & Dispatch — hireAIble",
-  description: "Direct communications for candidate support, bug telemetry, and hiring team job listings.",
+  title: "Contact & Dispatch | Hire Verified Tech Talent",
+  description:
+    "Connect directly with the hireAIble editorial desk to feature verified engineering roles, discuss recruitment partnerships, or submit telemetry feedback.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact & Dispatch | hireAIble",
+    description: "Priority recruitment dispatch and engineering candidate support on hireAIble.",
+    url: "/contact",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "hireAIble — Contact & Support",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact & Dispatch | hireAIble",
+    description: "Priority recruitment dispatch and engineering candidate support on hireAIble.",
+    images: ["/og-image.jpg"],
+  },
 }
 
 export default function ContactPage() {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hireaible.vercel.app"
+
+  const contactJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "hireAIble Contact & Dispatch",
+    url: `${siteUrl}/contact`,
+    description: "Direct communications for candidate support and hiring team job listings.",
+    mainEntity: {
+      "@type": "Organization",
+      name: "hireAIble",
+      url: siteUrl,
+      email: "as31@somaiya.edu",
+      telephone: "+91-96533-32540",
+    },
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
       <Header />
 
       <main className="flex-1">
