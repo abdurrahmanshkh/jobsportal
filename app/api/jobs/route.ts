@@ -1,7 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { connectToDatabase } from "@/lib/db"
 import { Job } from "@/models/Job"
-import type { FilterQuery } from "mongoose"
 import type { IJob } from "@/models/Job"
 
 export const dynamic = "force-dynamic"

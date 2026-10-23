@@ -71,7 +71,7 @@ export function LoginForm() {
   }
 
   return (
-    <div className="studio-card w-full max-w-md p-5 sm:p-8 space-y-6">
+    <div className="studio-card w-full max-w-[480px] mx-auto p-5 sm:p-8 space-y-6">
       <div className="space-y-2 border-b border-border/80 pb-5">
         <div className="flex items-center gap-2">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary">
