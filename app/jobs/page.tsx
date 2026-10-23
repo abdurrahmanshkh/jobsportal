@@ -161,8 +161,8 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
       />
       <Header />
 
-      <main className="flex-1 py-10">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+      <main className="flex-1 py-10 w-full min-w-0">
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl w-full min-w-0">
           {/* Editorial Page Header */}
           <div className="mb-8 border-b border-border/80 pb-6">
             <div className="flex items-center gap-2 mb-2">

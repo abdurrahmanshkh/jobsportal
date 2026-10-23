@@ -82,7 +82,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           {/* Subtle architectural ambient accent */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background to-transparent" />
           
-          <div className="container relative mx-auto px-4 text-center sm:px-6">
+          <div className="container relative mx-auto px-4 text-center sm:px-6 max-w-7xl w-full min-w-0">
             {/* Live Status Pill */}
             <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-border bg-background px-3 sm:px-3.5 py-1 text-[11px] sm:text-xs font-mono text-muted-foreground shadow-xs max-w-full">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
@@ -92,7 +92,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             </div>
 
             {/* Headline */}
-            <h1 className="font-heading mt-6 text-balance text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground">
+            <h1 className="font-heading mt-6 text-balance text-2xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground break-words">
               Job discovery engineered for{" "}
               <span className="relative inline-block text-primary">
                 hireAIble
@@ -151,8 +151,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </section>
 
         {/* Bento Features Section */}
-        <section className="border-b border-border bg-background py-16 sm:py-20">
-          <div className="container mx-auto px-4 sm:px-6">
+        <section className="border-b border-border bg-background py-16 sm:py-20 w-full min-w-0">
+          <div className="container mx-auto px-4 sm:px-6 max-w-7xl w-full min-w-0">
             <div className="mb-12 flex flex-col items-center text-center">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-secondary">
                 Precision Recruitment Intelligence
@@ -162,9 +162,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               </h2>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full min-w-0">
               {/* Feature 1: Large Bento Card (Span 2) */}
-              <div className="studio-card md:col-span-2 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div className="studio-card md:col-span-2 rounded-xl p-5 sm:p-8 flex flex-col justify-between w-full min-w-0">
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-primary/10 text-primary">
@@ -190,7 +190,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               </div>
 
               {/* Feature 2: Smart Filter Matching */}
-              <div className="studio-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div className="studio-card rounded-xl p-5 sm:p-8 flex flex-col justify-between w-full min-w-0">
                 <div>
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-secondary/10 text-secondary mb-4">
                     <Target className="h-5 w-5" />
@@ -208,7 +208,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               </div>
 
               {/* Feature 3: Career Growth Ticker */}
-              <div className="studio-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div className="studio-card rounded-xl p-5 sm:p-8 flex flex-col justify-between w-full min-w-0">
                 <div>
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-emerald-500/10 text-emerald-600 mb-4">
                     <TrendingUp className="h-5 w-5" />
@@ -226,7 +226,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               </div>
 
               {/* Feature 4: Verified Network Sharing (Span 2) */}
-              <div className="studio-card md:col-span-2 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div className="studio-card md:col-span-2 rounded-xl p-5 sm:p-8 flex flex-col justify-between w-full min-w-0">
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-primary/10 text-primary">
@@ -256,8 +256,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </section>
 
         {/* Jobs Section */}
-        <section className="py-14 sm:py-18">
-          <div className="container mx-auto px-4 sm:px-6">
+        <section className="py-14 sm:py-18 w-full min-w-0">
+          <div className="container mx-auto px-4 sm:px-6 max-w-7xl w-full min-w-0">
             <ResumeAnalyzer />
 
             <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-14 pt-4 border-t border-border">

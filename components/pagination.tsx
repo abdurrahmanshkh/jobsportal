@@ -40,7 +40,7 @@ export function Pagination({ currentPage, totalPages, basePath = "/jobs" }: Pagi
   }
 
   return (
-    <div className="flex items-center justify-center gap-1.5 pt-4">
+    <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 pt-4 max-w-full">
       <Button 
         variant="outline" 
         size="icon" 

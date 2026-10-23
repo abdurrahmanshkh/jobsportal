@@ -310,7 +310,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto w-[95vw] sm:max-w-2xl border-border bg-background p-4 sm:p-6">
+      <DialogContent className="max-h-[90vh] overflow-y-auto w-[calc(100vw-1.5rem)] sm:max-w-2xl border-border bg-background p-4 sm:p-6">
         <DialogHeader className="border-b border-border/80 pb-4">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary">
@@ -442,7 +442,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4 pt-2">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="title" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Job Title *</Label>
               <Input
@@ -465,7 +465,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="location" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Location</Label>
               <Input
@@ -496,14 +496,14 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-6 p-3 rounded-lg border border-border bg-card">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 p-3 rounded-lg border border-border bg-card">
             <div className="flex items-center gap-2">
               <Switch
                 id="remote"
                 checked={formData.remote}
                 onCheckedChange={(checked) => setFormData({ ...formData, remote: checked })}
               />
-              <Label htmlFor="remote" className="font-heading text-xs font-bold text-foreground">Remote Role</Label>
+              <Label htmlFor="remote" className="font-heading text-xs font-bold text-foreground cursor-pointer">Remote Role</Label>
             </div>
             <div className="flex items-center gap-2">
               <Switch
@@ -511,11 +511,11 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
                 checked={formData.isActive}
                 onCheckedChange={(checked) => setFormData({ ...formData, isActive: checked })}
               />
-              <Label htmlFor="isActive" className="font-heading text-xs font-bold text-foreground">Active & Published</Label>
+              <Label htmlFor="isActive" className="font-heading text-xs font-bold text-foreground cursor-pointer">Active & Published</Label>
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="minExp" className="font-mono text-[11px] uppercase text-muted-foreground">Min Experience (Years)</Label>
               <Input
@@ -657,7 +657,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
             />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="postedByName" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Recruiter / Author *</Label>
               <Input
@@ -679,7 +679,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="source" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Listing Source</Label>
               <Input
@@ -703,14 +703,14 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
             </div>
           </div>
 
-          <div className="flex justify-end gap-2.5 pt-4 border-t border-border/80">
-            <Button type="button" variant="outline" onClick={onClose} className="h-10 px-5 font-mono text-xs uppercase tracking-wider border-border">
+          <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-2.5 pt-4 border-t border-border/80">
+            <Button type="button" variant="outline" onClick={onClose} className="h-10 px-5 font-mono text-xs uppercase tracking-wider border-border w-full sm:w-auto">
               Cancel
             </Button>
             <Button 
               type="submit" 
               disabled={isLoading} 
-              className="h-10 px-6 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm border-0"
+              className="h-10 px-6 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm border-0 w-full sm:w-auto"
             >
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {job ? "Save Modifications" : "Deploy Listing"}

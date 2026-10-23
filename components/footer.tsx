@@ -3,8 +3,8 @@ import Image from "next/image"
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-card/60 backdrop-blur-xs">
-      <div className="container mx-auto px-4 py-10 sm:px-6">
+    <footer className="border-t border-border bg-card/60 backdrop-blur-xs w-full min-w-0">
+      <div className="container mx-auto px-4 py-10 sm:px-6 w-full min-w-0">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           {/* Brand & Subtext */}
           <div className="flex items-center gap-3">

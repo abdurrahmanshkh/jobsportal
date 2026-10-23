@@ -201,7 +201,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
         <Header />
 
         <main className="flex-1 py-10">
-          <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+          <div className="container mx-auto px-4 sm:px-6 max-w-7xl w-full min-w-0">
             {/* Back Navigation */}
             <div className="mb-6">
               <Link 
@@ -213,24 +213,24 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
               </Link>
             </div>
 
-            <div className="grid gap-8 lg:grid-cols-3">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 w-full min-w-0">
               {/* Main Content Column (2 Cols) */}
-              <div className="lg:col-span-2 space-y-6">
+              <div className="lg:col-span-2 space-y-6 w-full min-w-0">
                 {/* Header Overview Card */}
-                <div className="studio-card p-4 sm:p-6 md:p-8">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div className="studio-card p-4 sm:p-6 md:p-8 w-full min-w-0">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 min-w-0">
                     <div className="flex items-start gap-3 sm:gap-4 min-w-0 flex-1">
                       {/* Monogram */}
                       <div className="flex h-11 w-11 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl border border-border bg-muted/60 text-foreground font-heading font-black text-lg sm:text-xl shadow-2xs">
                         {(job.company || "C").charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground truncate">
+                        <div className="flex flex-wrap items-center gap-2 min-w-0">
+                          <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground break-words line-clamp-1">
                             {job.company}
                           </span>
-                          <span className="h-1 w-1 rounded-full bg-border" />
-                          <span className="font-mono text-[11px] sm:text-xs text-primary font-semibold">
+                          <span className="h-1 w-1 rounded-full bg-border shrink-0" />
+                          <span className="font-mono text-[11px] sm:text-xs text-primary font-semibold shrink-0">
                             ACTIVE OPENING
                           </span>
                         </div>
@@ -253,24 +253,24 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                   </div>
 
                   {/* Metadata Ribbon */}
-                  <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 border-t border-border/80 pt-5">
-                    <div className="rounded-lg border border-border/70 bg-card p-2.5 sm:p-3">
+                  <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 border-t border-border/80 pt-5 w-full min-w-0">
+                    <div className="rounded-lg border border-border/70 bg-card p-2.5 sm:p-3 min-w-0">
                       <p className="font-mono text-[11px] uppercase text-muted-foreground flex items-center gap-1">
-                        <MapPin className="h-3 w-3 text-primary" /> Location
+                        <MapPin className="h-3 w-3 text-primary shrink-0" /> Location
                       </p>
                       <p className="font-heading font-bold text-sm text-foreground mt-1 truncate">{job.location}</p>
                     </div>
 
-                    <div className="rounded-lg border border-border/70 bg-card p-2.5 sm:p-3">
+                    <div className="rounded-lg border border-border/70 bg-card p-2.5 sm:p-3 min-w-0">
                       <p className="font-mono text-[11px] uppercase text-muted-foreground flex items-center gap-1">
-                        <Briefcase className="h-3 w-3 text-primary" /> Agreement
+                        <Briefcase className="h-3 w-3 text-primary shrink-0" /> Agreement
                       </p>
                       <p className="font-heading font-bold text-sm text-foreground mt-1 truncate">{job.employmentType}</p>
                     </div>
 
-                    <div className="rounded-lg border border-border/70 bg-card p-2.5 sm:p-3">
+                    <div className="rounded-lg border border-border/70 bg-card p-2.5 sm:p-3 min-w-0">
                       <p className="font-mono text-[11px] uppercase text-muted-foreground flex items-center gap-1">
-                        <Clock className="h-3 w-3 text-primary" /> Experience
+                        <Clock className="h-3 w-3 text-primary shrink-0" /> Experience
                       </p>
                       <p className="font-heading font-bold text-sm text-foreground mt-1 truncate">
                         {job.minExperience !== undefined || job.maxExperience !== undefined
@@ -279,11 +279,11 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                       </p>
                     </div>
 
-                    <div className="rounded-lg border border-border/70 bg-card p-2.5 sm:p-3">
+                    <div className="rounded-lg border border-border/70 bg-card p-2.5 sm:p-3 min-w-0 col-span-2 sm:col-span-1">
                       <p className="font-mono text-[11px] uppercase text-muted-foreground flex items-center gap-1">
-                        <DollarSign className="h-3 w-3 text-primary" /> Monthly Pay
+                        <DollarSign className="h-3 w-3 text-primary shrink-0" /> Monthly Pay
                       </p>
-                      <p className="font-heading font-bold text-sm text-foreground mt-1 truncate">
+                      <p className="font-heading font-bold text-xs sm:text-sm text-primary dark:text-blue-400 mt-1 break-words">
                         {salary || "Competitive"}
                       </p>
                     </div>
@@ -291,19 +291,19 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                 </div>
 
                 {/* Job Description Card */}
-                <div className="studio-card p-4 sm:p-6 md:p-8 space-y-4">
+                <div className="studio-card p-4 sm:p-6 md:p-8 space-y-4 w-full min-w-0">
                   <div className="flex items-center gap-2 border-b border-border/80 pb-3">
                     <span className="font-mono text-xs font-bold text-primary uppercase">[ ROLE SPECIFICATION ]</span>
                   </div>
                   <div
-                    className="prose prose-sm max-w-none text-foreground dark:prose-invert font-sans leading-relaxed pt-2"
+                    className="prose prose-sm max-w-none text-foreground dark:prose-invert font-sans leading-relaxed pt-2 break-words overflow-x-auto min-w-0"
                     dangerouslySetInnerHTML={{ __html: renderDescription(job.description) }}
                   />
                 </div>
 
                 {/* Requirements */}
                 {job.requirements && job.requirements.length > 0 && (
-                  <div className="studio-card p-4 sm:p-6 md:p-8 space-y-4">
+                  <div className="studio-card p-4 sm:p-6 md:p-8 space-y-4 w-full min-w-0">
                     <div className="flex items-center gap-2 border-b border-border/80 pb-3">
                       <span className="font-mono text-xs font-bold text-primary uppercase">[ PREREQUISITES & QUALIFICATIONS ]</span>
                     </div>
@@ -311,7 +311,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                       {job.requirements.map((req: string, index: number) => (
                         <li key={index} className="flex items-start gap-2.5 text-sm text-foreground/90">
                           <span className="font-mono text-primary font-bold shrink-0 mt-0.5">•</span>
-                          <span className="leading-relaxed">{req}</span>
+                          <span className="leading-relaxed break-words min-w-0 flex-1">{req}</span>
                         </li>
                       ))}
                     </ul>
@@ -320,7 +320,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
 
                 {/* Skills Chips */}
                 {job.skills && job.skills.length > 0 && (
-                  <div className="studio-card p-4 sm:p-6 md:p-8 space-y-4">
+                  <div className="studio-card p-4 sm:p-6 md:p-8 space-y-4 w-full min-w-0">
                     <div className="flex items-center gap-2 border-b border-border/80 pb-3">
                       <span className="font-mono text-xs font-bold text-primary uppercase">[ TECH STACK & COMPETENCIES ]</span>
                     </div>
@@ -328,7 +328,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                       {job.skills.map((skill: string) => (
                         <span 
                           key={skill} 
-                          className="font-mono text-xs px-3 py-1.5 rounded-md border border-border bg-card text-foreground shadow-2xs"
+                          className="font-mono text-xs px-3 py-1.5 rounded-md border border-border bg-card text-foreground shadow-2xs break-words"
                         >
                           {skill}
                         </span>
@@ -339,8 +339,8 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
               </div>
 
               {/* Sticky Sidebar Action Column (1 Col) */}
-              <div className="space-y-6">
-                <div className="studio-card p-4 sm:p-6 md:p-7 sticky top-24 space-y-6">
+              <div className="space-y-6 w-full min-w-0">
+                <div className="studio-card p-4 sm:p-6 md:p-7 sticky top-24 space-y-6 w-full min-w-0">
                   {/* Verified Header */}
                   <div className="flex items-center justify-between pb-4 border-b border-border/80">
                     <div className="flex items-center gap-2">
@@ -357,13 +357,13 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                   {/* Apply Action */}
                   <div className="space-y-3">
                     <Button 
-                      className="w-full h-12 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm" 
+                      className="w-full h-11 sm:h-12 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm whitespace-normal text-center py-2 px-3" 
                       size="lg" 
                       asChild
                     >
-                      <a href={job.applyUrl} target="_blank" rel="noopener noreferrer">
+                      <a href={job.applyUrl} target="_blank" rel="noopener noreferrer" className="justify-center">
                         <span>Apply on Company Portal</span>
-                        <ExternalLink className="ml-2 h-4 w-4" />
+                        <ExternalLink className="ml-2 h-4 w-4 shrink-0" />
                       </a>
                     </Button>
                     <p className="font-mono text-[11px] text-center text-muted-foreground">
@@ -373,17 +373,17 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
 
                   {/* Meta Details */}
                   <div className="space-y-2.5 rounded-lg border border-border/70 bg-card p-4 font-mono text-xs text-muted-foreground">
-                    <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">POSTED BY</span>
-                      <span className="text-foreground font-semibold">{job.postedBy?.name || "Direct Recruiter"}</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-muted-foreground shrink-0">POSTED BY</span>
+                      <span className="text-foreground font-semibold truncate text-right">{job.postedBy?.name || "Direct Recruiter"}</span>
                     </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">PUBLISHED</span>
-                      <span className="text-foreground">{formatDate(job.createdAt)}</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-muted-foreground shrink-0">PUBLISHED</span>
+                      <span className="text-foreground text-right">{formatDate(job.createdAt)}</span>
                     </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">STATUS</span>
-                      <span className="text-emerald-600 dark:text-emerald-400 font-bold">ACCEPTING APPLICANTS</span>
+                    <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-1 pt-1 border-t border-border/60">
+                      <span className="text-muted-foreground shrink-0">STATUS</span>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-bold text-left xs:text-right">ACCEPTING APPLICANTS</span>
                     </div>
                   </div>
 

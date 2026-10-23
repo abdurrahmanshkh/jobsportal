@@ -272,7 +272,7 @@ export function ResumeAnalyzer() {
   const showingJobSearch = activeMode === "jobSearch" && jobSearchFilters
 
   return (
-    <div className="studio-card mb-8 overflow-hidden bg-card/90">
+    <div className="studio-card mb-8 overflow-hidden bg-card/90 w-full min-w-0">
       <div className="p-4 sm:p-6 md:p-7">
         {/* Top Header */}
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border/70 pb-4">
@@ -579,7 +579,7 @@ export function ResumeAnalyzer() {
                 <Progress value={resumeAnalysis.resumeScore} className="h-2 bg-muted" />
 
                 {/* Grid for Strengths & Gaps */}
-                <div className="grid gap-5 md:grid-cols-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full min-w-0">
                   <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-4">
                     <div className="mb-3 flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
@@ -648,7 +648,7 @@ export function ResumeAnalyzer() {
                 {/* Extracted Profile Ribbon */}
                 <div className="border-t border-border pt-4">
                   <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Indexed Attributes</span>
-                  <div className="mt-3 grid gap-2.5 sm:gap-3 grid-cols-1 sm:grid-cols-3">
+                  <div className="mt-3 grid gap-2.5 sm:gap-3 grid-cols-1 sm:grid-cols-3 w-full min-w-0">
                     <div className="rounded-md border border-border bg-card p-3">
                       <p className="font-mono text-[11px] uppercase text-muted-foreground">Experience</p>
                       <p className="font-heading text-base font-bold text-foreground mt-0.5">{resumeAnalysis.profile.experience} years</p>
@@ -684,7 +684,7 @@ export function ResumeAnalyzer() {
 
                 <div>
                   <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Parsed Parameters</span>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full min-w-0">
                     <div className="rounded-md border border-border bg-card p-3">
                       <p className="font-mono text-[11px] uppercase text-muted-foreground">Experience Level</p>
                       <p className="font-heading text-base font-bold text-foreground mt-0.5">

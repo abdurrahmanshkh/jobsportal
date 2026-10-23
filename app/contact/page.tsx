@@ -77,10 +77,10 @@ export default function ContactPage() {
 
         {/* Contact Deck */}
         <section className="py-12 sm:py-16">
-          <div className="container mx-auto max-w-5xl px-4 sm:px-6">
-            <div className="grid gap-6 md:grid-cols-2">
+          <div className="container mx-auto max-w-5xl px-4 sm:px-6 w-full min-w-0">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full min-w-0">
               {/* Direct Inquiries Card */}
-              <div className="studio-card p-4 sm:p-6 md:p-7 space-y-5">
+              <div className="studio-card p-4 sm:p-6 md:p-7 space-y-5 w-full min-w-0 overflow-hidden">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-border/80 pb-4">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-bold text-primary uppercase">[ DIRECT CHANNELS ]</span>
@@ -91,7 +91,7 @@ export default function ContactPage() {
                 <div className="space-y-3">
                   <a
                     href="mailto:as31@somaiya.edu"
-                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
+                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group min-w-0"
                   >
                     <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
                       <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
@@ -107,7 +107,7 @@ export default function ContactPage() {
 
                   <a
                     href="tel:+919653332540"
-                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
+                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group min-w-0"
                   >
                     <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
                       <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
@@ -125,7 +125,7 @@ export default function ContactPage() {
                     href="https://wa.me/919653332540"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-emerald-500/50 hover:bg-muted/40 group"
+                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-emerald-500/50 hover:bg-muted/40 group min-w-0"
                   >
                     <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
                       <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-emerald-600 transition-colors">
@@ -142,7 +142,7 @@ export default function ContactPage() {
               </div>
 
               {/* Verified Network Card */}
-              <div className="studio-card p-4 sm:p-6 md:p-7 space-y-5">
+              <div className="studio-card p-4 sm:p-6 md:p-7 space-y-5 w-full min-w-0 overflow-hidden">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-border/80 pb-4">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-bold text-primary uppercase">[ VERIFIED PROFILES ]</span>
@@ -155,7 +155,7 @@ export default function ContactPage() {
                     href="https://abdurrahmanshkh.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
+                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group min-w-0"
                   >
                     <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
                       <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
@@ -173,7 +173,7 @@ export default function ContactPage() {
                     href="https://www.linkedin.com/in/abdurrahmanshkh/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
+                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group min-w-0"
                   >
                     <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
                       <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
@@ -191,7 +191,7 @@ export default function ContactPage() {
                     href="https://github.com/abdurrahmanshkh"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group"
+                    className="flex items-center justify-between rounded-lg border border-border/80 bg-card p-3.5 sm:p-4 transition-all hover:border-primary/50 hover:bg-muted/40 group min-w-0"
                   >
                     <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
                       <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground group-hover:text-primary transition-colors">
@@ -209,19 +209,19 @@ export default function ContactPage() {
             </div>
 
             {/* Recruiter / Post a Job Deck */}
-            <div className="studio-card mt-8 p-5 sm:p-8 md:p-10 border-primary/30 bg-primary/5">
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                <div className="space-y-2 max-w-xl">
+            <div className="studio-card mt-8 p-4 sm:p-8 md:p-10 border-primary/30 bg-primary/5 w-full min-w-0 overflow-hidden">
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 w-full min-w-0">
+                <div className="space-y-2 max-w-xl min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <Briefcase className="h-4 w-4 text-primary" />
+                    <Briefcase className="h-4 w-4 text-primary shrink-0" />
                     <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary">
                       Recruitment Indexing
                     </span>
                   </div>
-                  <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-foreground">
+                  <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-foreground break-words">
                     Looking to List Verified Engineering Roles?
                   </h2>
-                  <p className="font-sans text-sm text-muted-foreground leading-relaxed">
+                  <p className="font-sans text-sm text-muted-foreground leading-relaxed break-words">
                     We curate openings directly for active talent. Send role specifications or ATS links directly to our editorial team for priority indexing.
                   </p>
                 </div>
@@ -230,26 +230,27 @@ export default function ContactPage() {
                   <Button
                     asChild
                     size="lg"
-                    className="h-11 px-5 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm w-full sm:w-auto"
+                    className="h-11 px-5 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm w-full sm:w-auto whitespace-normal text-center justify-center py-2.5"
                   >
-                    <a href="mailto:as31@somaiya.edu?subject=Post a Job on hireAIble">
-                      <Mail className="mr-2 h-4 w-4" />
-                      Submit Job Via Email
+                    <a href="mailto:as31@somaiya.edu?subject=Post a Job on hireAIble" className="justify-center">
+                      <Mail className="mr-2 h-4 w-4 shrink-0" />
+                      <span>Submit Job Via Email</span>
                     </a>
                   </Button>
                   <Button 
                     asChild 
                     size="lg" 
                     variant="outline" 
-                    className="h-11 px-5 font-mono text-xs uppercase tracking-wider border-border bg-card w-full sm:w-auto"
+                    className="h-11 px-5 font-mono text-xs uppercase tracking-wider border-border bg-card w-full sm:w-auto whitespace-normal text-center justify-center py-2.5"
                   >
                     <a
                       href="https://wa.me/919653332540?text=Hi! I'd like to post a job on hireAIble"
                       target="_blank"
                       rel="noopener noreferrer"
+                      className="justify-center"
                     >
-                      <MessageSquare className="mr-2 h-4 w-4 text-emerald-600" />
-                      WhatsApp Dispatch
+                      <MessageSquare className="mr-2 h-4 w-4 text-emerald-600 shrink-0" />
+                      <span>WhatsApp Dispatch</span>
                     </a>
                   </Button>
                 </div>
@@ -257,37 +258,37 @@ export default function ContactPage() {
             </div>
 
             {/* Triage Grid */}
-            <div className="mt-12">
+            <div className="mt-12 w-full min-w-0">
               <div className="flex items-center justify-between mb-4 border-b border-border/80 pb-3">
                 <span className="font-mono text-xs font-bold text-muted-foreground uppercase">[ INQUIRY CATEGORIES ]</span>
               </div>
-              <div className="grid gap-4 md:grid-cols-3">
-                <div className="rounded-xl border border-border bg-card p-5 space-y-2">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full min-w-0">
+                <div className="rounded-xl border border-border bg-card p-4 sm:p-5 space-y-2 min-w-0">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-primary" />
+                    <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
                     <h3 className="font-heading text-sm font-bold text-foreground">Telemetry & Bugs</h3>
                   </div>
-                  <p className="font-sans text-xs text-muted-foreground leading-relaxed">
+                  <p className="font-sans text-xs text-muted-foreground leading-relaxed break-words">
                     Spotted an anomaly in resume parsing or search filtering? Send reproduction details for immediate resolution.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-border bg-card p-5 space-y-2">
+                <div className="rounded-xl border border-border bg-card p-4 sm:p-5 space-y-2 min-w-0">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-primary" />
+                    <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
                     <h3 className="font-heading text-sm font-bold text-foreground">Feature Feedback</h3>
                   </div>
-                  <p className="font-sans text-xs text-muted-foreground leading-relaxed">
+                  <p className="font-sans text-xs text-muted-foreground leading-relaxed break-words">
                     Proposals for new matching algorithms, salary intelligence, or portal enhancements are always welcome.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-border bg-card p-5 space-y-2">
+                <div className="rounded-xl border border-border bg-card p-4 sm:p-5 space-y-2 min-w-0">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-primary" />
+                    <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
                     <h3 className="font-heading text-sm font-bold text-foreground">Hiring Partnerships</h3>
                   </div>
-                  <p className="font-sans text-xs text-muted-foreground leading-relaxed">
+                  <p className="font-sans text-xs text-muted-foreground leading-relaxed break-words">
                     Early-stage startups and engineering departments can partner directly to feature verified opportunities.
                   </p>
                 </div>

@@ -103,8 +103,8 @@ export function JobTable({ jobs, onEdit, onRefresh }: JobTableProps) {
 
   return (
     <>
-      <div className="studio-card overflow-hidden">
-        <div className="overflow-x-auto">
+      <div className="studio-card overflow-hidden w-full min-w-0 max-w-full">
+        <div className="overflow-x-auto w-full min-w-0">
           <Table>
             <TableHeader className="bg-muted/40 border-b border-border">
               <TableRow className="hover:bg-transparent">

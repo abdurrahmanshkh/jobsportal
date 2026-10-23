@@ -138,3 +138,4 @@ Thumbs.db
 *.d.ts
 
 .agent/*
+next-env.d.ts

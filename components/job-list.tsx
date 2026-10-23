@@ -22,7 +22,7 @@ export function JobList({ jobs }: JobListProps) {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 w-full">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 w-full min-w-0">
       {jobs.map((job) => (
         <JobCard key={job._id?.toString()} job={job} />
       ))}
