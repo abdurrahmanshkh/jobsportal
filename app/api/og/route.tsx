@@ -1,25 +1,52 @@
 import { ImageResponse } from "next/og"
+import fs from "fs"
+import path from "path"
 
-function take(v: string | null | undefined, n = 60) {
+export const runtime = "nodejs"
+
+function take(v: string | null | undefined, n = 70) {
   if (!v) return ""
   return v.length > n ? v.slice(0, n - 1) + "…" : v
+}
+
+// Load official logo as base64 for zero-latency, 100% reliable SVG/PNG inclusion
+let logoBase64 = ""
+try {
+  const logoPath = path.join(process.cwd(), "public", "logo.png")
+  if (fs.existsSync(logoPath)) {
+    const logoBuffer = fs.readFileSync(logoPath)
+    logoBase64 = `data:image/png;base64,${logoBuffer.toString("base64")}`
+  }
+} catch {
+  // fallback if file read fails
 }
 
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url)
     const title = searchParams.get("title") || "Verified Technical Opportunity"
-    const company = searchParams.get("company") || "Tech Organization"
+    const company = searchParams.get("company") || "Hiring Company"
     const location = searchParams.get("location") || "Remote / Hybrid"
     const skills = searchParams.get("skills") || ""
     const salary = searchParams.get("salary") || ""
     const remote = searchParams.get("remote") === "true"
     const type = searchParams.get("type") || "Full-time"
 
-    const companyInitial = company ? company.charAt(0).toUpperCase() : "H"
+    const companyInitial = company ? company.trim().charAt(0).toUpperCase() : "H"
 
-    // Responsive title sizing
-    const titleFontSize = title.length > 40 ? 50 : title.length > 25 ? 58 : 66
+    // High-visibility dynamic title sizing
+    const titleLen = title.length
+    const titleFontSize = titleLen > 50 ? 50 : titleLen > 28 ? 60 : 70
+    const titleLineHeight = titleLen > 50 ? 1.18 : 1.14
+
+    // Parse top 3-4 skills
+    const skillList = skills
+      ? skills
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .slice(0, 4)
+      : []
 
     return new ImageResponse(
       (
@@ -31,134 +58,179 @@ export async function GET(req: Request) {
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            backgroundColor: "#0B0C0E",
+            backgroundColor: "#08090B",
             position: "relative",
             overflow: "hidden",
+            padding: "36px 44px",
             fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           }}
         >
-          {/* Subtle Ambient Radial Lighting */}
+          {/* Atmospheric Ambient Lighting Gradients */}
           <div
             style={{
               position: "absolute",
-              top: "-150px",
-              left: "-100px",
-              width: "700px",
-              height: "700px",
-              background: "radial-gradient(circle, rgba(16, 64, 224, 0.35) 0%, rgba(11, 12, 14, 0) 70%)",
+              top: "-160px",
+              left: "-120px",
+              width: "750px",
+              height: "750px",
+              background: "radial-gradient(circle, rgba(16, 64, 224, 0.40) 0%, rgba(8, 9, 11, 0) 70%)",
               display: "flex",
             }}
           />
           <div
             style={{
               position: "absolute",
-              bottom: "-150px",
-              right: "-100px",
-              width: "600px",
-              height: "600px",
-              background: "radial-gradient(circle, rgba(255, 72, 0, 0.22) 0%, rgba(11, 12, 14, 0) 70%)",
+              bottom: "-160px",
+              right: "-120px",
+              width: "680px",
+              height: "680px",
+              background: "radial-gradient(circle, rgba(255, 72, 0, 0.22) 0%, rgba(8, 9, 11, 0) 70%)",
               display: "flex",
             }}
           />
 
-          {/* Architectural Framing Card */}
+          {/* Master Architectural Framing Box */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              width: "1120px",
-              height: "550px",
-              backgroundColor: "rgba(19, 21, 25, 0.94)",
+              justifyContent: "space-between",
+              width: "100%",
+              height: "100%",
+              backgroundColor: "rgba(16, 18, 22, 0.92)",
               border: "1px solid rgba(255, 255, 255, 0.14)",
               borderRadius: "24px",
-              padding: "44px 50px",
-              boxShadow: "0 25px 60px rgba(0, 0, 0, 0.7)",
-              justifyContent: "space-between",
+              padding: "38px 46px",
+              boxShadow: "0 30px 80px rgba(0, 0, 0, 0.8)",
+              position: "relative",
             }}
           >
-            {/* Top Bar: Brand + Telemetry Badge */}
+            {/* Top Navigation & Status Bar */}
             <div
               style={{
                 display: "flex",
                 flexDirection: "row",
                 justifyContent: "space-between",
                 alignItems: "center",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.10)",
                 paddingBottom: "22px",
               }}
             >
-              {/* Brand Lockup */}
-              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              {/* Brand Identity Lockup */}
+              <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+                {logoBase64 ? (
+                  <img
+                    src={logoBase64}
+                    alt="hireAIble"
+                    width="44"
+                    height="44"
+                    style={{
+                      borderRadius: "10px",
+                      border: "1px solid rgba(255, 255, 255, 0.15)",
+                    }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      width: "44px",
+                      height: "44px",
+                      borderRadius: "10px",
+                      background: "#1040E0",
+                      color: "#FFFFFF",
+                      fontSize: "22px",
+                      fontWeight: 900,
+                    }}
+                  >
+                    h
+                  </div>
+                )}
+
+                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <span style={{ fontSize: "30px", fontWeight: 900, color: "#FFFFFF", letterSpacing: "-0.5px" }}>
+                    hire<span style={{ color: "#3B82F6" }}>AI</span>ble
+                  </span>
+                  <div style={{ width: "9px", height: "9px", borderRadius: "50%", background: "#FF4800" }} />
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    marginLeft: "8px",
+                    padding: "4px 10px",
+                    borderRadius: "6px",
+                    background: "rgba(255, 255, 255, 0.05)",
+                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: "12px",
+                      fontWeight: 700,
+                      color: "rgba(255, 255, 255, 0.6)",
+                      letterSpacing: "1.5px",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    AI JOB INTELLIGENCE
+                  </span>
+                </div>
+              </div>
+
+              {/* Status Tags */}
+              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                 <div
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "center",
-                    width: "42px",
-                    height: "42px",
-                    borderRadius: "10px",
-                    background: "rgba(16, 64, 224, 0.2)",
-                    border: "1px solid rgba(16, 64, 224, 0.4)",
+                    gap: "8px",
+                    background: "rgba(16, 185, 129, 0.14)",
+                    border: "1px solid rgba(16, 185, 129, 0.35)",
+                    borderRadius: "20px",
+                    padding: "7px 16px",
                   }}
                 >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2.5">
-                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                  </svg>
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                  <span style={{ fontSize: "28px", fontWeight: 900, color: "#FFFFFF", letterSpacing: "-0.5px" }}>
-                    hire<span style={{ color: "#3B82F6" }}>AI</span>ble
+                  <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#10B981" }} />
+                  <span style={{ fontSize: "13px", fontWeight: 800, color: "#34D399", letterSpacing: "1px" }}>
+                    ACTIVE OPENING
                   </span>
-                  <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#FF4800" }} />
                 </div>
-                <span
-                  style={{
-                    fontSize: "13px",
-                    fontWeight: 700,
-                    color: "rgba(255, 255, 255, 0.5)",
-                    letterSpacing: "1.5px",
-                    textTransform: "uppercase",
-                    marginLeft: "8px",
-                  }}
-                >
-                  [ AI Job Intelligence ]
-                </span>
-              </div>
 
-              {/* Status Indicator */}
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  background: "rgba(16, 185, 129, 0.12)",
-                  border: "1px solid rgba(16, 185, 129, 0.3)",
-                  borderRadius: "20px",
-                  padding: "6px 16px",
-                }}
-              >
-                <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#10B981" }} />
-                <span style={{ fontSize: "13px", fontWeight: 700, color: "#10B981", letterSpacing: "1px" }}>
-                  VERIFIED OPENING
-                </span>
+                {remote && (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      background: "rgba(59, 130, 246, 0.14)",
+                      border: "1px solid rgba(59, 130, 246, 0.35)",
+                      borderRadius: "20px",
+                      padding: "7px 14px",
+                    }}
+                  >
+                    <span style={{ fontSize: "13px", fontWeight: 800, color: "#60A5FA", letterSpacing: "1px" }}>
+                      REMOTE
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* Middle Section: Company + Role Title */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "10px" }}>
-              {/* Company Info Row */}
-              <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-                {/* Monogram Box */}
+            {/* Middle Section: Company + Role Title + Key Metrics */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "16px", margin: "16px 0" }}>
+              {/* Company & Meta Banner */}
+              <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
                 <div
                   style={{
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    width: "56px",
-                    height: "56px",
+                    width: "52px",
+                    height: "52px",
                     borderRadius: "12px",
                     background: "rgba(255, 255, 255, 0.08)",
-                    border: "1.5px solid rgba(255, 255, 255, 0.18)",
+                    border: "1px solid rgba(255, 255, 255, 0.20)",
                     fontSize: "26px",
                     fontWeight: 900,
                     color: "#FFFFFF",
@@ -168,112 +240,151 @@ export async function GET(req: Request) {
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <div style={{ fontSize: "24px", fontWeight: 700, color: "#E5E2D9", letterSpacing: "0.5px" }}>
-                    {take(company, 35)}
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                    <span style={{ fontSize: "16px", color: "rgba(255, 255, 255, 0.65)" }}>
-                      📍 {take(location, 30)}
-                    </span>
-                    <span style={{ color: "rgba(255, 255, 255, 0.3)" }}>•</span>
-                    <span style={{ fontSize: "16px", color: "rgba(255, 255, 255, 0.65)" }}>
-                      💼 {type}
-                    </span>
-                    {remote && (
-                      <span
-                        style={{
-                          fontSize: "13px",
-                          fontWeight: 700,
-                          color: "#34D399",
-                          background: "rgba(16, 185, 129, 0.15)",
-                          border: "1px solid rgba(52, 211, 153, 0.3)",
-                          borderRadius: "6px",
-                          padding: "2px 8px",
-                          marginLeft: "4px",
-                        }}
-                      >
-                        REMOTE
+                  <span style={{ fontSize: "24px", fontWeight: 800, color: "#F4F4F6", letterSpacing: "0.2px" }}>
+                    {take(company, 42)}
+                  </span>
+
+                  <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+                    {/* Location Badge */}
+                    <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2.5">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      <span style={{ fontSize: "16px", fontWeight: 600, color: "rgba(255, 255, 255, 0.75)" }}>
+                        {take(location, 28)}
                       </span>
-                    )}
+                    </div>
+
+                    <span style={{ color: "rgba(255, 255, 255, 0.3)" }}>•</span>
+
+                    {/* Agreement Badge */}
+                    <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2.5">
+                        <rect width="20" height="14" x="2" y="7" rx="2" />
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                      </svg>
+                      <span style={{ fontSize: "16px", fontWeight: 600, color: "rgba(255, 255, 255, 0.75)" }}>
+                        {type}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Large High-Contrast Title */}
+              {/* Bold High-Impact Job Title */}
               <div
                 style={{
                   fontSize: `${titleFontSize}px`,
                   fontWeight: 900,
                   color: "#FFFFFF",
-                  lineHeight: 1.15,
-                  letterSpacing: "-1px",
+                  lineHeight: titleLineHeight,
+                  letterSpacing: "-1.5px",
                   display: "flex",
+                  maxWidth: "1020px",
                 }}
               >
-                {take(title, 65)}
+                {take(title, 75)}
               </div>
+
+              {/* Tech Stack Chips (if available) */}
+              {skillList.length > 0 && (
+                <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", marginTop: "2px" }}>
+                  <span
+                    style={{
+                      fontSize: "13px",
+                      fontWeight: 700,
+                      color: "rgba(255, 255, 255, 0.45)",
+                      letterSpacing: "1px",
+                      textTransform: "uppercase",
+                      marginRight: "4px",
+                    }}
+                  >
+                    STACK:
+                  </span>
+                  {skillList.map((skill, index) => (
+                    <div
+                      key={index}
+                      style={{
+                        padding: "6px 14px",
+                        borderRadius: "8px",
+                        background: "rgba(255, 255, 255, 0.08)",
+                        border: "1px solid rgba(255, 255, 255, 0.14)",
+                        color: "#E5E2D9",
+                        fontSize: "15px",
+                        fontWeight: 700,
+                        letterSpacing: "0.2px",
+                      }}
+                    >
+                      {skill}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {/* Bottom Bar: Salary Badge, Skills, and Direct URL */}
+            {/* Bottom Bar: Monthly Compensation Pill + Official Portal CTA */}
             <div
               style={{
                 display: "flex",
                 flexDirection: "row",
                 justifyContent: "space-between",
-                alignItems: "flex-end",
-                borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+                alignItems: "center",
+                borderTop: "1px solid rgba(255, 255, 255, 0.10)",
                 paddingTop: "20px",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap", maxWidth: "75%" }}>
-                {salary ? (
-                  <div
+              {/* High-Visibility Monthly Pay Pill */}
+              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    background: "linear-gradient(135deg, #1040E0 0%, #1D4ED8 100%)",
+                    borderRadius: "12px",
+                    padding: "10px 22px",
+                    boxShadow: "0 6px 20px rgba(16, 64, 224, 0.45)",
+                    border: "1px solid rgba(255, 255, 255, 0.2)",
+                    gap: "10px",
+                  }}
+                >
+                  <span
                     style={{
-                      display: "flex",
-                      alignItems: "center",
-                      background: "#1040E0",
-                      borderRadius: "10px",
-                      padding: "10px 22px",
-                      boxShadow: "0 4px 14px rgba(16, 64, 224, 0.4)",
+                      fontSize: "12px",
+                      fontWeight: 800,
+                      color: "rgba(255, 255, 255, 0.75)",
+                      letterSpacing: "1px",
+                      textTransform: "uppercase",
                     }}
                   >
-                    <span style={{ fontSize: "24px", fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.2px" }}>
-                      {salary}
-                    </span>
-                  </div>
-                ) : null}
-
-                {/* Skills tags */}
-                {skills
-                  ? skills
-                      .split(",")
-                      .slice(0, 4)
-                      .map((s, i) => (
-                        <div
-                          key={i}
-                          style={{
-                            padding: "8px 16px",
-                            borderRadius: "8px",
-                            background: "rgba(255, 255, 255, 0.08)",
-                            border: "1px solid rgba(255, 255, 255, 0.12)",
-                            color: "#E5E2D9",
-                            fontSize: "16px",
-                            fontWeight: 600,
-                          }}
-                        >
-                          {s.trim()}
-                        </div>
-                      ))
-                  : null}
+                    MONTHLY PAY
+                  </span>
+                  <span
+                    style={{
+                      fontSize: "26px",
+                      fontWeight: 900,
+                      color: "#FFFFFF",
+                      letterSpacing: "0.5px",
+                    }}
+                  >
+                    {salary || "Competitive"}
+                  </span>
+                </div>
               </div>
 
-              {/* Destination CTA */}
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "4px" }}>
-                <span style={{ fontSize: "18px", fontWeight: 800, color: "#3B82F6", letterSpacing: "0.5px" }}>
-                  hireaible.vercel.app ↗
-                </span>
+              {/* Portal CTA */}
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "3px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <span style={{ fontSize: "20px", fontWeight: 800, color: "#60A5FA", letterSpacing: "0.5px" }}>
+                    hireaible.vercel.app
+                  </span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" strokeWidth="2.5">
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </div>
                 <span style={{ fontSize: "12px", color: "rgba(255, 255, 255, 0.45)", textTransform: "uppercase", letterSpacing: "1px" }}>
-                  Apply on Official Portal
+                  Direct Verification & Application
                 </span>
               </div>
             </div>
@@ -297,7 +408,7 @@ export async function GET(req: Request) {
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            backgroundColor: "#0B0C0E",
+            backgroundColor: "#08090B",
             color: "#ffffff",
             fontSize: "48px",
             fontWeight: 800,
