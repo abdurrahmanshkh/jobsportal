@@ -2,6 +2,7 @@ import Link from "next/link"
 import { MapPin, Clock, Briefcase, DollarSign, ArrowUpRight } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { truncateText } from "@/lib/sanitize"
+import { formatSalaryDisplay, formatSalaryTooltip } from "@/lib/salary"
 import type { IJob } from "@/models/Job"
 
 interface JobCardProps {
@@ -9,20 +10,6 @@ interface JobCardProps {
 }
 
 export function JobCard({ job }: JobCardProps) {
-  const formatSalary = () => {
-    if (!job.salary?.min && !job.salary?.max) return null
-    const currency = job.salary.currency || "INR"
-    if (job.salary.min && job.salary.max) {
-      if (job.salary.min === job.salary.max) {
-        return `${currency} ${job.salary.min.toLocaleString()}/mo`
-      }
-      return `${currency} ${job.salary.min.toLocaleString()} - ${job.salary.max.toLocaleString()}/mo`
-    }
-    if (job.salary.min) return `${currency} ${job.salary.min.toLocaleString()}+/mo`
-    if (job.salary.max) return `Up to ${currency} ${job.salary.max.toLocaleString()}/mo`
-    return null
-  }
-
   const formatDate = (date: Date) => {
     const now = new Date()
     const posted = new Date(date)
@@ -35,7 +22,8 @@ export function JobCard({ job }: JobCardProps) {
     return posted.toLocaleDateString()
   }
 
-  const salary = formatSalary()
+  const salary = formatSalaryDisplay(job.salary, { compact: true, period: "mo" })
+  const salaryTooltip = formatSalaryTooltip(job.salary)
   const companyInitial = (job.company || "C").charAt(0).toUpperCase()
 
   return (
@@ -84,7 +72,10 @@ export function JobCard({ job }: JobCardProps) {
               <span>{job.employmentType}</span>
             </div>
             {salary && (
-              <div className="w-full sm:w-auto flex items-center gap-1 font-bold text-foreground pt-1 sm:pt-0 sm:border-l sm:border-border/60 sm:pl-2.5">
+              <div 
+                className="w-full sm:w-auto flex items-center gap-1 font-bold text-foreground pt-1 sm:pt-0 sm:border-l sm:border-border/60 sm:pl-2.5"
+                title={salaryTooltip}
+              >
                 <span className="break-words text-primary dark:text-blue-400">{salary}</span>
               </div>
             )}

@@ -28,6 +28,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Textarea } from "@/components/ui/textarea"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { extractTextFromPDF } from "@/lib/pdf-extractor"
+import { formatCompactNumber } from "@/lib/salary"
 
 interface ResumeAnalysis {
   profile: {
@@ -653,11 +654,14 @@ export function ResumeAnalyzer() {
                       <p className="font-mono text-[11px] uppercase text-muted-foreground">Experience</p>
                       <p className="font-heading text-base font-bold text-foreground mt-0.5">{resumeAnalysis.profile.experience} years</p>
                     </div>
-                    <div className="rounded-md border border-border bg-card p-3">
+                    <div 
+                      className="rounded-md border border-border bg-card p-3"
+                      title={resumeAnalysis.filters.salaryExpectation ? `₹${resumeAnalysis.filters.salaryExpectation.toLocaleString()} / month` : undefined}
+                    >
                       <p className="font-mono text-[11px] uppercase text-muted-foreground">Target Salary</p>
                       <p className="font-heading text-base font-bold text-foreground mt-0.5">
                         {resumeAnalysis.filters.salaryExpectation 
-                          ? `₹${resumeAnalysis.filters.salaryExpectation.toLocaleString()}/mo` 
+                          ? `₹${formatCompactNumber(resumeAnalysis.filters.salaryExpectation)}/mo` 
                           : "Not specified"}
                       </p>
                     </div>
@@ -691,11 +695,14 @@ export function ResumeAnalyzer() {
                         {jobSearchFilters.filters.experience} years
                       </p>
                     </div>
-                    <div className="rounded-md border border-border bg-card p-3">
+                    <div 
+                      className="rounded-md border border-border bg-card p-3"
+                      title={jobSearchFilters.filters.salaryExpectation ? `₹${jobSearchFilters.filters.salaryExpectation.toLocaleString()} / month` : undefined}
+                    >
                       <p className="font-mono text-[11px] uppercase text-muted-foreground">Target Monthly Salary</p>
                       <p className="font-heading text-base font-bold text-foreground mt-0.5">
                         {jobSearchFilters.filters.salaryExpectation 
-                          ? `₹${jobSearchFilters.filters.salaryExpectation.toLocaleString()}/mo` 
+                          ? `₹${formatCompactNumber(jobSearchFilters.filters.salaryExpectation)}/mo` 
                           : "Not specified"}
                       </p>
                     </div>

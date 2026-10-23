@@ -22,6 +22,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { formatCompactNumber } from "@/lib/salary"
 
 const EMPLOYMENT_TYPES = ["Full-time", "Part-time", "Contract", "Internship", "Temporary"] as const
 
@@ -388,9 +389,13 @@ export function SearchFilters() {
           )}
 
           {filters.salaryMin && (
-            <Badge variant="outline" className="font-mono text-xs gap-1.5 border-border bg-card text-foreground px-2.5 py-1">
+            <Badge 
+              variant="outline" 
+              className="font-mono text-xs gap-1.5 border-border bg-card text-foreground px-2.5 py-1"
+              title={`₹${Number.parseInt(filters.salaryMin, 10).toLocaleString("en-IN")}+ / month`}
+            >
               <span>
-                ₹{Number.parseInt(filters.salaryMin, 10).toLocaleString("en-IN")}+ /mo
+                ₹{formatCompactNumber(Number.parseInt(filters.salaryMin, 10))}+/mo
               </span>
               <button
                 type="button"

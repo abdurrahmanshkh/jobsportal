@@ -13,6 +13,7 @@ import { MapPin, Briefcase, Clock, Building2, DollarSign, ExternalLink, ArrowLef
 import { connectToDatabase } from "@/lib/db"
 import { Job } from "@/models/Job"
 import { truncateText, renderDescription } from "@/lib/sanitize"
+import { formatSalaryDisplay, formatSalaryTooltip } from "@/lib/salary"
 
 export const dynamic = "force-dynamic"
 
@@ -46,17 +47,7 @@ export async function generateMetadata({ params }: JobDetailPageProps): Promise<
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hireaible.vercel.app"
   const url = `${siteUrl}/jobs/${slug}`
 
-  const salaryText = job.salary
-    ? job.salary.min && job.salary.max
-      ? job.salary.min === job.salary.max
-        ? `${job.salary.currency || "INR"} ${job.salary.min.toLocaleString()}/mo`
-        : `${job.salary.currency || "INR"} ${job.salary.min.toLocaleString()} - ${job.salary.max.toLocaleString()}/mo`
-      : job.salary.min
-      ? `${job.salary.currency || "INR"} ${job.salary.min.toLocaleString()}+/mo`
-      : job.salary.max
-      ? `Up to ${job.salary.currency || "INR"} ${job.salary.max.toLocaleString()}/mo`
-      : ""
-    : ""
+  const salaryText = formatSalaryDisplay(job.salary, { compact: true, period: "mo" }) || ""
 
   const description = truncateText(
     `${job.title} at ${job.company} in ${job.location || "Remote"}. ${
@@ -112,20 +103,6 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hireaible.vercel.app"
   const jobUrl = `${siteUrl}/jobs/${slug}`
 
-  const formatSalary = () => {
-    if (!job.salary?.min && !job.salary?.max) return null
-    const currency = job.salary.currency || "INR"
-    if (job.salary.min && job.salary.max) {
-      if (job.salary.min === job.salary.max) {
-        return `${currency} ${job.salary.min.toLocaleString()}/month`
-      }
-      return `${currency} ${job.salary.min.toLocaleString()} - ${job.salary.max.toLocaleString()}/month`
-    }
-    if (job.salary.min) return `${currency} ${job.salary.min.toLocaleString()}+/month`
-    if (job.salary.max) return `Up to ${currency} ${job.salary.max.toLocaleString()}/month`
-    return null
-  }
-
   const formatDate = (date: string) => {
     return new Date(date).toLocaleDateString("en-US", {
       month: "long",
@@ -134,7 +111,8 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
     })
   }
 
-  const salary = formatSalary()
+  const salary = formatSalaryDisplay(job.salary, { compact: true, period: "mo" })
+  const salaryTooltip = formatSalaryTooltip(job.salary)
 
   // Google Jobs Structured Data
   const validThroughDate = new Date(job.createdAt)
@@ -225,34 +203,36 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                         {(job.company || "C").charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2 min-w-0">
-                          <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground break-words line-clamp-1">
-                            {job.company}
-                          </span>
-                          <span className="h-1 w-1 rounded-full bg-border shrink-0" />
-                          <span className="font-mono text-[11px] sm:text-xs text-primary font-semibold shrink-0">
-                            ACTIVE OPENING
-                          </span>
-                        </div>
+                        <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground break-words font-medium">
+                          {job.company}
+                        </p>
                         <h1 className="font-heading text-xl sm:text-3xl font-extrabold tracking-tight text-foreground mt-1 break-words">
                           {job.title}
                         </h1>
                       </div>
                     </div>
 
-                    <Badge 
-                      variant="outline" 
-                      className={`self-start shrink-0 font-mono text-xs uppercase tracking-wider px-2.5 py-1 border ${
-                        job.remote 
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" 
-                          : "border-border bg-muted/40 text-muted-foreground"
-                      }`}
-                    >
-                      {job.remote ? "Remote" : "On-site"}
-                    </Badge>
+                    {/* Inline Status Badges: Active Opening + Remote/On-site Tag */}
+                    <div className="flex flex-wrap items-center gap-2 self-start shrink-0">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs text-primary font-semibold border border-primary/20 bg-primary/5 rounded-full px-2.5 py-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                        ACTIVE OPENING
+                      </span>
+
+                      <Badge 
+                        variant="outline" 
+                        className={`font-mono text-xs uppercase tracking-wider px-2.5 py-1 border ${
+                          job.remote 
+                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" 
+                            : "border-border bg-muted/40 text-muted-foreground"
+                        }`}
+                      >
+                        {job.remote ? "Remote" : "On-site"}
+                      </Badge>
+                    </div>
                   </div>
 
-                  {/* Metadata Ribbon */}
+                  {/* Metadata Ribbon - Symmetrical 2x2 on mobile, 4-col on desktop */}
                   <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 border-t border-border/80 pt-5 w-full min-w-0">
                     <div className="rounded-lg border border-border/70 bg-card p-2.5 sm:p-3 min-w-0">
                       <p className="font-mono text-[11px] uppercase text-muted-foreground flex items-center gap-1">
@@ -279,11 +259,14 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                       </p>
                     </div>
 
-                    <div className="rounded-lg border border-border/70 bg-card p-2.5 sm:p-3 min-w-0 col-span-2 sm:col-span-1">
+                    <div 
+                      className="rounded-lg border border-border/70 bg-card p-2.5 sm:p-3 min-w-0"
+                      title={salaryTooltip}
+                    >
                       <p className="font-mono text-[11px] uppercase text-muted-foreground flex items-center gap-1">
                         <DollarSign className="h-3 w-3 text-primary shrink-0" /> Monthly Pay
                       </p>
-                      <p className="font-heading font-bold text-xs sm:text-sm text-primary dark:text-blue-400 mt-1 break-words">
+                      <p className="font-heading font-bold text-sm text-primary dark:text-blue-400 mt-1 truncate">
                         {salary || "Competitive"}
                       </p>
                     </div>
@@ -372,18 +355,18 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                   </div>
 
                   {/* Meta Details */}
-                  <div className="space-y-2.5 rounded-lg border border-border/70 bg-card p-4 font-mono text-xs text-muted-foreground">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-muted-foreground shrink-0">POSTED BY</span>
+                  <div className="rounded-lg border border-border/70 bg-card p-4 font-mono text-xs text-muted-foreground divide-y divide-border/60">
+                    <div className="flex items-center justify-between gap-3 pb-3">
+                      <span className="text-muted-foreground shrink-0 uppercase tracking-wider text-[11px]">POSTED BY</span>
                       <span className="text-foreground font-semibold truncate text-right">{job.postedBy?.name || "Direct Recruiter"}</span>
                     </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-muted-foreground shrink-0">PUBLISHED</span>
+                    <div className="flex items-center justify-between gap-3 py-3">
+                      <span className="text-muted-foreground shrink-0 uppercase tracking-wider text-[11px]">PUBLISHED</span>
                       <span className="text-foreground text-right">{formatDate(job.createdAt)}</span>
                     </div>
-                    <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-1 pt-1 border-t border-border/60">
-                      <span className="text-muted-foreground shrink-0">STATUS</span>
-                      <span className="text-emerald-600 dark:text-emerald-400 font-bold text-left xs:text-right">ACCEPTING APPLICANTS</span>
+                    <div className="flex items-center justify-between gap-3 pt-3">
+                      <span className="text-muted-foreground shrink-0 uppercase tracking-wider text-[11px]">STATUS</span>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-bold text-right shrink-0">ACCEPTING APPLICANTS</span>
                     </div>
                   </div>
 

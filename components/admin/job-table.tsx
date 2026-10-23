@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import { toast } from "sonner"
 import { MoreHorizontal, Pencil, Trash2, ExternalLink } from "lucide-react"
+import { formatSalaryDisplay, formatSalaryTooltip } from "@/lib/salary"
 import type { IJob } from "@/models/Job"
 
 interface JobTableProps {
@@ -77,17 +78,7 @@ export function JobTable({ jobs, onEdit, onRefresh }: JobTableProps) {
   }
 
   const formatSalary = (salary?: { min?: number | null; max?: number | null; currency?: string }) => {
-    if (!salary) return "Not specified"
-    const currency = salary.currency || "₹"
-    if (salary.min && salary.max) {
-      if (salary.min === salary.max) {
-        return `${currency}${salary.min.toLocaleString()}/mo`
-      }
-      return `${currency}${salary.min.toLocaleString()} - ${salary.max.toLocaleString()}/mo`
-    }
-    if (salary.min) return `${currency}${salary.min.toLocaleString()}+/mo`
-    if (salary.max) return `Up to ${currency}${salary.max.toLocaleString()}/mo`
-    return "Not specified"
+    return formatSalaryDisplay(salary, { compact: true, period: "mo" }) || "Not specified"
   }
 
   if (jobs.length === 0) {
@@ -137,7 +128,12 @@ export function JobTable({ jobs, onEdit, onRefresh }: JobTableProps) {
                   <TableCell className="font-sans text-sm text-muted-foreground font-medium">{job.company}</TableCell>
                   <TableCell className="hidden md:table-cell font-sans text-xs text-muted-foreground">{job.location}</TableCell>
                   <TableCell className="hidden lg:table-cell font-mono text-xs text-muted-foreground">{formatExperience(job.minExperience, job.maxExperience)}</TableCell>
-                  <TableCell className="hidden lg:table-cell font-mono text-xs font-semibold text-foreground">{formatSalary(job.salary)}</TableCell>
+                  <TableCell 
+                    className="hidden lg:table-cell font-mono text-xs font-semibold text-foreground"
+                    title={formatSalaryTooltip(job.salary)}
+                  >
+                    {formatSalary(job.salary)}
+                  </TableCell>
                   <TableCell className="hidden md:table-cell">
                     <span className="font-mono text-[11px] px-2 py-0.5 rounded border border-border bg-card text-foreground">
                       {job.employmentType}
