@@ -1,3 +1,9 @@
+declare global {
+  interface Window {
+    pdfjsLib?: any
+  }
+}
+
 export const loadPDFJS = async (): Promise<any> => {
   if (typeof window === 'undefined') {
     throw new Error('PDF.js can only be used in the browser');

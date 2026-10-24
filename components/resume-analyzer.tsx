@@ -79,6 +79,36 @@ export function ResumeAnalyzer() {
   const [isDragging, setIsDragging] = useState(false)
   const [jobDescription, setJobDescription] = useState("")
   const [activeMode, setActiveMode] = useState<"resume" | "jobSearch" | null>(null)
+  const [activeTab, setActiveTab] = useState<string>("upload")
+
+  useEffect(() => {
+    const handleHash = () => {
+      if (typeof window === "undefined") return
+      const hash = window.location.hash
+      if (hash === "#ai-matcher" || hash === "#ai-match-studio" || hash === "#match-studio") {
+        setActiveMode(null)
+        setActiveTab("describe")
+        const el = document.getElementById("ai-match-studio") || document.getElementById("ai-matcher")
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" })
+        }
+      } else if (hash === "#resume-analyzer" || hash === "#resume-ats" || hash === "#resume-score") {
+        setActiveMode(null)
+        setActiveTab("upload")
+        const el = document.getElementById("resume-analyzer") || document.getElementById("resume-ats") || document.getElementById("ai-match-studio")
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" })
+        }
+      }
+    }
+
+    const timer = setTimeout(handleHash, 100)
+    window.addEventListener("hashchange", handleHash)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener("hashchange", handleHash)
+    }
+  }, [])
 
   useEffect(() => {
     const storedResume = localStorage.getItem("resumeAnalysis")
@@ -265,7 +295,7 @@ export function ResumeAnalyzer() {
     setIsDragging(false)
     const file = e.dataTransfer.files?.[0]
     if (file) {
-      handleFileUpload({ target: { files: [file] } } as React.ChangeEvent<HTMLInputElement>)
+      handleFileUpload({ target: { files: [file] } } as unknown as React.ChangeEvent<HTMLInputElement>)
     }
   }
 
@@ -273,7 +303,15 @@ export function ResumeAnalyzer() {
   const showingJobSearch = activeMode === "jobSearch" && jobSearchFilters
 
   return (
-    <div className="studio-card mb-8 overflow-hidden bg-card/90 w-full min-w-0">
+    <div
+      id="ai-match-studio"
+      className="studio-card mb-8 overflow-hidden bg-card/90 w-full min-w-0 scroll-mt-24"
+    >
+      {/* Anchor targets for footer and external navigation with sticky header offset */}
+      <span id="ai-matcher" className="relative -top-24 block invisible" />
+      <span id="resume-analyzer" className="relative -top-24 block invisible" />
+      <span id="resume-ats" className="relative -top-24 block invisible" />
+
       <div className="p-4 sm:p-6 md:p-7">
         {/* Top Header */}
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border/70 pb-4">
@@ -397,7 +435,7 @@ export function ResumeAnalyzer() {
 
         {/* Input Modes */}
         {!showingResume && !showingJobSearch ? (
-          <Tabs defaultValue="upload" className="w-full">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2 p-1 bg-muted/50 border border-border rounded-lg h-auto min-h-11">
               <TabsTrigger 
                 value="upload" 

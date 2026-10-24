@@ -2,7 +2,6 @@ import { type NextRequest, NextResponse } from "next/server"
 import { connectToDatabase } from "@/lib/db"
 import { Job } from "@/models/Job"
 import type { IJob } from "@/models/Job"
-import type { FilterQuery } from "mongoose"
 
 export const dynamic = "force-dynamic"
 
@@ -28,7 +27,7 @@ export async function GET(request: NextRequest) {
     const sort = searchParams.get("sort") || "newest"
 
     const skip = (page - 1) * limit
-    const filter: FilterQuery<IJob> = { isActive: true }
+    const filter: Record<string, any> = { isActive: true }
 
     // Text search
     if (q) {

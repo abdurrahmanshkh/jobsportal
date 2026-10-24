@@ -8,7 +8,6 @@ import { SearchFilters } from "@/components/search-filters"
 import { ResumeAnalyzer } from "@/components/resume-analyzer"
 import { connectToDatabase } from "@/lib/db"
 import { Job } from "@/models/Job"
-import type { FilterQuery } from "mongoose"
 import type { IJob } from "@/models/Job"
 
 export const dynamic = "force-dynamic"
@@ -74,7 +73,7 @@ async function getJobs(params: {
   const limit = 12
   const skip = (page - 1) * limit
 
-  const filter: FilterQuery<IJob> = { isActive: true }
+  const filter: Record<string, any> = { isActive: true }
 
   // Text search
   if (params.q) {
