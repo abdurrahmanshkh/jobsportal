@@ -35,6 +35,9 @@ export function Footer() {
             <Link href="/contact" className="transition-colors hover:text-foreground">
               Post a Job
             </Link>
+            <Link href="/updates" className="transition-colors hover:text-foreground">
+              Changelog & Updates
+            </Link>
             <Link href="/admin" className="transition-colors hover:text-foreground">
               Admin Portal
             </Link>

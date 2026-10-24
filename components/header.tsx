@@ -40,6 +40,16 @@ export function Header() {
             <span>Browse Jobs</span>
           </Link>
           <Link
+            href="/updates"
+            className="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground group"
+          >
+            <Sparkles className="h-4 w-4 text-indigo-400 group-hover:scale-110 transition-transform" />
+            <span>Updates</span>
+            <span className="font-mono text-[9px] px-1.5 py-0.2 rounded-full bg-primary/10 text-primary border border-primary/20 font-semibold">
+              NEW
+            </span>
+          </Link>
+          <Link
             href="/contact"
             className="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
@@ -94,6 +104,17 @@ export function Header() {
             >
               <Search className="h-4 w-4 text-primary" />
               <span>Browse All Jobs</span>
+            </Link>
+            <Link
+              href="/updates"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex h-11 items-center gap-3 rounded-lg px-3 text-base font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              <Sparkles className="h-4 w-4 text-indigo-400" />
+              <span className="flex-1">What&apos;s New & Updates</span>
+              <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-semibold">
+                v2.0
+              </span>
             </Link>
             <Link
               href="/contact"

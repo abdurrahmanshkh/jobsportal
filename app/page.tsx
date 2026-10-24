@@ -7,8 +7,9 @@ import { JobList } from "@/components/job-list"
 import { Pagination } from "@/components/pagination"
 import { SearchFilters } from "@/components/search-filters"
 import { ResumeAnalyzer } from "@/components/resume-analyzer"
+import { WhatsNewModal } from "@/components/whats-new-modal"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Share2, Brain, Target, TrendingUp } from "lucide-react"
+import { ArrowRight, Share2, Brain, Target, TrendingUp, Sparkles } from "lucide-react"
 import { connectToDatabase } from "@/lib/db"
 import { Job } from "@/models/Job"
 
@@ -76,6 +77,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     <div className="flex min-h-screen flex-col">
       <ShareBanner />
       <Header />
+      <WhatsNewModal />
       <main className="flex-1">
         {/* Hero Section */}
         <section className="relative border-b border-border bg-card/40 py-16 md:py-24 bg-grid-pattern overflow-hidden">
@@ -88,7 +90,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
               <span className="font-semibold text-foreground">{totalCount} Live Verified Roles</span>
               <span className="text-muted-foreground/60 hidden xs:inline">•</span>
-              <span className="hidden xs:inline">Updated Today</span>
+              <Link href="/updates" className="hover:text-primary transition-colors inline-flex items-center gap-1 text-foreground/80 hover:text-foreground">
+                <span className="text-indigo-500 dark:text-indigo-400 font-semibold">v2.0 Live</span>
+                <Sparkles className="h-3 w-3 text-indigo-400" />
+              </Link>
             </div>
 
             {/* Headline */}
