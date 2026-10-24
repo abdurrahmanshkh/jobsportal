@@ -224,7 +224,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                         className={`font-mono text-xs uppercase tracking-wider px-2.5 py-1 border ${
                           job.remote 
                             ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" 
-                            : "border-border bg-muted/40 text-muted-foreground"
+                            : "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400"
                         }`}
                       >
                         {job.remote ? "Remote" : "On-site"}
