@@ -71,7 +71,7 @@ async function getJobs(params: {
   await connectToDatabase()
 
   const page = Number.parseInt(params.page || "1", 10)
-  const limit = 10
+  const limit = 12
   const skip = (page - 1) * limit
 
   const filter: FilterQuery<IJob> = { isActive: true }

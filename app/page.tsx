@@ -53,7 +53,7 @@ interface HomePageProps {
 
 async function getLatestJobs(page = 1) {
   await connectToDatabase()
-  const limit = 10
+  const limit = 12
   const skip = (page - 1) * limit
 
   const [jobs, totalCount] = await Promise.all([

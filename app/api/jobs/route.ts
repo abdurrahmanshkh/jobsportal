@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server"
 import { connectToDatabase } from "@/lib/db"
 import { Job } from "@/models/Job"
 import type { IJob } from "@/models/Job"
+import type { FilterQuery } from "mongoose"
 
 export const dynamic = "force-dynamic"
 
@@ -18,8 +19,12 @@ export async function GET(request: NextRequest) {
     const maxExperience = searchParams.get("maxExperience")
     const salaryMin = searchParams.get("salaryMin")
     const skills = searchParams.get("skills")
-    const page = Number.parseInt(searchParams.get("page") || "1", 10)
-    const limit = Math.min(Number.parseInt(searchParams.get("limit") || "10", 10), 50)
+
+    // Robust pagination parameter parsing & sanitization
+    const rawPage = Number.parseInt(searchParams.get("page") || "1", 10)
+    const rawLimit = Number.parseInt(searchParams.get("limit") || "12", 10)
+    const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1
+    const limit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 50) : 12
     const sort = searchParams.get("sort") || "newest"
 
     const skip = (page - 1) * limit
