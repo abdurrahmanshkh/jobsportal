@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark, .dark *));
 
 :root {
   /* Neo-Editorial Tech Studio Palette */
@@ -118,4 +118,12 @@
 
 .studio-card:hover {
   box-shadow: 0 4px 6px -1px rgba(17, 19, 21, 0.05), 0 12px 24px -4px rgba(17, 19, 21, 0.08);
+}
+
+.dark .studio-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 14px -2px rgba(0, 0, 0, 0.5);
+}
+
+.dark .studio-card:hover {
+  box-shadow: 0 4px 8px -1px rgba(0, 0, 0, 0.4), 0 14px 28px -4px rgba(0, 0, 0, 0.6);
 }

@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 export function Footer() {
   return (
@@ -44,10 +45,14 @@ export function Footer() {
           </div>
 
           {/* Status & Credits */}
-          <div className="flex flex-col items-center gap-1.5 text-xs text-muted-foreground md:items-end">
-            <div className="flex items-center gap-1.5 font-mono text-[11px]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>AI Engine Operational</span>
+          <div className="flex flex-col items-center gap-2 text-xs text-muted-foreground md:items-end">
+            <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-1.5 font-mono text-[11px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span>AI Engine Operational</span>
+              </div>
+              <div className="h-3 w-px bg-border" />
+              <ThemeToggle className="h-7 w-7" />
             </div>
             <p>
               Crafted by{" "}

@@ -26,7 +26,7 @@ export const RELEASES: ReleaseNote[] = [
   {
     version: "v2.0.0",
     title: "The Intelligence & Design Overhaul",
-    tagline: "Gemini 3.5 Flash upgrade, architectural studio UI redesign, 100% mobile responsiveness, and high-visibility social link previews.",
+    tagline: "Gemini 3.5 Flash upgrade, full dark mode with theme toggle, architectural studio UI, 100% mobile responsiveness, and high-visibility social link previews.",
     date: "October 2026",
     isLatest: true,
     metrics: [
@@ -47,6 +47,19 @@ export const RELEASES: ReleaseNote[] = [
           "Deeper ATS score breakdown with actionable missing keywords & certifications",
           "Automated structured job extraction from LinkedIn/WhatsApp posts for admins",
           "Instant client-side PDF and image OCR extraction with zero server latency",
+        ],
+      },
+      {
+        id: "dark-mode",
+        title: "Full Dark Mode & Theme Toggle",
+        description: "Introduced a native dark theme and seamless theme switching across the entire platform. Designed with deep obsidian surfaces, calibrated high contrast, and smooth micro-animated toggles.",
+        category: "ui",
+        badge: "Major",
+        highlights: [
+          "1-click Sun/Moon toggle in the desktop and mobile header",
+          "Segmented appearance control (Light, Dark, System) in the mobile drawer",
+          "Deep obsidian background (#0B0C0E) with elevated physical card depth",
+          "Persistent theme state remembered across visits with zero flash on load",
         ],
       },
       {

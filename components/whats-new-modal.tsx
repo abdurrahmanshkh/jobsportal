@@ -141,7 +141,7 @@ export function WhatsNewModal() {
               </ul>
             </div>
 
-            {/* Card 2: UI Redesign */}
+            {/* Card 2: UI Redesign & Dark Mode */}
             <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-2">
@@ -149,20 +149,20 @@ export function WhatsNewModal() {
                     <Palette className="h-4 w-4" />
                   </div>
                   <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">
-                    Studio Design
+                    Dark Mode & Studio
                   </span>
                 </div>
                 <h4 className="font-heading font-bold text-sm text-foreground">
-                  Architectural UI/UX
+                  Studio UI & Full Dark Mode
                 </h4>
                 <p className="font-sans text-xs text-muted-foreground mt-1 leading-relaxed">
-                  Refined geometric typography (Outfit + JetBrains Mono), glassmorphic depth, and verified telemetry.
+                  Deep obsidian dark theme with 1-click Sun/Moon toggle, geometric typography, and calibrated contrast.
                 </p>
               </div>
               <ul className="mt-3 space-y-1 text-[11px] font-sans text-foreground/80">
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-3 w-3 text-sky-400 shrink-0" />
-                  <span>Curated light & dark contrast</span>
+                  <span>1-click Dark/Light/System theme toggle</span>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-3 w-3 text-sky-400 shrink-0" />

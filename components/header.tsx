@@ -3,8 +3,9 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Search, Sparkles, Mail, Shield, Menu, X, ArrowUpRight } from "lucide-react"
+import { Search, Sparkles, Mail, Shield, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { ThemeToggle, ThemeSegmentedToggle } from "@/components/theme-toggle"
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -64,22 +65,17 @@ export function Header() {
             <span>Admin</span>
           </Link>
 
-          <div className="ml-3 h-4 w-px bg-border" />
+          <div className="ml-2 h-4 w-px bg-border" />
 
-          <Button
-            asChild
-            size="sm"
-            className="ml-3 bg-primary text-primary-foreground font-medium shadow-xs transition-colors hover:bg-primary/90"
-          >
-            <Link href="/jobs" className="gap-1">
-              Find Opportunities
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </Button>
+          {/* Theme Toggle Button */}
+          <div className="ml-2">
+            <ThemeToggle />
+          </div>
         </nav>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Actions: Theme Toggle + Menu Button */}
         <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
           <Button
             variant="outline"
             size="icon"
@@ -132,7 +128,16 @@ export function Header() {
               <Shield className="h-4 w-4 text-muted-foreground" />
               <span>Admin Management</span>
             </Link>
-            <div className="pt-3">
+
+            {/* Mobile Theme Preference */}
+            <div className="mt-2 pt-3 pb-1 border-t border-border flex items-center justify-between">
+              <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                Appearance
+              </span>
+              <ThemeSegmentedToggle />
+            </div>
+
+            <div className="pt-2">
               <Button asChild className="h-11 w-full bg-primary font-medium text-white shadow-xs">
                 <Link href="/jobs" onClick={() => setMobileMenuOpen(false)}>
                   Explore Opportunities

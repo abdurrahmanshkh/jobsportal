@@ -5,6 +5,7 @@ All notable changes to hireAIble will be documented in this file.
 ## [2.0.0] - 2026-10-24
 
 ### Added
+- Native dark mode support with animated Sun/Moon toggle in header and 3-way appearance selector (Light/Dark/System)
 - Dedicated `/updates` shareable changelog page with 1-click social sharing (WhatsApp, Twitter/X, LinkedIn, Copy Link)
 - Interactive "What's New" modal popup on the home page with local storage persistence
 - Navigation discovery triggers in Header and Footer with glowing telemetry badges
