@@ -267,10 +267,14 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
             <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-14 pt-4 border-t border-border">
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                   <h2 className="font-heading text-xl sm:text-3xl font-bold text-foreground">Verified Opportunities</h2>
-                  <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
-                    {totalCount} LIVE
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 shrink-0 whitespace-nowrap">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                    </span>
+                    <span>{totalCount} LIVE</span>
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1">

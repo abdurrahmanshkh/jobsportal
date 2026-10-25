@@ -182,7 +182,7 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
                   Curated engineering, product, and leadership openings indexed across tech ecosystems. Filter manually or parse against your credentials.
                 </p>
               </div>
-              <div className="self-start sm:self-auto shrink-0 font-mono text-xs px-3 py-1.5 rounded-md border border-border bg-card text-foreground">
+              <div className="self-start sm:self-auto shrink-0 whitespace-nowrap font-mono text-xs px-3 py-1.5 rounded-md border border-border bg-card text-foreground">
                 <span className="font-bold text-primary">{totalCount}</span> {totalCount === 1 ? "OPEN ROLE" : "OPEN ROLES"}
               </div>
             </div>
