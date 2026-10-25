@@ -652,17 +652,46 @@ export function ResumeAnalyzer() {
 
                 {/* Skill Gaps & Certifications */}
                 {resumeAnalysis.skillGaps.length > 0 && (
-                  <div>
+                  <div className="w-full min-w-0">
                     <div className="mb-2.5 flex items-center gap-2">
                       <Target className="h-4 w-4 text-primary shrink-0" />
                       <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground">
                         Recommended Skill Additions
                       </h4>
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-1.5 w-full min-w-0">
                       {resumeAnalysis.skillGaps.map((skillGap, idx) => (
-                        <Badge key={idx} variant="outline" className="font-mono text-xs border-primary/20 bg-primary/5 text-primary">
-                          + {skillGap}
+                        <Badge
+                          key={idx}
+                          variant="outline"
+                          className="h-auto max-w-full items-start whitespace-normal break-words [overflow-wrap:anywhere] text-left font-mono text-xs leading-relaxed py-1 px-2.5 border-primary/20 bg-primary/5 text-primary"
+                        >
+                          <span className="shrink-0 font-bold select-none mr-1.5 leading-relaxed">+</span>
+                          <span className="min-w-0 break-words [overflow-wrap:anywhere]">{skillGap}</span>
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Recommended Certifications */}
+                {resumeAnalysis.certificationRecommendations && resumeAnalysis.certificationRecommendations.length > 0 && (
+                  <div className="w-full min-w-0">
+                    <div className="mb-2.5 flex items-center gap-2">
+                      <Award className="h-4 w-4 text-primary shrink-0" />
+                      <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                        Recommended Certifications
+                      </h4>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 w-full min-w-0">
+                      {resumeAnalysis.certificationRecommendations.map((cert, idx) => (
+                        <Badge
+                          key={idx}
+                          variant="outline"
+                          className="h-auto max-w-full items-start whitespace-normal break-words [overflow-wrap:anywhere] text-left font-mono text-xs leading-relaxed py-1 px-2.5 border-primary/20 bg-primary/5 text-primary"
+                        >
+                          <span className="shrink-0 font-bold select-none mr-1.5 leading-relaxed">+</span>
+                          <span className="min-w-0 break-words [overflow-wrap:anywhere]">{cert}</span>
                         </Badge>
                       ))}
                     </div>
@@ -770,10 +799,14 @@ export function ResumeAnalyzer() {
                     )}
                     <div className="rounded-md border border-border bg-card p-3 sm:col-span-2">
                       <p className="font-mono text-[11px] uppercase text-muted-foreground">Target Skills</p>
-                      <div className="flex flex-wrap gap-1 mt-1.5">
+                      <div className="flex flex-wrap gap-1 mt-1.5 w-full min-w-0">
                         {jobSearchFilters.filters.skills.map((skill, idx) => (
-                          <Badge key={idx} variant="outline" className="font-mono text-xs border-primary/20 bg-primary/5 text-primary">
-                            {skill}
+                          <Badge
+                            key={idx}
+                            variant="outline"
+                            className="h-auto max-w-full items-start whitespace-normal break-words [overflow-wrap:anywhere] text-left font-mono text-xs leading-relaxed py-0.5 px-2 border-primary/20 bg-primary/5 text-primary"
+                          >
+                            <span className="min-w-0 break-words [overflow-wrap:anywhere]">{skill}</span>
                           </Badge>
                         ))}
                       </div>
