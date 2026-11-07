@@ -16,7 +16,7 @@ export interface IJob extends Document {
   description: string
   requirements: string[]
   skills: string[]
-  applyUrl: string
+  applyUrl?: string
   postedBy: {
     name: string
     phone?: string
@@ -50,7 +50,7 @@ const JobSchema = new Schema<IJob>(
     description: { type: String, required: true },
     requirements: [{ type: String }],
     skills: [{ type: String }],
-    applyUrl: { type: String, required: true },
+    applyUrl: { type: String, trim: true, default: "" },
     postedBy: {
       name: { type: String, required: true },
       phone: { type: String },

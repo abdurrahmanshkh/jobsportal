@@ -27,7 +27,23 @@ export const jobSchema = z.object({
   description: z.string().min(10, "Description must be at least 10 characters"),
   requirements: z.array(z.string()).optional().default([]),
   skills: z.array(z.string()).optional().default([]),
-  applyUrl: z.string().url("Must be a valid URL"),
+  applyUrl: z
+    .string()
+    .trim()
+    .refine(
+      (val) => {
+        if (!val) return true
+        try {
+          new URL(val)
+          return true
+        } catch {
+          return false
+        }
+      },
+      { message: "Must be a valid URL" },
+    )
+    .optional()
+    .default(""),
   postedBy: z.object({
     name: z.string().min(2),
     phone: z.string().optional(),

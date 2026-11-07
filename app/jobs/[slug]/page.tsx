@@ -125,7 +125,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
     description: renderDescription(job.description),
     datePosted: new Date(job.createdAt).toISOString(),
     validThrough: validThroughDate.toISOString(),
-    directApply: true,
+    directApply: Boolean(job.applyUrl && job.applyUrl.trim()),
     hiringOrganization: {
       "@type": "Organization",
       name: job.company,
@@ -338,21 +338,33 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                   </div>
 
                   {/* Apply Action */}
-                  <div className="space-y-3">
-                    <Button 
-                      className="w-full h-11 sm:h-12 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm whitespace-normal text-center py-2 px-3" 
-                      size="lg" 
-                      asChild
-                    >
-                      <a href={job.applyUrl} target="_blank" rel="noopener noreferrer" className="justify-center">
-                        <span>Apply on Company Portal</span>
-                        <ExternalLink className="ml-2 h-4 w-4 shrink-0" />
-                      </a>
-                    </Button>
-                    <p className="font-mono text-[11px] text-center text-muted-foreground">
-                      Redirects to the official applicant tracking portal
-                    </p>
-                  </div>
+                  {job.applyUrl && job.applyUrl.trim() !== "" ? (
+                    <div className="space-y-3">
+                      <Button 
+                        className="w-full h-11 sm:h-12 font-mono text-xs uppercase tracking-wider bg-primary text-white hover:bg-primary/95 shadow-sm whitespace-normal text-center py-2 px-3" 
+                        size="lg" 
+                        asChild
+                      >
+                        <a href={job.applyUrl} target="_blank" rel="noopener noreferrer" className="justify-center">
+                          <span>Apply on Company Portal</span>
+                          <ExternalLink className="ml-2 h-4 w-4 shrink-0" />
+                        </a>
+                      </Button>
+                      <p className="font-mono text-[11px] text-center text-muted-foreground">
+                        Redirects to the official applicant tracking portal
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="rounded-lg border border-border/70 bg-muted/30 p-3.5 text-center space-y-1">
+                      <div className="flex items-center justify-center gap-1.5 text-foreground font-mono text-xs font-semibold uppercase tracking-wider">
+                        <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
+                        <span>Walk-In / Direct Application</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        Online application not required. See job description for walk-in schedule or direct contact instructions.
+                      </p>
+                    </div>
+                  )}
 
                   {/* Meta Details */}
                   <div className="rounded-lg border border-border/70 bg-card p-4 font-mono text-xs text-muted-foreground divide-y divide-border/60">

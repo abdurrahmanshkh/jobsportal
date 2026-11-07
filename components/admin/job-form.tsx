@@ -78,7 +78,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
         description: job.description,
         requirements: job.requirements || [],
         skills: job.skills || [],
-        applyUrl: job.applyUrl,
+        applyUrl: job.applyUrl || "",
         postedByName: job.postedBy?.name || "",
         postedByPhone: job.postedBy?.phone || "",
         source: job.source || "",
@@ -205,7 +205,7 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
       description: formData.description,
       requirements: formData.requirements,
       skills: formData.skills,
-      applyUrl: formData.applyUrl,
+      applyUrl: formData.applyUrl.trim(),
       postedBy: {
         name: formData.postedByName,
         phone: formData.postedByPhone || undefined,
@@ -645,14 +645,20 @@ export function JobForm({ job, open, onClose, onSuccess }: JobFormProps) {
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="applyUrl" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Application Target URL *</Label>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+              <Label htmlFor="applyUrl" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                Application Target URL
+              </Label>
+              <span className="font-mono text-[10px] text-muted-foreground">
+                Optional — leave blank for walk-in or offline interviews
+              </span>
+            </div>
             <Input
               id="applyUrl"
               type="url"
-              placeholder="https://company.com/careers/apply"
+              placeholder="https://company.com/careers/apply (optional if walk-in / direct interview)"
               value={formData.applyUrl}
               onChange={(e) => setFormData({ ...formData, applyUrl: e.target.value })}
-              required
               className="h-10 border-border bg-card font-sans text-sm"
             />
           </div>
