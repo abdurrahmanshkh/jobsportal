@@ -57,13 +57,6 @@ export function Header() {
             <Mail className="h-4 w-4" />
             <span>Post a Job</span>
           </Link>
-          <Link
-            href="/admin"
-            className="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
-            <Shield className="h-3.5 w-3.5" />
-            <span>Admin</span>
-          </Link>
 
           <div className="ml-2 h-4 w-px bg-border" />
 
@@ -119,14 +112,6 @@ export function Header() {
             >
               <Mail className="h-4 w-4 text-primary" />
               <span>Post a Job / Inquire</span>
-            </Link>
-            <Link
-              href="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex h-11 items-center gap-3 rounded-lg px-3 text-base font-medium text-foreground transition-colors hover:bg-muted"
-            >
-              <Shield className="h-4 w-4 text-muted-foreground" />
-              <span>Admin Management</span>
             </Link>
 
             {/* Mobile Theme Preference */}

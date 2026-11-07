@@ -214,14 +214,6 @@ export function Footer() {
                   System Changelog
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/admin"
-                  className="inline-block py-0.5 transition-colors duration-200 hover:text-foreground"
-                >
-                  Admin Portal
-                </Link>
-              </li>
             </ul>
           </div>
 
