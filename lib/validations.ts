@@ -53,6 +53,12 @@ export const jobSchema = z.object({
   isActive: z.boolean().optional().default(true),
 })
 
+export const importJobSchema = jobSchema.extend({
+  slug: z.string().trim().min(2, "Slug must be at least 2 characters").max(180).optional(),
+  createdAt: z.coerce.date().optional(),
+  updatedAt: z.coerce.date().optional(),
+})
+
 export const searchParamsSchema = z.object({
   q: z.string().optional(),
   location: z.string().optional(),

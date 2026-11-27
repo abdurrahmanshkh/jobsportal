@@ -6,8 +6,9 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { JobTable } from "@/components/admin/job-table"
 import { JobForm } from "@/components/admin/job-form"
+import { JobImportDialog } from "@/components/admin/job-import-dialog"
 import { Button } from "@/components/ui/button"
-import { Plus, LogOut, Download, RefreshCw } from "lucide-react"
+import { Plus, LogOut, Download, RefreshCw, Braces } from "lucide-react"
 import { toast } from "sonner"
 import type { IJob } from "@/models/Job"
 
@@ -16,6 +17,7 @@ export default function AdminDashboard() {
   const [isLoading, setIsLoading] = useState(true)
   const [jobs, setJobs] = useState<IJob[]>([])
   const [isFormOpen, setIsFormOpen] = useState(false)
+  const [isImportOpen, setIsImportOpen] = useState(false)
   const [editingJob, setEditingJob] = useState<IJob | null>(null)
   const [mounted, setMounted] = useState(false)
   const [adminName, setAdminName] = useState("")
@@ -177,6 +179,15 @@ export default function AdminDashboard() {
                   CSV Export
                 </Button>
                 <Button
+                  variant="outline"
+                  size="default"
+                  onClick={() => setIsImportOpen(true)}
+                  className="h-10 font-mono text-xs uppercase tracking-wider border-border bg-card"
+                >
+                  <Braces className="mr-2 h-3.5 w-3.5 text-primary" />
+                  Import JSON
+                </Button>
+                <Button
                   size="default"
                   onClick={() => {
                     setEditingJob(null)
@@ -228,6 +239,7 @@ export default function AdminDashboard() {
           )}
 
           <JobForm job={editingJob} open={isFormOpen} onClose={handleFormClose} onSuccess={fetchJobs} />
+          <JobImportDialog open={isImportOpen} onClose={() => setIsImportOpen(false)} onSuccess={fetchJobs} />
         </div>
       </main>
 
