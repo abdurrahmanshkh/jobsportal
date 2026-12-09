@@ -11,7 +11,7 @@ export async function createToken(payload: { name: string; phone: string }): Pro
   return new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("168h")
+    .setExpirationTime("180d")
     .sign(JWT_SECRET)
 }
 
